@@ -100,21 +100,26 @@ jobs:
 
       - name: Sign with AOSP testkey (same cert as original APK)
         run: |
-          "$BUILD_TOOLS/apksigner" sign \
-            --key modding/signing/testkey_pkcs8.pem \
-            --cert modding/signing/testkey.x509.pem \
-            --v1-signing-enabled true \
-            --v2-signing-enabled true \
-            --v3-signing-enabled true \
-            --out /tmp/BL_patched_signed.apk \
-            /tmp/BL_patched_aligned.apk
+          bash modding/sign_apk.sh /tmp/BL_patched_aligned.apk /tmp/BL_patched_signed.apk
 
       - name: Verify signature + certificate
         run: |
-          "$BUILD_TOOLS/apksigner" verify --print-certs --verbose /tmp/BL_patched_signed.apk
+          set +e
+          "$BUILD_TOOLS/apksigner" verify --print-certs /tmp/BL_patched_signed.apk > /tmp/verify.txt 2>&1
+          RC=$?
+          set -e
+          head -40 /tmp/verify.txt | while IFS= read -r l; do echo "::warning file=.github/workflows/build-apk.yml::VERIFY: $l"; done
+          if [ "$RC" -ne 0 ]; then
+            echo "::error::apksigner verify failed (rc=$RC)"
+            exit 1
+          fi
           # certificate must match the original APK's signing cert (AOSP testkey)
-          "$BUILD_TOOLS/apksigner" verify --print-certs /tmp/BL_patched_signed.apk | grep -qi "A4:0D:A8:0A:59:D1:70:CA:A9:50:CF:15:C1:8C:45:4D:47:A3:9B:26:98:9D:8B:64:0E:CD:74:5B:A7:1B:F5:DC" \
-            && echo "CERT MATCH: signed with the original signing certificate"
+          if grep -qi "A4:0D:A8:0A:59:D1:70:CA:A9:50:CF:15:C1:8C:45:4D:47:A3:9B:26:98:9D:8B:64:0E:CD:74:5B:A7:1B:F5:DC" /tmp/verify.txt; then
+            echo "::notice::CERT MATCH - signed with the original signing certificate"
+          else
+            echo "::error::certificate does NOT match the original signing cert"
+            exit 1
+          fi
 
       - name: Summary
         run: |
