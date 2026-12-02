@@ -60,6 +60,52 @@ Bundle tags: `datapack` → `assets/bin/Data/datapack.unity3d` (the game content
 | Manifest labels, icons, version (Android shell) | `*-enc` TextAssets (encrypted payloads, no key) |
 | Images / audio in the bundle (fiddly, binary re-encode) | `assets/cache/*.bytes` localization payloads (encrypted inner layers) |
 
+## Persian (RTL) rendering — font swap
+
+The stock game bundles only Latin/Cyrillic fonts (Molot, GenR102, Overpass,
+LiberationSans, PressStart2P, Zapfino, Courier), so Persian/Arabic-script text
+would render as tofu. All seven are **dynamic Unity fonts** (runtime-rasterized
+from the TTF blob embedded in each `Font` asset's `m_FontData`), and
+`apply_patches.py` replaces that blob with **Vazirmatn** (SIL OFL, full Persian
+coverage incl. presentation forms, Persian digits, ZWNJ —
+`modding/fonts/`, fetched from the `ali2000hos/persian-writing` skill repo):
+
+| font asset | role | replacement |
+|---|---|---|
+| GenR102 | main UI body | Vazirmatn-Regular |
+| Overpass-VariableFont_wght | body | Vazirmatn-Regular |
+| LiberationSans | engine default | Vazirmatn-Regular |
+| Molot | display face | Vazirmatn-Bold |
+| PressStart2P-Regular | pixel/deco | Vazirmatn-Bold |
+| Zapfino | script/deco | Vazirmatn-Regular |
+| Courier Regular | mono | Vazirmatn-Regular |
+
+Caveat: the bundles also contain TextMeshPro **SDF atlas** textures
+(baked glyph bitmaps for AvenirNext/Molot/GenR102/…). If any screen renders
+through TMP's baked atlases instead of the legacy dynamic fonts, that screen
+will still lack Persian glyphs until its atlas is regenerated — a device test
+of a font-swapped build reveals which screens those are.
+
+## Translation pipeline (English → Persian)
+
+Game content lives in the 191 plain (non-`-enc`) TextAssets: 83 scenario CSVs
+(`Title/Body/Choice*_Text/LogEntryLine*/ConfirmationString` columns), 45 other
+CSVs (`tag_value`, `follow_up_*`, `narrative` …), 51 JSON content lists.
+Cataloged unique user-visible strings: ~21.7k (~3.5 M chars).
+
+Workflow per change batch:
+1. `modding/extract_strings.py` builds/refreshes the unique-string catalog.
+2. Translations (following the `ali2000hos/persian-writing` skill: ZWNJ
+   نیم‌فاصله, Persian ی/ک, Persian digits in prose, «» quotes, colloquial
+   register, no em-dashes) are stored as `source → فارسی` pairs in
+   `modding/translations/fa.json`.
+3. `modding/apply_translations.py` rewrites each target TextAsset in place
+   (CSV via dialect-preserving re-serialization verified byte-identical on the
+   untranslated pass; JSON via structure-preserving rewrite), preserving all
+   `<br>`, `<token>`, `<A/B/C>` variant, `[Tag]` and `{0}` markup, and writes
+   `modding/patches/datapack__<Asset>.txt` files.
+4. Commit + push → the workflow builds the APK artifact.
+
 ## Signing
 
 `modding/signing/` holds the **public** AOSP platform testkey
