@@ -46,19 +46,53 @@ jobs:
 
       - name: Locate Android build tools (zipalign + apksigner)
         run: |
-          BT=""
-          for d in "$ANDROID_HOME"/build-tools/*/; do
-            [ -x "$d/apksigner" ] && BT="$d"
-          done
-          if [ -z "$BT" ]; then
-            SDKMGR=$(ls -1 "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | sort -V | tail -1)
-            [ -z "$SDKMGR" ] && SDKMGR=$(command -v sdkmanager)
-            yes | "$SDKMGR" --install "build-tools;34.0.0" > /dev/null
-            BT="$ANDROID_HOME"/build-tools/34.0.0/
+          diag() { echo "::warning file=.github/workflows/build-apk.yml::BUILD-TOOLS-DIAG: $1"; }
+          diag "ANDROID_HOME='${ANDROID_HOME:-<unset>}' ANDROID_SDK_ROOT='${ANDROID_SDK_ROOT:-<unset>}'"
+          if command -v java >/dev/null 2>&1; then
+            diag "java present: $(java -version 2>&1 | head -1)"
+          else
+            diag "java missing - installing openjdk-17-jre-headless via apt"
+            sudo apt-get update -qq >/dev/null 2>&1 || diag "apt-get update failed"
+            sudo apt-get install -y -qq openjdk-17-jre-headless >/dev/null 2>&1 || diag "apt-get install java failed"
+            if command -v java >/dev/null 2>&1; then
+              diag "java now present: $(java -version 2>&1 | head -1)"
+            else
+              diag "java STILL missing after apt install"
+            fi
           fi
+          SDKROOT="${ANDROID_HOME:-}"
+          if [ -z "$SDKROOT" ]; then SDKROOT="${ANDROID_SDK_ROOT:-}"; fi
+          BT=""
+          if [ -n "$SDKROOT" ] && [ -d "$SDKROOT" ]; then
+            diag "sdkroot '$SDKROOT' contents: $(ls "$SDKROOT" 2>/dev/null | tr '\n' ' ')"
+            for d in "$SDKROOT"/build-tools/*/; do
+              if [ -x "${d}apksigner" ]; then BT="${d%/}"; fi
+            done
+          fi
+          if [ -z "$BT" ]; then
+            diag "no usable build-tools under SDK - downloading build-tools r34 from dl.google.com"
+            mkdir -p /tmp/bt && cd /tmp/bt
+            for url in \
+              https://dl.google.com/android/repository/build-tools_r34-linux.zip \
+              https://dl.google.com/android/repository/build-tools_r33.0.2-linux.zip; do
+              if curl -fsSL -o bt.zip "$url"; then diag "downloaded $url"; break; fi
+            done
+            if [ -s bt.zip ]; then
+              unzip -q bt.zip || diag "unzip failed"
+              A="$(find /tmp/bt -name apksigner -type f 2>/dev/null | head -1 || true)"
+              if [ -n "$A" ]; then BT="$(dirname "$A")"; fi
+            else
+              diag "build-tools download failed from all mirrors"
+            fi
+          fi
+          if [ -z "$BT" ]; then
+            echo "::error::could not locate or install Android build-tools (apksigner/zipalign)"
+            exit 1
+          fi
+          diag "using build tools at: $BT"
           echo "BUILD_TOOLS=$BT" >> "$GITHUB_ENV"
-          "$BT/apksigner" version || true
-          "$BT/zipalign" -h > /dev/null && echo "zipalign OK"
+          "$BT/apksigner" version 2>&1 | head -2 || true
+          "$BT/zipalign" 2>&1 | head -1 || true
 
       - name: Zipalign
         run: |
