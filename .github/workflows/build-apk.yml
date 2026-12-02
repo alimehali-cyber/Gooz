@@ -1,0 +1,110 @@
+name: Build BL patched APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ arena/1f7c8595-gooz ]
+    paths:
+      - 'modding/**'
+      - 'BL_rebuilt_apk/**'
+      - '.github/workflows/build-apk.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout (sparse — modding + APK parts only)
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            BL_rebuilt_apk
+            modding
+          sparse-checkout-cone-mode: true
+
+      - name: Reassemble base APK from parts
+        run: |
+          cd BL_rebuilt_apk
+          sha256sum -c checksums_parts.txt
+          cat part_00 part_01 part_02 > /tmp/BL_rebuilt.apk
+          echo "f7c5892b7ad96a92637b6dc950320dea717f535468531ed03c585f5ac4b709c2  /tmp/BL_rebuilt.apk" | sha256sum -c -
+          ls -l /tmp/BL_rebuilt.apk
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install UnityPy
+        run: pip install -r modding/requirements.txt
+
+      - name: Apply content patches
+        run: python modding/apply_patches.py /tmp/BL_rebuilt.apk /tmp/BL_patched_unsigned.apk modding/patches
+
+      - name: Locate Android build tools (zipalign + apksigner)
+        run: |
+          BT=""
+          for d in "$ANDROID_HOME"/build-tools/*/; do
+            [ -x "$d/apksigner" ] && BT="$d"
+          done
+          if [ -z "$BT" ]; then
+            SDKMGR=$(ls -1 "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | sort -V | tail -1)
+            [ -z "$SDKMGR" ] && SDKMGR=$(command -v sdkmanager)
+            yes | "$SDKMGR" --install "build-tools;34.0.0" > /dev/null
+            BT="$ANDROID_HOME"/build-tools/34.0.0/
+          fi
+          echo "BUILD_TOOLS=$BT" >> "$GITHUB_ENV"
+          "$BT/apksigner" version || true
+          "$BT/zipalign" -h > /dev/null && echo "zipalign OK"
+
+      - name: Zipalign
+        run: |
+          "$BUILD_TOOLS/zipalign" -f -p 4 /tmp/BL_patched_unsigned.apk /tmp/BL_patched_aligned.apk
+
+      - name: Sign with AOSP testkey (same cert as original APK)
+        run: |
+          "$BUILD_TOOLS/apksigner" sign \
+            --key modding/signing/testkey_pkcs8.pem \
+            --cert modding/signing/testkey.x509.pem \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --out /tmp/BL_patched_signed.apk \
+            /tmp/BL_patched_aligned.apk
+
+      - name: Verify signature + certificate
+        run: |
+          "$BUILD_TOOLS/apksigner" verify --print-certs --verbose /tmp/BL_patched_signed.apk
+          # certificate must match the original APK's signing cert (AOSP testkey)
+          "$BUILD_TOOLS/apksigner" verify --print-certs /tmp/BL_patched_signed.apk | grep -qi "A4:0D:A8:0A:59:D1:70:CA:A9:50:CF:15:C1:8C:45:4D:47:A3:9B:26:98:9D:8B:64:0E:CD:74:5B:A7:1B:F5:DC" \
+            && echo "CERT MATCH: signed with the original signing certificate"
+
+      - name: Summary
+        run: |
+          {
+            echo "## BL patched APK build"
+            echo ""
+            echo "- Base APK: sha256 \`f7c5892b7ad96a92637b6dc950320dea717f535468531ed03c585f5ac4b709c2\` (reassembled from BL_rebuilt_apk parts)"
+            echo "- Patches applied:"
+            python - <<'PY'
+          import json
+          m = json.load(open('/tmp/BL_patched_unsigned.apk.CHANGES.json'))
+          for p in m['patches']:
+              print(f"  - `{p['asset']}` ({p['bundle']}): {p['old_chars']} -> {p['new_chars']} chars")
+          print(f"- Output: {m['output_apk']['size']} bytes, {m['output_apk']['entries']} entries (unsigned sha256 `{m['output_apk']['sha256_unsigned'][:16]}…`)")
+          PY
+            echo "- Signed with AOSP testkey (same certificate as the original APK → can replace the original sideloaded install)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BL_patched_signed_apk
+          path: |
+            /tmp/BL_patched_signed.apk
+            /tmp/BL_patched_unsigned.apk.CHANGES.json
+          retention-days: 30
+          if-no-files-found: error
