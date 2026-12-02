@@ -19,6 +19,9 @@ Safety:
 """
 import os, json, re, csv, io, sys, collections
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'translations'))
+import shape_fa  # contextual Persian shaping (vendored arabic_reshaper, MIT)
+
 csv.field_size_limit(10 ** 9)
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC_DIR = os.path.join(HERE, '..', 'analysis', 'unity', 'text')
@@ -228,7 +231,7 @@ def main():
                                 missing += 1
                                 continue
                             assert markup_sig(tr) == markup_sig(src), 'markup mismatch: %r -> %r' % (src, tr)
-                            o[k] = tr
+                            o[k] = shape_fa.shape(tr)
                             n_translated[0] += 1
                         else:
                             apply_ptr(o[k], p)
@@ -242,7 +245,7 @@ def main():
                                 missing += 1
                                 continue
                             assert markup_sig(tr) == markup_sig(src), 'markup mismatch: %r -> %r' % (src, tr)
-                            o[i] = tr
+                            o[i] = shape_fa.shape(tr)
                             n_translated[0] += 1
                         else:
                             apply_ptr(v, p)
@@ -297,7 +300,7 @@ def main():
                     missing += 1
                     continue
                 assert markup_sig(tr) == markup_sig(src), 'markup mismatch: %r -> %r' % (src, tr)
-                rdr[ri][ci] = tr
+                rdr[ri][ci] = shape_fa.shape(tr)
                 n_translated[0] += 1
             if preserve:
                 out = csv_render_preserve(rdr, quoted, preserve['enders'], preserve['delimiter'])

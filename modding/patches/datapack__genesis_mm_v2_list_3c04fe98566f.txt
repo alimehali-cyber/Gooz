@@ -484,7 +484,7 @@
     },
     {
       "TileID": "tile-7",
-      "Title": "یه شب تا صبح",
+      "Title": "ﯾﻪ ﺷﺐ ﺗﺎ ﺻﺒﺢ",
       "Subtitle": "",
       "Icon": "heart-black",
       "ActionList": [

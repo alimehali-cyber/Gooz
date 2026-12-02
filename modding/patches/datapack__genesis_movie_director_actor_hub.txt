@@ -86,7 +86,7 @@
     },
     {
       "TileID": "tile.movieDirector.talentActor.hookUp",
-      "Title": "یه شب تا صبح",
+      "Title": "ﯾﻪ ﺷﺐ ﺗﺎ ﺻﺒﺢ",
       "SecondLine": "Hook up with this actor",
       "Icon": "heart-black",
       "FocusMemoryKey": "npc",

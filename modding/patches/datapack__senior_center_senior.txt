@@ -124,7 +124,7 @@
       ]
     },
     {
-      "Title": "یه شب تا صبح",
+      "Title": "ﯾﻪ ﺷﺐ ﺗﺎ ﺻﺒﺢ",
       "SecondLine": "Hook up with {genesis.seniorpronounobject}",
       "Icon": "heart-black",
       "ActionList": [

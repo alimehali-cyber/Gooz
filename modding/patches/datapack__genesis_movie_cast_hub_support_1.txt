@@ -223,7 +223,7 @@
     },
     {
       "TileID": "tile.movieDirector.hookUp.support_1",
-      "Title": "یه شب تا صبح",
+      "Title": "ﯾﻪ ﺷﺐ ﺗﺎ ﺻﺒﺢ",
       "SecondLine": "Hook up with <film.cast.support_1.him|her>",
       "Icon": "heart-black",
       "FocusMemoryKey": "npc",
