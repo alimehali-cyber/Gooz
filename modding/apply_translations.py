@@ -75,6 +75,103 @@ def detect_csv_dialect(raw):
                     return dict(delimiter=delim, lineterminator=lt, quoting=quoting)
     return None
 
+# --- quote-preserving dialect -------------------------------------------------
+# Some game CSVs quote fields that don't need quoting (e.g. "I spent <cost>..."),
+# so no uniform csv-module dialect re-serializes them byte-identically. These
+# helpers record per-field quoting state and reproduce it exactly.
+
+def csv_parse_preserve(raw, delim):
+    """Hand-rolled scanner -> (rows, quoted, enders) with quoted[i][j] = field
+    was enclosed in double quotes and enders[i] = the exact line terminator that
+    ended row i (mixed CRLF/LF/CR files supported). Mid-field quotes are kept as
+    literal chars."""
+    rows, quoted, enders = [], [], []
+    row, qrow, field = [], [], []
+    in_quotes = False
+    was_quoted = False
+    i, n = 0, len(raw)
+
+    def end_row(ender):
+        # NOTE: append the list objects, then return fresh ones (never mutate
+        # in place — rows/quoted already hold references).
+        row.append(''.join(field)); qrow.append(was_quoted)
+        rows.append(row); quoted.append(qrow); enders.append(ender)
+        return [], [], [], False
+
+    while i < n:
+        c = raw[i]
+        if in_quotes:
+            if c == '"':
+                if i + 1 < n and raw[i + 1] == '"':
+                    field.append('"')
+                    i += 2
+                    continue
+                in_quotes = False
+                i += 1
+                continue
+            field.append(c)
+            i += 1
+            continue
+        if c == '"' and not field and not was_quoted:
+            in_quotes = True
+            was_quoted = True
+            i += 1
+            continue
+        if c == delim:
+            row.append(''.join(field)); qrow.append(was_quoted)
+            field, was_quoted = [], False
+            i += 1
+            continue
+        if c == '\r' and i + 1 < n and raw[i + 1] == '\n':
+            row, qrow, field, was_quoted = end_row('\r\n')
+            i += 2
+            continue
+        if c == '\n':
+            row, qrow, field, was_quoted = end_row('\n')
+            i += 1
+            continue
+        if c == '\r':
+            row, qrow, field, was_quoted = end_row('\r')
+            i += 1
+            continue
+        field.append(c)  # includes stray '"' mid-field (render will re-quote)
+        i += 1
+    if field or row or qrow:
+        row.append(''.join(field)); qrow.append(was_quoted)
+        rows.append(row); quoted.append(qrow); enders.append('')
+    return rows, quoted, enders
+
+def csv_render_preserve(rows, quoted, enders, delim):
+    parts = []
+    for row, qrow, ender in zip(rows, quoted, enders):
+        cells = []
+        for val, was_q in zip(row, qrow):
+            if was_q or any(x in val for x in (delim, '"', '\r', '\n')):
+                cells.append('"' + val.replace('"', '""') + '"')
+            else:
+                cells.append(val)
+        parts.append(delim.join(cells))
+        parts.append(ender)
+    return ''.join(parts)
+
+def detect_csv_preserve(raw):
+    for delim in (',', ';', '\t'):
+        try:
+            rows, quoted, enders = csv_parse_preserve(raw, delim)
+        except Exception:
+            continue
+        # structural sanity: same shape as the stdlib reader
+        try:
+            std = list(csv.reader(io.StringIO(raw, newline=''), delimiter=delim))
+        except Exception:
+            continue
+        if [len(r) for r in std] != [len(r) for r in rows]:
+            continue
+        out = csv_render_preserve(rows, quoted, enders, delim)
+        if out.encode('utf-8') == raw.encode('utf-8'):
+            return dict(delimiter=delim, rows=rows, quoted=quoted, enders=enders)
+    return None
+
 def detect_json_style(raw):
     data = json.loads(raw)
     for indent in (2, 4, '\t', None):
@@ -168,8 +265,13 @@ def main():
             assert keys_shape(a) == keys_shape(b), 'json structure changed for %s' % fn
         else:
             dialect = detect_csv_dialect(raw)
-            assert dialect, 'no byte-identical CSV dialect for %s' % fn
-            rdr = list(csv.reader(io.StringIO(raw, newline=''), delimiter=dialect['delimiter']))
+            preserve = None if dialect else detect_csv_preserve(raw)
+            assert dialect or preserve, 'no byte-identical CSV dialect for %s' % fn
+            if preserve:
+                rdr, quoted = preserve['rows'], preserve['quoted']
+            else:
+                quoted = None
+                rdr = list(csv.reader(io.StringIO(raw, newline=''), delimiter=dialect['delimiter']))
             # csv-scenario locators store 0-based data rows; csv-other locators
             # store absolute reader rows (header included)
             row_offset = 1 if hdr_is_scenario(raw) else 0
@@ -197,8 +299,11 @@ def main():
                 assert markup_sig(tr) == markup_sig(src), 'markup mismatch: %r -> %r' % (src, tr)
                 rdr[ri][ci] = tr
                 n_translated[0] += 1
-            out = csv_render(rdr, dialect['delimiter'], dialect['lineterminator'],
-                             dialect['quoting'], raw.endswith(dialect['lineterminator']))
+            if preserve:
+                out = csv_render_preserve(rdr, quoted, preserve['enders'], preserve['delimiter'])
+            else:
+                out = csv_render(rdr, dialect['delimiter'], dialect['lineterminator'],
+                                 dialect['quoting'], raw.endswith(dialect['lineterminator']))
         if n_translated[0] == 0:
             continue
         asset = fn[len('datapack__'):-4] if fn.startswith('datapack__') else fn[:-4]
