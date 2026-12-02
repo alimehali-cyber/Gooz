@@ -1,0 +1,142 @@
+name: Build BL Persian-locale POC APK
+
+# Proof-of-concept for the NATIVE language toggle:
+#   - TextAssets stay pristine ENGLISH (no always-on Persian patch)  -> satisfies
+#     "the English build must contain no Persian".
+#   - Vazirmatn font swap still applies so Persian glyphs can render.
+#   - Persian locale packs (assets/cache/persian*.bytes) are generated and
+#     injected, so if the game enumerates StreamingAssets/cache the language
+#     registers and appears in the in-game Settings picker.
+# Triggered manually (workflow_dispatch) so it does not race the main build.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout (sparse — modding + APK parts only)
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            BL_rebuilt_apk
+            modding
+          sparse-checkout-cone-mode: true
+
+      - name: Reassemble base APK from parts
+        run: |
+          cd BL_rebuilt_apk
+          sha256sum -c checksums_parts.txt
+          cat part_00 part_01 part_02 > /tmp/BL_rebuilt.apk
+          echo "f7c5892b7ad96a92637b6dc950320dea717f535468531ed03c585f5ac4b709c2  /tmp/BL_rebuilt.apk" | sha256sum -c -
+          ls -l /tmp/BL_rebuilt.apk
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install UnityPy
+        run: pip install -r modding/requirements.txt
+
+      - name: Apply font swap only (clean English text)
+        run: python modding/apply_patches.py /tmp/BL_rebuilt.apk /tmp/BL_poc_unsigned.apk modding/patches_locale_poc
+
+      - name: Generate Persian locale packs
+        run: python modding/build_persian_locale_packs.py /tmp/BL_rebuilt.apk modding/translations/daily_rewards_fa.json /tmp/poc_packs
+
+      - name: Inject Persian locale packs into APK
+        run: python modding/inject_locale_packs.py /tmp/BL_poc_unsigned.apk /tmp/BL_poc_injected.apk /tmp/poc_packs
+
+      - name: Locate Android build tools (zipalign + apksigner)
+        run: |
+          diag() { echo "::warning file=.github/workflows/build-persian-locale-poc.yml::BUILD-TOOLS-DIAG: $1"; }
+          SDKROOT="${ANDROID_HOME:-}"
+          if [ -z "$SDKROOT" ]; then SDKROOT="${ANDROID_SDK_ROOT:-}"; fi
+          BT=""
+          if [ -n "$SDKROOT" ] && [ -d "$SDKROOT" ]; then
+            for d in "$SDKROOT"/build-tools/*/; do
+              if [ -x "${d}apksigner" ]; then BT="${d%/}"; fi
+            done
+          fi
+          if [ -z "$BT" ]; then
+            diag "no usable build-tools under SDK - installing openjdk + downloading build-tools r34"
+            if ! command -v java >/dev/null 2>&1; then
+              sudo apt-get update -qq >/dev/null 2>&1 || true
+              sudo apt-get install -y -qq openjdk-17-jre-headless >/dev/null 2>&1 || true
+            fi
+            mkdir -p /tmp/bt && cd /tmp/bt
+            for url in \
+              https://dl.google.com/android/repository/build-tools_r34-linux.zip \
+              https://dl.google.com/android/repository/build-tools_r33.0.2-linux.zip; do
+              if curl -fsSL -o bt.zip "$url"; then diag "downloaded $url"; break; fi
+            done
+            if [ -s bt.zip ]; then
+              unzip -q bt.zip || diag "unzip failed"
+              A="$(find /tmp/bt -name apksigner -type f 2>/dev/null | head -1 || true)"
+              if [ -n "$A" ]; then BT="$(dirname "$A")"; fi
+            fi
+          fi
+          if [ -z "$BT" ]; then
+            echo "::error::could not locate or install Android build-tools"
+            exit 1
+          fi
+          diag "using build tools at: $BT"
+          echo "BUILD_TOOLS=$BT" >> "$GITHUB_ENV"
+
+      - name: Zipalign
+        run: |
+          "$BUILD_TOOLS/zipalign" -f -p 4 /tmp/BL_poc_injected.apk /tmp/BL_poc_aligned.apk
+
+      - name: Sign with AOSP testkey (same cert as original APK)
+        run: |
+          bash modding/sign_apk.sh /tmp/BL_poc_aligned.apk /tmp/BL_poc_signed.apk
+
+      - name: Verify signature + certificate
+        run: |
+          set +e
+          "$BUILD_TOOLS/apksigner" verify --print-certs /tmp/BL_poc_signed.apk > /tmp/verify.txt 2>&1
+          RC=$?
+          set -e
+          head -40 /tmp/verify.txt | while IFS= read -r l; do echo "::warning file=.github/workflows/build-persian-locale-poc.yml::VERIFY: $l"; done
+          if [ "$RC" -ne 0 ]; then
+            echo "::error::apksigner verify failed (rc=$RC)"
+            exit 1
+          fi
+          if tr -d ':' < /tmp/verify.txt | tr 'A-F' 'a-f' | grep -q "a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc"; then
+            echo "::notice::CERT MATCH - signed with the original signing certificate"
+          else
+            echo "::error::certificate does NOT match the original signing cert"
+            exit 1
+          fi
+
+      - name: Summary
+        run: |
+          {
+            echo "## BL Persian-locale POC build"
+            echo ""
+            echo "- Clean English TextAssets (0 text patches) + Vazirmatn font swap."
+            echo "- Injected assets/cache packs: persian.bytes, domain_fightclub_persian.bytes, domain_daily_rewards_persian.bytes."
+            echo "- domain_daily_rewards_persian.bytes is fully translated (84 strings, real Persian)."
+            echo "- base + fightclub persian packs are verbatim french copies (placeholder content) so the language registers in every domain."
+            echo "- Test on device: does Persian appear in the Settings language picker? If selected, is Daily Rewards in Persian?"
+            python - <<'PY'
+          import json
+          m = json.load(open('/tmp/BL_poc_unsigned.apk.CHANGES.json'))
+          print("- font swaps: %d | text patches: %d | output(unsigned): %d bytes" % (len(m['font_swaps']), len(m['patches']), m['output_apk']['size']))
+          PY
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BL_persian_locale_poc_apk
+          path: |
+            /tmp/BL_poc_signed.apk
+          retention-days: 30
+          if-no-files-found: error
