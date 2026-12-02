@@ -113,8 +113,9 @@ jobs:
             echo "::error::apksigner verify failed (rc=$RC)"
             exit 1
           fi
-          # certificate must match the original APK's signing cert (AOSP testkey)
-          if grep -qi "A4:0D:A8:0A:59:D1:70:CA:A9:50:CF:15:C1:8C:45:4D:47:A3:9B:26:98:9D:8B:64:0E:CD:74:5B:A7:1B:F5:DC" /tmp/verify.txt; then
+          # certificate must match the original APK's signing cert (AOSP testkey).
+          # apksigner prints the digest without colons in lowercase; normalize both forms.
+          if tr -d ':' < /tmp/verify.txt | tr 'A-F' 'a-f' | grep -q "a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc"; then
             echo "::notice::CERT MATCH - signed with the original signing certificate"
           else
             echo "::error::certificate does NOT match the original signing cert"
