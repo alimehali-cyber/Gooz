@@ -67,8 +67,8 @@ def main():
         bundle_tag, asset = fn[:-4].split('__', 1)
         if bundle_tag not in BUNDLE_ENTRY:
             raise SystemExit('unknown bundle tag in patch %r (expected one of %s)' % (fn, list(BUNDLE_ENTRY)))
-        with open(os.path.join(patches_dir, fn), encoding='utf-8') as f:
-            content = f.read()
+        with open(os.path.join(patches_dir, fn), 'rb') as f:
+            content = f.read().decode('utf-8')
         patches.append(dict(tag=bundle_tag, asset=asset, file=fn, content=content))
     log('text patches: %d | font swaps: %d bundles' % (len(patches), len(FONT_SWAPS)))
     for p in patches:

@@ -1,0 +1,535 @@
+{
+  "ListID": "list.magicmode.witch",
+  "Title": "Witch",
+  "PresentationMode": "Normal",
+  "RecordBreadCrumb": true,
+  "Items": [
+    {
+      "TileID": "review-tile-dac9be6ae0b4fe05",
+      "Title": "<npc:name>",
+      "Subtitle": "<npc:age>",
+      "Icon": "<npc:emoji>",
+      "ActionList": [
+        {
+          "Index": 0,
+          "ConditionList": [
+            {
+              "ScenarioID": "BP_FOCUS_ENTITY=magical_person:id=<npc:entityid>:required>>BP_APPLY_EFFECT=sexuality:initialize_from_attraction>>scenario.magicmode.rivalProfile",
+              "ScenarioFile": "genesis_magicmode_profiles"
+            }
+          ]
+        }
+      ],
+      "BarGraph": {
+        "Title": "Relationship",
+        "Value": "<npc:relationship>",
+        "Style": "STATS"
+      },
+      "SecondLine": "",
+      "FocusMemoryKey": "npc",
+      "SpecialItem": "PersonProfile"
+    },
+    {
+      "TileID": "review-tile-2983803dbae3f3a5",
+      "Title": "Edit",
+      "Subtitle": "",
+      "Icon": "warning",
+      "ActionList": [],
+      "SecondLine": "Edit <npc:him|her>",
+      "SpecialItem": "GodMode",
+      "FocusMemoryKey": "npc"
+    },
+    {
+      "TileID": "figma-section-21-10072-activities",
+      "Title": "Activities",
+      "SpecialItem": "Divider",
+      "ActionList": []
+    },
+    {
+      "TileID": "tile-1",
+      "Title": "Ask Out",
+      "Subtitle": "",
+      "Icon": "heart-red",
+      "ActionList": [
+        {
+          "Index": 0,
+          "AdvancedLogic": {
+            "else_when_no_matches": {
+              "route_options": []
+            },
+            "availability_condition": {
+              "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/entity.entitytype in magical_person/entity.alive in true/entity.is_rival_coven=1/entity.entityid=<npc:entityid>/gfc.magicmode._rival_coven_contains_entityid_{genesis.npcentityid} in true]"
+            },
+            "cases": [
+              {
+                "if": {
+                  "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/entity.entitytype in magical_person/entity.alive in true/entity.is_rival_coven=1/entity.entityid=<npc:entityid>/gfc.magicmode._rival_coven_contains_entityid_{genesis.npcentityid} in true/entity.alive not in {npc.IsFriend},{npc.IsCurrentLover}]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_MODIFY_PROPERTY=magicmode:rival_hostility:+2>>BP_ASK_OUT",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/entity.entitytype in magical_person/entity.alive in true/entity.is_rival_coven=1/entity.entityid=<npc:entityid>/gfc.magicmode._rival_coven_contains_entityid_{genesis.npcentityid} in true/entity.alive in {npc.IsFriend},{npc.IsCurrentLover}]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_ASK_OUT",
+                      "weight": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "SecondLine": "Ask <npc:him|her> out",
+      "FocusMemoryKey": "entity",
+      "IsVisible": "!{npc.IsCurrentLover}"
+    },
+    {
+      "TileID": "tile-2",
+      "Title": "Befriend",
+      "Subtitle": "",
+      "Icon": "handshake",
+      "ActionList": [
+        {
+          "Index": 0,
+          "AdvancedLogic": {
+            "else_when_no_matches": {
+              "route_options": []
+            },
+            "availability_condition": {
+              "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/entity.entitytype in magical_person/entity.alive in true/entity.is_rival_coven=1/entity.entityid=<npc:entityid>/gfc.magicmode._rival_coven_contains_entityid_{genesis.npcentityid} in true]"
+            },
+            "cases": [
+              {
+                "if": {
+                  "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/entity.entitytype in magical_person/entity.alive in true/entity.is_rival_coven=1/entity.entityid=<npc:entityid>/gfc.magicmode._rival_coven_contains_entityid_{genesis.npcentityid} in true/entity.alive not in {npc.IsFriend},{npc.IsCurrentLover}]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_MODIFY_PROPERTY=magicmode:rival_hostility:+2>>BP_FRIEND_RECRUIT",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/entity.entitytype in magical_person/entity.alive in true/entity.is_rival_coven=1/entity.entityid=<npc:entityid>/gfc.magicmode._rival_coven_contains_entityid_{genesis.npcentityid} in true/entity.alive in {npc.IsFriend},{npc.IsCurrentLover}]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_FRIEND_RECRUIT",
+                      "weight": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "SecondLine": "Befriend <npc:him|her>",
+      "FocusMemoryKey": "entity",
+      "IsVisible": "!{npc.IsFriend}"
+    },
+    {
+      "TileID": "tile.list.magicmode.witch.CastSpell",
+      "Title": "Cast Spell",
+      "Subtitle": "",
+      "Icon": "witches-and-wizzards_cast-spell",
+      "ActionList": [
+        {
+          "Index": 0,
+          "AdvancedLogic": {
+            "preserve_parent_list": true,
+            "else_when_no_matches": {
+              "route_options": []
+            },
+            "availability_condition": {
+              "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/entity.entitytype in magical_person/entity.alive in true/entity.is_rival_coven=1/entity.entityid=<npc:entityid>/gfc.magicmode._rival_coven_contains_entityid_{genesis.npcentityid} in true]"
+            },
+            "cases": [
+              {
+                "if": {
+                  "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/entity.entitytype in magical_person/entity.alive in true/entity.is_rival_coven=1/entity.entityid=<npc:entityid>/gfc.magicmode._rival_coven_contains_entityid_{genesis.npcentityid} in true/entity.alive not in {npc.IsFriend},{npc.IsCurrentLover}]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_MODIFY_PROPERTY=magicmode:rival_hostility:+2>>BP_SET_GENESIS_VAR=mm_tel_cast_entry_surface|type=string:coven_menu>>BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_cast_target_entityid|type=string:<object:entityid>>>BP_SET_GENESIS_VAR=magicmode.selectedtarget:focus>>BP_SET_GENESIS_VAR=mm_cast_state:ready>>scenario.magicmode.castSpellFollowup",
+                      "scenario_file": "genesis_magicmode_casting",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/entity.entitytype in magical_person/entity.alive in true/entity.is_rival_coven=1/entity.entityid=<npc:entityid>/gfc.magicmode._rival_coven_contains_entityid_{genesis.npcentityid} in true/entity.alive in {npc.IsFriend},{npc.IsCurrentLover}]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_SET_GENESIS_VAR=mm_tel_cast_entry_surface|type=string:coven_menu>>BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_cast_target_entityid|type=string:<object:entityid>>>BP_SET_GENESIS_VAR=magicmode.selectedtarget:focus>>BP_SET_GENESIS_VAR=mm_cast_state:ready>>scenario.magicmode.castSpellFollowup",
+                      "scenario_file": "genesis_magicmode_casting",
+                      "weight": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "SecondLine": "Cast some magic on <npc:him|her>",
+      "FocusMemoryKey": "entity",
+      "ButtonStyle": "dots",
+      "IsEnabled": "[person.age>=18] && (([gfc.magicmode._spells_count_where_itemId_eq_Spell_1=1] && [gfc.magicmode.learned.Spell_1=true] && [cast.Spell_1.npc_allowed=true] && [cast.Spell_1.affordable=true]) || ([gfc.magicmode._spells_count_where_itemId_eq_Spell_2=1] && [gfc.magicmode.learned.Spell_2=true] && [cast.Spell_2.npc_allowed=true] && [cast.Spell_2.affordable=true]) || ([gfc.magicmode._spells_count_where_itemId_eq_Spell_3=1] && [gfc.magicmode.learned.Spell_3=true] && [cast.Spell_3.npc_allowed=true] && [cast.Spell_3.affordable=true]) || ([gfc.magicmode._spells_count_where_itemId_eq_Spell_4=1] && [gfc.magicmode.learned.Spell_4=true] && [cast.Spell_4.npc_allowed=true] && [cast.Spell_4.affordable=true]) || ([gfc.magicmode._spells_count_where_itemId_eq_Spell_5=1] && [gfc.magicmode.learned.Spell_5=true] && [cast.Spell_5.npc_allowed=true] && [cast.Spell_5.affordable=true]) || ([gfc.magicmode._spells_count_where_itemId_eq_Spell_6=1] && [gfc.magicmode.learned.Spell_6=true] && [cast.Spell_6.npc_allowed=true] && [cast.Spell_6.affordable=true]) || ([gfc.magicmode._spells_count_where_itemId_eq_Spell_7=1] && [gfc.magicmode.learned.Spell_7=true] && [cast.Spell_7.npc_allowed=true] && [cast.Spell_7.affordable=true]) || ([gfc.magicmode._spells_count_where_itemId_eq_Spell_8=1] && [gfc.magicmode.learned.Spell_8=true] && [cast.Spell_8.npc_allowed=true] && [cast.Spell_8.affordable=true]) || ([gfc.magicmode._spells_count_where_itemId_eq_Spell_9=1] && [gfc.magicmode.learned.Spell_9=true] && [cast.Spell_9.npc_allowed=true] && [cast.Spell_9.affordable=true]) || ([gfc.magicmode._spells_count_where_itemId_eq_Spell_10=1] && [gfc.magicmode.learned.Spell_10=true] && [cast.Spell_10.npc_allowed=true] && [cast.Spell_10.affordable=true]) || ([gfc.magicmode._spells_count_where_itemId_eq_Spell_11=1] && [gfc.magicmode.learned.Spell_11=true] && [cast.Spell_11.npc_allowed=true] && [cast.Spell_11.affordable=true]) || ([gfc.magicmode._spells_count_where_itemId_eq_Spell_12=1] && [gfc.magicmode.learned.Spell_12=true] && [cast.Spell_12.npc_allowed=true] && [cast.Spell_12.affordable=true]) || ([gfc.magicmode._spells_count_where_itemId_eq_Spell_13=1] && [gfc.magicmode.learned.Spell_13=true] && [cast.Spell_13.npc_allowed=true] && [cast.Spell_13.affordable=true]) || ([gfc.magicmode._spells_count_where_itemId_eq_Spell_14=1] && [gfc.magicmode.learned.Spell_14=true] && [cast.Spell_14.npc_allowed=true] && [cast.Spell_14.affordable=true]) || ([gfc.magicmode._spells_count_where_itemId_eq_Spell_15=1] && [gfc.magicmode.learned.Spell_15=true] && [cast.Spell_15.npc_allowed=true] && [cast.Spell_15.affordable=true]) || ([gfc.magicmode._spells_count_where_itemId_eq_Spell_16=1] && [gfc.magicmode.learned.Spell_16=true] && [cast.Spell_16.npc_allowed=true] && [cast.Spell_16.affordable=true]) || ([gfc.magicmode._spells_count_where_itemId_eq_Spell_17=1] && [gfc.magicmode.learned.Spell_17=true] && [cast.Spell_17.npc_allowed=true] && [cast.Spell_17.affordable=true]) || ([gfc.magicmode._spells_count_where_itemId_eq_Spell_18=1] && [gfc.magicmode.learned.Spell_18=true] && [cast.Spell_18.npc_allowed=true] && [cast.Spell_18.affordable=true]) || ([gfc.magicmode._spells_count_where_itemId_eq_Spell_19=1] && [gfc.magicmode.learned.Spell_19=true] && [cast.Spell_19.npc_allowed=true] && [cast.Spell_19.affordable=true]) || ([gfc.magicmode._spells_count_where_itemId_eq_Spell_20=1] && [gfc.magicmode.learned.Spell_20=true] && [cast.Spell_20.npc_allowed=true] && [cast.Spell_20.affordable=true]) || ([gfc.magicmode._spells_count_where_itemId_eq_Spell_27=1] && [gfc.magicmode.learned.Spell_27=true] && [cast.Spell_27.npc_allowed=true]) || ([gfc.magicmode._spells_count_where_itemId_eq_Spell_21=1] && [gfc.magicmode.learned.Spell_21=true] && [cast.Spell_21.npc_allowed=true]) || ([gfc.magicmode._spells_count_where_itemId_eq_Spell_28=1] && [gfc.magicmode.learned.Spell_28=true] && [cast.Spell_28.npc_allowed=true]) || ([gfc.magicmode._spells_count_where_itemId_eq_Spell_31=1] && [gfc.magicmode.learned.Spell_31=true] && [cast.Spell_31.npc_allowed=true] && [cast.Spell_31.affordable=true]) || ([gfc.magicmode._spells_count_where_itemId_eq_Spell_32=1] && [gfc.magicmode.learned.Spell_32=true] && [cast.Spell_32.npc_allowed=true] && [cast.Spell_32.affordable=true]) || ([gfc.magicmode._spells_count_where_itemId_eq_Spell_33=1] && [gfc.magicmode.learned.Spell_33=true] && [cast.Spell_33.npc_allowed=true] && [cast.Spell_33.affordable=true]) || ([gfc.magicmode._spells_count_where_itemId_eq_Spell_29=1] && [gfc.magicmode.learned.Spell_29=true] && [cast.Spell_29.npc_allowed=true] && [cast.Spell_29.affordable=true]) || ([gfc.magicmode._spells_count_where_itemId_eq_Spell_34=1] && [gfc.magicmode.learned.Spell_34=true] && [cast.Spell_34.npc_allowed=true] && [cast.Spell_34.affordable=true]))"
+    },
+    {
+      "TileID": "tile-3",
+      "Title": "Compliment",
+      "Subtitle": "",
+      "Icon": "face-kiss",
+      "ActionList": [
+        {
+          "Index": 0,
+          "AdvancedLogic": {
+            "else_when_no_matches": {
+              "route_options": []
+            },
+            "availability_condition": {
+              "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/entity.entitytype in magical_person/entity.alive in true/entity.is_rival_coven=1/entity.entityid=<npc:entityid>/gfc.magicmode._rival_coven_contains_entityid_{genesis.npcentityid} in true]"
+            },
+            "cases": [
+              {
+                "if": {
+                  "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/entity.entitytype in magical_person/entity.alive in true/entity.is_rival_coven=1/entity.entityid=<npc:entityid>/gfc.magicmode._rival_coven_contains_entityid_{genesis.npcentityid} in true/entity.alive not in {npc.IsFriend},{npc.IsCurrentLover}]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_MODIFY_PROPERTY=magicmode:rival_hostility:+2>>BP_COMPLIMENT",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/entity.entitytype in magical_person/entity.alive in true/entity.is_rival_coven=1/entity.entityid=<npc:entityid>/gfc.magicmode._rival_coven_contains_entityid_{genesis.npcentityid} in true/entity.alive in {npc.IsFriend},{npc.IsCurrentLover}]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_COMPLIMENT",
+                      "weight": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "SecondLine": "Give <npc:him|her> a compliment",
+      "FocusMemoryKey": "entity"
+    },
+    {
+      "TileID": "tile-4",
+      "Title": "Conversation",
+      "Subtitle": "",
+      "Icon": "users",
+      "ActionList": [
+        {
+          "Index": 0,
+          "AdvancedLogic": {
+            "else_when_no_matches": {
+              "route_options": []
+            },
+            "availability_condition": {
+              "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/entity.entitytype in magical_person/entity.alive in true/entity.is_rival_coven=1/entity.entityid=<npc:entityid>/gfc.magicmode._rival_coven_contains_entityid_{genesis.npcentityid} in true]"
+            },
+            "cases": [
+              {
+                "if": {
+                  "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/entity.entitytype in magical_person/entity.alive in true/entity.is_rival_coven=1/entity.entityid=<npc:entityid>/gfc.magicmode._rival_coven_contains_entityid_{genesis.npcentityid} in true/entity.alive not in {npc.IsFriend},{npc.IsCurrentLover}]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_MODIFY_PROPERTY=magicmode:rival_hostility:+2>>BP_CONVERSATION",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/entity.entitytype in magical_person/entity.alive in true/entity.is_rival_coven=1/entity.entityid=<npc:entityid>/gfc.magicmode._rival_coven_contains_entityid_{genesis.npcentityid} in true/entity.alive in {npc.IsFriend},{npc.IsCurrentLover}]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_CONVERSATION",
+                      "weight": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "SecondLine": "Have a conversation with <npc:him|her>",
+      "FocusMemoryKey": "entity"
+    },
+    {
+      "TileID": "tile-5",
+      "Title": "Duel",
+      "Subtitle": "",
+      "Icon": "witches-and-wizzards_duel",
+      "ActionList": [
+        {
+          "Index": 0,
+          "ConditionList": [],
+          "AdvancedLogic": {
+            "preserve_parent_list": true,
+            "cases": [
+              {
+                "if": {
+                  "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/entity.entitytype in magical_person/entity.alive in true/entity.is_rival_coven=1/entity.entityid=<npc:entityid>/gfc.magicmode._rival_coven_contains_entityid_{genesis.npcentityid} in true/gfc.magicmode._DuelOpponent_count=0/entity.alive not in {npc.IsFriend},{npc.IsCurrentLover}]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_MODIFY_PROPERTY=magicmode:rival_hostility:+2>>BP_GFC_SET_STRING=magicmode:candidate.entity_id:<npc:entityid>>>BP_ADD_TO_GFC_COLLECTION=magicmode:DuelOpponent:<GFC.magicmode.candidate.entity_id>>>BP_GFC_MODIFY_PROPERTY=magicmode:DuelFromForage:=0>>BP_GFC_SET_STRING=magicmode:DuelSessionState:offered>>scenario.magicmode.challengeDuelBegin",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/entity.entitytype in magical_person/entity.alive in true/entity.is_rival_coven=1/entity.entityid=<npc:entityid>/gfc.magicmode._rival_coven_contains_entityid_{genesis.npcentityid} in true/gfc.magicmode._DuelOpponent_count=0/entity.alive in {npc.IsFriend},{npc.IsCurrentLover}]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_SET_STRING=magicmode:candidate.entity_id:<npc:entityid>>>BP_ADD_TO_GFC_COLLECTION=magicmode:DuelOpponent:<GFC.magicmode.candidate.entity_id>>>BP_GFC_MODIFY_PROPERTY=magicmode:DuelFromForage:=0>>BP_GFC_SET_STRING=magicmode:DuelSessionState:offered>>scenario.magicmode.challengeDuelBegin",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/entity.entitytype in magical_person/entity.alive in true/entity.is_rival_coven=1/entity.entityid=<npc:entityid>/gfc.magicmode._rival_coven_contains_entityid_{genesis.npcentityid} in true/gfc.magicmode._DuelOpponent_count=1/gfc.magicmode._DuelOpponent_contains_entityid_<GFC.magicmode.candidate.entity_id> in true/entity.alive not in {npc.IsFriend},{npc.IsCurrentLover}]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_MODIFY_PROPERTY=magicmode:rival_hostility:+2>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:DuelOpponent:<GFC.magicmode.candidate.entity_id>>>BP_GFC_SET_STRING=magicmode:candidate.entity_id:<npc:entityid>>>BP_ADD_TO_GFC_COLLECTION=magicmode:DuelOpponent:<GFC.magicmode.candidate.entity_id>>>BP_GFC_MODIFY_PROPERTY=magicmode:DuelFromForage:=0>>BP_GFC_SET_STRING=magicmode:DuelSessionState:offered>>scenario.magicmode.challengeDuelBegin",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/entity.entitytype in magical_person/entity.alive in true/entity.is_rival_coven=1/entity.entityid=<npc:entityid>/gfc.magicmode._rival_coven_contains_entityid_{genesis.npcentityid} in true/gfc.magicmode._DuelOpponent_count=1/gfc.magicmode._DuelOpponent_contains_entityid_<GFC.magicmode.candidate.entity_id> in true/entity.alive in {npc.IsFriend},{npc.IsCurrentLover}]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_REMOVE_FROM_GFC_COLLECTION=magicmode:DuelOpponent:<GFC.magicmode.candidate.entity_id>>>BP_GFC_SET_STRING=magicmode:candidate.entity_id:<npc:entityid>>>BP_ADD_TO_GFC_COLLECTION=magicmode:DuelOpponent:<GFC.magicmode.candidate.entity_id>>>BP_GFC_MODIFY_PROPERTY=magicmode:DuelFromForage:=0>>BP_GFC_SET_STRING=magicmode:DuelSessionState:offered>>scenario.magicmode.challengeDuelBegin",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              }
+            ],
+            "availability_condition": {
+              "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/entity.entitytype in magical_person/entity.alive in true/entity.is_rival_coven=1/entity.entityid=<npc:entityid>/gfc.magicmode._rival_coven_contains_entityid_{genesis.npcentityid} in true]"
+            },
+            "else_when_no_matches": {
+              "route_options": []
+            }
+          }
+        }
+      ],
+      "SecondLine": "Duel <npc:him|her>",
+      "FocusMemoryKey": "entity",
+      "IsEnabled": "true"
+    },
+    {
+      "TileID": "tile-6",
+      "Title": "Gift",
+      "Subtitle": "",
+      "Icon": "gift",
+      "ActionList": [
+        {
+          "Index": 0,
+          "AdvancedLogic": {
+            "else_when_no_matches": {
+              "route_options": []
+            },
+            "availability_condition": {
+              "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/entity.entitytype in magical_person/entity.alive in true/entity.is_rival_coven=1/entity.entityid=<npc:entityid>/gfc.magicmode._rival_coven_contains_entityid_{genesis.npcentityid} in true]"
+            },
+            "cases": [
+              {
+                "if": {
+                  "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/entity.entitytype in magical_person/entity.alive in true/entity.is_rival_coven=1/entity.entityid=<npc:entityid>/gfc.magicmode._rival_coven_contains_entityid_{genesis.npcentityid} in true/entity.alive not in {npc.IsFriend},{npc.IsCurrentLover}]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_MODIFY_PROPERTY=magicmode:rival_hostility:+2>>BP_GIFT",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/entity.entitytype in magical_person/entity.alive in true/entity.is_rival_coven=1/entity.entityid=<npc:entityid>/gfc.magicmode._rival_coven_contains_entityid_{genesis.npcentityid} in true/entity.alive in {npc.IsFriend},{npc.IsCurrentLover}]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GIFT",
+                      "weight": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "SecondLine": "Give <npc:him|her> a gift",
+      "FocusMemoryKey": "entity"
+    },
+    {
+      "TileID": "tile.list.magicmode.witch.GivePotion",
+      "Title": "Give Potion",
+      "Subtitle": "",
+      "Icon": "witches-and-wizzards_potion-inventory",
+      "ActionList": [
+        {
+          "Index": 0,
+          "AdvancedLogic": {
+            "preserve_parent_list": true,
+            "else_when_no_matches": {
+              "route_options": []
+            },
+            "availability_condition": {
+              "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/entity.entitytype in magical_person/entity.alive in true/entity.is_rival_coven=1/entity.entityid=<npc:entityid>/gfc.magicmode._rival_coven_contains_entityid_{genesis.npcentityid} in true]"
+            },
+            "cases": [
+              {
+                "if": {
+                  "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/entity.entitytype in magical_person/entity.alive in true/entity.is_rival_coven=1/entity.entityid=<npc:entityid>/gfc.magicmode._rival_coven_contains_entityid_{genesis.npcentityid} in true/entity.alive not in {npc.IsFriend},{npc.IsCurrentLover}]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_MODIFY_PROPERTY=magicmode:rival_hostility:+2>>BP_SET_GENESIS_VAR=mm_tel_cast_entry_surface|type=string:coven_menu>>BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_potion_offer_fixed_target|type=string:<npc:entityid>>>BP_SET_GENESIS_VAR=mm_potion_offer_fixed_sexuality:<npc:sexuality>>>BP_SET_GENESIS_VAR=mm_potion_offer_state:ready>>BP_SHOW_LIST=genesis_magicmode_give_potion_inventory|push",
+                      "scenario_file": "genesis_magicmode_npc_potion_offers",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/entity.entitytype in magical_person/entity.alive in true/entity.is_rival_coven=1/entity.entityid=<npc:entityid>/gfc.magicmode._rival_coven_contains_entityid_{genesis.npcentityid} in true/entity.alive in {npc.IsFriend},{npc.IsCurrentLover}]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_SET_GENESIS_VAR=mm_tel_cast_entry_surface|type=string:coven_menu>>BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_potion_offer_fixed_target|type=string:<npc:entityid>>>BP_SET_GENESIS_VAR=mm_potion_offer_fixed_sexuality:<npc:sexuality>>>BP_SET_GENESIS_VAR=mm_potion_offer_state:ready>>BP_SHOW_LIST=genesis_magicmode_give_potion_inventory|push",
+                      "scenario_file": "genesis_magicmode_npc_potion_offers",
+                      "weight": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "SecondLine": "Offer <npc:him|her> a magical brew",
+      "FocusMemoryKey": "entity",
+      "ButtonStyle": "arrow",
+      "IsEnabled": "[person.age>=18] && (([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_1>0] && [gfc.magicmode.learned.Pot_1 in true] && [gfc.magicmode.known.pot_1.entity_id!=] && [gfc.magicmode.stock.pot_1.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_1=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_1=1]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_2>0] && [gfc.magicmode.learned.Pot_2 in true] && [gfc.magicmode.known.pot_2.entity_id!=] && [gfc.magicmode.stock.pot_2.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_2=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_2=1]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_3>0] && [gfc.magicmode.learned.Pot_3 in true] && [gfc.magicmode.known.pot_3.entity_id!=] && [gfc.magicmode.stock.pot_3.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_3=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_3=1]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_4>0] && [gfc.magicmode.learned.Pot_4 in true] && [gfc.magicmode.known.pot_4.entity_id!=] && [gfc.magicmode.stock.pot_4.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_4=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_4=1]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_6>0] && [gfc.magicmode.learned.Pot_6 in true] && [gfc.magicmode.known.pot_6.entity_id!=] && [gfc.magicmode.stock.pot_6.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_6=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_6=1]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_7>0] && [gfc.magicmode.learned.Pot_7 in true] && [gfc.magicmode.known.pot_7.entity_id!=] && [gfc.magicmode.stock.pot_7.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_7=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_7=1]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_8>0] && [gfc.magicmode.learned.Pot_8 in true] && [gfc.magicmode.known.pot_8.entity_id!=] && [gfc.magicmode.stock.pot_8.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_8=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_8=1]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_9>0] && [gfc.magicmode.learned.Pot_9 in true] && [gfc.magicmode.known.pot_9.entity_id!=] && [gfc.magicmode.stock.pot_9.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_9=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_9=1]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_10>0] && [gfc.magicmode.learned.Pot_10 in true] && [gfc.magicmode.known.pot_10.entity_id!=] && [gfc.magicmode.stock.pot_10.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_10=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_10=1]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_11>0] && [gfc.magicmode.learned.Pot_11 in true] && [gfc.magicmode.known.pot_11.entity_id!=] && [gfc.magicmode.stock.pot_11.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_11=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_11=1]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_12>0] && [gfc.magicmode.learned.Pot_12 in true] && [gfc.magicmode.known.pot_12.entity_id!=] && [gfc.magicmode.stock.pot_12.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_12=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_12=1]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_13>0] && [gfc.magicmode.learned.Pot_13 in true] && [gfc.magicmode.known.pot_13.entity_id!=] && [gfc.magicmode.stock.pot_13.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_13=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_13=1]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_14>0] && [gfc.magicmode.learned.Pot_14 in true] && [gfc.magicmode.known.pot_14.entity_id!=] && [gfc.magicmode.stock.pot_14.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_14=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_14=1]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_15>0] && [gfc.magicmode.learned.Pot_15 in true] && [gfc.magicmode.known.pot_15.entity_id!=] && [gfc.magicmode.stock.pot_15.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_15=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_15=1]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_16>0] && [gfc.magicmode.learned.Pot_16 in true] && [gfc.magicmode.known.pot_16.entity_id!=] && [gfc.magicmode.stock.pot_16.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_16=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_16=1]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_17>0] && [gfc.magicmode.learned.Pot_17 in true] && [gfc.magicmode.known.pot_17.entity_id!=] && [gfc.magicmode.stock.pot_17.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_17=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_17=1]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_18>0] && [gfc.magicmode.learned.Pot_18 in true] && [gfc.magicmode.known.pot_18.entity_id!=] && [gfc.magicmode.stock.pot_18.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_18=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_18=1]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_19>0] && [gfc.magicmode.learned.Pot_19 in true] && [gfc.magicmode.known.pot_19.entity_id!=] && [gfc.magicmode.stock.pot_19.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_19=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_19=1]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_20>0] && [gfc.magicmode.learned.Pot_20 in true] && [gfc.magicmode.known.pot_20.entity_id!=] && [gfc.magicmode.stock.pot_20.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_20=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_20=1]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_21>0] && [gfc.magicmode.learned.Pot_21 in true] && [gfc.magicmode.known.pot_21.entity_id!=] && [gfc.magicmode.stock.pot_21.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_21=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_21=1] && [person.menu_type not in Parent,Child,Lover]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_22>0] && [gfc.magicmode.learned.Pot_22 in true] && [gfc.magicmode.known.pot_22.entity_id!=] && [gfc.magicmode.stock.pot_22.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_22=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_22=1]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_23>0] && [gfc.magicmode.learned.Pot_23 in true] && [gfc.magicmode.known.pot_23.entity_id!=] && [gfc.magicmode.stock.pot_23.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_23=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_23=1] && [person.sexuality=Straight|Bisexual|Gay]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_24>0] && [gfc.magicmode.learned.Pot_24 in true] && [gfc.magicmode.known.pot_24.entity_id!=] && [gfc.magicmode.stock.pot_24.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_24=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_24=1] && [person.promotion_state=ready|no_job|too_soon|ceiling]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_25>0] && [gfc.magicmode.learned.Pot_25 in true] && [gfc.magicmode.known.pot_25.entity_id!=] && [gfc.magicmode.stock.pot_25.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_25=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_25=1]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_26>0] && [gfc.magicmode.learned.Pot_26 in true] && [gfc.magicmode.known.pot_26.entity_id!=] && [gfc.magicmode.stock.pot_26.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_26=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_26=1]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_27>0] && [gfc.magicmode.learned.Pot_27 in true] && [gfc.magicmode.known.pot_27.entity_id!=] && [gfc.magicmode.stock.pot_27.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_27=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_27=1] && [person.transformed!=1]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_28>0] && [gfc.magicmode.learned.Pot_28 in true] && [gfc.magicmode.known.pot_28.entity_id!=] && [gfc.magicmode.stock.pot_28.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_28=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_28=1] && [person.fire_state=fired|no_job]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_29>0] && [gfc.magicmode.learned.Pot_29 in true] && [gfc.magicmode.known.pot_29.entity_id!=] && [gfc.magicmode.stock.pot_29.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_29=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_29=1]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_30>0] && [gfc.magicmode.learned.Pot_30 in true] && [gfc.magicmode.known.pot_30.entity_id!=] && [gfc.magicmode.stock.pot_30.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_30=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_30=1] && [person.death_within_10_years=true|false]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_31>0] && [gfc.magicmode.learned.Pot_31 in true] && [gfc.magicmode.known.pot_31.entity_id!=] && [gfc.magicmode.stock.pot_31.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_31=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_31=1]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_32>0] && [gfc.magicmode.learned.Pot_32 in true] && [gfc.magicmode.known.pot_32.entity_id!=] && [gfc.magicmode.stock.pot_32.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_32=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_32=1]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_33>0] && [gfc.magicmode.learned.Pot_33 in true] && [gfc.magicmode.known.pot_33.entity_id!=] && [gfc.magicmode.stock.pot_33.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_33=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_33=1]) || ([gfc.magicmode._PotionInventory_count_whereall_count_ge_1__and__itemId_eq_Pot_34>0] && [gfc.magicmode.learned.Pot_34 in true] && [gfc.magicmode.known.pot_34.entity_id!=] && [gfc.magicmode.stock.pot_34.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_34=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_34=1]))"
+    },
+    {
+      "TileID": "tile-7",
+      "Title": "یه شب تا صبح",
+      "Subtitle": "",
+      "Icon": "heart-black",
+      "ActionList": [
+        {
+          "Index": 0,
+          "AdvancedLogic": {
+            "else_when_no_matches": {
+              "route_options": []
+            },
+            "availability_condition": {
+              "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/entity.entitytype in magical_person/entity.alive in true/entity.is_rival_coven=1/entity.entityid=<npc:entityid>/gfc.magicmode._rival_coven_contains_entityid_{genesis.npcentityid} in true]"
+            },
+            "cases": [
+              {
+                "if": {
+                  "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/entity.entitytype in magical_person/entity.alive in true/entity.is_rival_coven=1/entity.entityid=<npc:entityid>/gfc.magicmode._rival_coven_contains_entityid_{genesis.npcentityid} in true/entity.alive not in {npc.IsFriend},{npc.IsCurrentLover}]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_MODIFY_PROPERTY=magicmode:rival_hostility:+2>>BP_HOOK_UP",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/entity.entitytype in magical_person/entity.alive in true/entity.is_rival_coven=1/entity.entityid=<npc:entityid>/gfc.magicmode._rival_coven_contains_entityid_{genesis.npcentityid} in true/entity.alive in {npc.IsFriend},{npc.IsCurrentLover}]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_HOOK_UP",
+                      "weight": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "SecondLine": "Hook up with <npc:him|her>",
+      "FocusMemoryKey": "entity"
+    }
+  ]
+}
