@@ -1,0 +1,18 @@
+[
+  {
+    "ScenarioResource": "genesis_magic_mode_v2_playable_preview",
+    "ContainerId": "magicmode"
+  },
+  {
+    "ScenarioResource": "genesis_magicmode_inheritance",
+    "ContainerId": "magicmode"
+  },
+  {
+    "ScenarioResource": "genesis_magicmode_telemetry",
+    "ContainerId": "magicmode"
+  },
+  {
+    "ScenarioResource": "genesis_magicmode_dumb_scenarios",
+    "ContainerId": "magicmode"
+  }
+]

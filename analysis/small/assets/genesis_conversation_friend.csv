@@ -1,0 +1,2 @@
+ScenarioID,IsEntryPoint,HeroAge,Filter,Style,Title,Body,ExteriorTitle,FeedbackStyleScenario,EntryNarrative,EmojiString,ChoiceList,ConfirmationString,ActionList,IntValue,StringValue,ScenarioID,DropDownList,DropDownTitles,SliderList,SliderTitles,Impacts,ResultNarratives,GiveItem
+CONVERSATION001,X,,[hero.friend],0,Conversation,Have a conversation with: <friend>,Special,,,users,[Conversation],,,,,[BP_CONVERSATION],,,,,,,

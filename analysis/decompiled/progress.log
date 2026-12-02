@@ -1,0 +1,68 @@
+12:27:39 header stats: 15 dex, 87709 classes, 676190 methods
+12:27:39 === LOADING assets/audience_network/classes.dex ===
+12:27:39 assets/audience_network/classes.dex: 38 classes | targets=38 (ALL - small dex)
+12:27:40 assets/audience_network/classes.dex progress 25/38
+12:27:40 assets/audience_network/classes.dex DONE decompiled=38 failed=0 bytes=8066 elapsed=0.9s
+12:27:40 === LOADING assets/audience_network/classes2.dex ===
+12:27:45 assets/audience_network/classes2.dex: 3292 classes | targets=10
+12:27:49 assets/audience_network/classes2.dex DONE decompiled=10 failed=0 bytes=2918 elapsed=9.2s
+12:27:49 === LOADING classes.dex ===
+12:28:00 classes.dex: 8423 classes | targets=12
+12:28:15 classes.dex DONE decompiled=12 failed=0 bytes=2600 elapsed=25.6s
+12:28:16 === LOADING classes10.dex ===
+12:28:26 classes10.dex: 9020 classes | targets=90
+12:29:13 classes10.dex progress 25/90
+12:30:00 classes10.dex progress 50/90
+12:30:47 classes10.dex progress 75/90
+12:31:18 classes10.dex DONE decompiled=90 failed=0 bytes=19447 elapsed=181.6s
+12:31:20 === LOADING classes11.dex ===
+12:31:28 classes11.dex: 5657 classes | targets=12
+12:32:00 classes11.dex DONE decompiled=12 failed=0 bytes=2539 elapsed=39.9s
+12:32:03 === LOADING classes12.dex ===
+12:32:03 classes12.dex: 50 classes | targets=50 (ALL - small dex)
+12:33:22 === LOADING classes12.dex ===
+12:33:22 classes12.dex loaded in 0.1s
+12:33:22 classes12.dex: 50 classes | targets=50 (ALL - small dex)
+12:33:22 classes12.dex progress 25/50
+12:33:23 classes12.dex progress 50/50
+12:33:23 classes12.dex DONE decompiled=50 failed=0 bytes=12956 elapsed=1.5s
+12:33:24 === LOADING classes13.dex ===
+12:33:24 classes13.dex loaded in 0.0s
+12:33:24 classes13.dex: 7 classes | targets=7 (ALL - small dex)
+12:33:24 classes13.dex DONE decompiled=7 failed=0 bytes=880 elapsed=0.2s
+12:33:25 === LOADING classes2.dex ===
+12:33:25 classes2.dex loaded in 0.6s
+12:33:25 classes2.dex: 91 classes | targets=91 (ALL - small dex)
+12:33:26 classes2.dex progress 25/91
+12:33:28 classes2.dex progress 50/91
+12:33:29 classes2.dex progress 75/91
+12:33:30 classes2.dex DONE decompiled=91 failed=0 bytes=44318 elapsed=5.2s
+12:33:31 === LOADING classes3.dex ===
+12:33:40 classes3.dex loaded in 9.7s
+12:33:40 classes3.dex: 8708 classes | targets=9
+12:33:47 classes3.dex DONE decompiled=9 failed=0 bytes=3358 elapsed=16.5s
+12:33:54 === LOADING classes4.dex ===
+12:34:04 classes4.dex loaded in 10.2s
+12:34:04 classes4.dex: 7997 classes | targets=27
+12:34:23 classes4.dex progress 25/27
+12:34:25 classes4.dex DONE decompiled=27 failed=0 bytes=8728 elapsed=31.3s
+12:34:32 === LOADING classes5.dex ===
+12:34:44 classes5.dex loaded in 11.8s
+12:34:44 classes5.dex: 9925 classes | targets=18
+12:35:02 classes5.dex DONE decompiled=18 failed=0 bytes=3416 elapsed=29.5s
+12:35:11 === LOADING classes6.dex ===
+12:35:20 classes6.dex loaded in 9.5s
+12:35:20 classes6.dex: 6352 classes | targets=12
+12:35:29 classes6.dex DONE decompiled=12 failed=0 bytes=4173 elapsed=18.3s
+12:35:36 === LOADING classes7.dex ===
+12:35:46 classes7.dex loaded in 9.8s
+12:35:46 classes7.dex: 11547 classes | targets=10
+12:35:55 classes7.dex DONE decompiled=10 failed=0 bytes=2724 elapsed=18.5s
+12:36:03 === LOADING classes8.dex ===
+12:36:12 classes8.dex loaded in 9.5s
+12:36:12 classes8.dex: 8475 classes | targets=12
+12:36:22 classes8.dex DONE decompiled=12 failed=0 bytes=2614 elapsed=19.4s
+12:36:29 === LOADING classes9.dex ===
+12:36:41 classes9.dex loaded in 11.3s
+12:36:41 classes9.dex: 8127 classes | targets=12
+12:36:51 classes9.dex DONE decompiled=12 failed=0 bytes=2356 elapsed=21.4s

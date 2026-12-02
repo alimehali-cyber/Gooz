@@ -1,0 +1,94 @@
+{
+  "ListID": "list.magicmode.coven",
+  "PresentationMode": "Normal",
+  "RecordBreadCrumb": true,
+  "Sections": [
+    {
+      "BarGraph": {
+        "Style": "STATS",
+        "Title": "Relationship",
+        "Value": "relationship"
+      },
+      "DataSource": "gfc:magicmode:CovenSupreme",
+      "EntityTypeFilter": "magical_person",
+      "FallbackRoutes": [
+        {
+          "ListID": "list.magicmode.witchAlt",
+          "RouteType": "List"
+        }
+      ],
+      "IconProperty": "emoji",
+      "IsVisible": "[gfc.magicmode.in_coven in true][gfc.coven.supreme_is_hero=0]",
+      "SubtitleProperty": "rank_string",
+      "TitleProperty": "name"
+    },
+    {
+      "BarGraph": {
+        "Style": "STATS",
+        "Title": "Relationship",
+        "Value": "relationship"
+      },
+      "DataSource": "gfc:magicmode:coven",
+      "DrawFilter": "rank==2",
+      "EntityTypeFilter": "magical_person",
+      "FallbackRoutes": [
+        {
+          "ListID": "list.magicmode.witchAlt",
+          "RouteType": "List"
+        }
+      ],
+      "Header": "Coven Members",
+      "IconProperty": "emoji",
+      "IsVisible": "[gfc.magicmode.in_coven in true]",
+      "SortTilesByMetric": "witchcraft",
+      "SortTilesIsAscending": false,
+      "SubtitleProperty": "rank_string",
+      "TitleProperty": "name"
+    },
+    {
+      "BarGraph": {
+        "Style": "STATS",
+        "Title": "Relationship",
+        "Value": "relationship"
+      },
+      "DataSource": "gfc:magicmode:coven",
+      "DrawFilter": "rank==1",
+      "EntityTypeFilter": "magical_person",
+      "FallbackRoutes": [
+        {
+          "ListID": "list.magicmode.witchAlt",
+          "RouteType": "List"
+        }
+      ],
+      "IconProperty": "emoji",
+      "IsVisible": "[gfc.magicmode.in_coven in true]",
+      "SortTilesByMetric": "witchcraft",
+      "SortTilesIsAscending": false,
+      "SubtitleProperty": "rank_string",
+      "TitleProperty": "name"
+    },
+    {
+      "BarGraph": {
+        "Style": "STATS",
+        "Title": "Relationship",
+        "Value": "relationship"
+      },
+      "DataSource": "gfc:magicmode:coven",
+      "DrawFilter": "rank==4",
+      "EntityTypeFilter": "magical_person",
+      "FallbackRoutes": [
+        {
+          "ListID": "list.magicmode.witchAlt",
+          "RouteType": "List"
+        }
+      ],
+      "IconProperty": "emoji",
+      "IsVisible": "[gfc.magicmode.in_coven in true]",
+      "SortTilesByMetric": "witchcraft",
+      "SortTilesIsAscending": false,
+      "SubtitleProperty": "rank_string",
+      "TitleProperty": "name"
+    }
+  ],
+  "Title": "Coven"
+}

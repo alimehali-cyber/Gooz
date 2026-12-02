@@ -1,0 +1,2 @@
+ScenarioID,IsEntryPoint,HeroAge,Filter,Style,Title,Body,ExteriorTitle,FeedbackStyleScenario,EntryNarrative,EmojiString,ChoiceList,ConfirmationString,ActionList,IntValue,StringValue,ScenarioID,DropDownList,DropDownTitles,SliderList,SliderTitles,Impacts,ResultNarratives,GiveItem
+ATTACK001,X,,[hero.sibling],0,Attacks hero,Test case for attack hero sibling <sibling>,Special,,,face-angry-curse,[Do it],,"[{""Index"":0,""ConditionList"":[{""BluePrintType"":21,""BluePrintData"":{}}]}]",,,,,,,,,,

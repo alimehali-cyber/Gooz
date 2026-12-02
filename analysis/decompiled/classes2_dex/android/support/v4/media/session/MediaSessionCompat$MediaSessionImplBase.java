@@ -1,0 +1,35 @@
+package android.support.v4.media.session;
+ class MediaSessionCompat$MediaSessionImplBase implements android.support.v4.media.session.MediaSessionCompat$MediaSessionImpl {
+    static final int RCC_PLAYSTATE_NONE;
+    final android.media.AudioManager mAudioManager;
+    volatile android.support.v4.media.session.MediaSessionCompat$Callback mCallback;
+    boolean mCaptioningEnabled;
+    private final android.content.Context mContext;
+    final android.os.RemoteCallbackList mControllerCallbacks;
+    boolean mDestroyed;
+    android.os.Bundle mExtras;
+    int mFlags;
+    private android.support.v4.media.session.MediaSessionCompat$MediaSessionImplBase$MessageHandler mHandler;
+    boolean mIsActive;
+    int mLocalStream;
+    final Object mLock;
+    private final android.content.ComponentName mMediaButtonReceiverComponentName;
+    private final android.app.PendingIntent mMediaButtonReceiverIntent;
+    android.support.v4.media.MediaMetadataCompat mMetadata;
+    java.util.List mQueue;
+    CharSequence mQueueTitle;
+    int mRatingType;
+    final android.media.RemoteControlClient mRcc;
+    android.support.v4.media.session.MediaSessionCompat$RegistrationCallbackHandler mRegistrationCallbackHandler;
+    private androidx.media.MediaSessionManager$RemoteUserInfo mRemoteUserInfo;
+    int mRepeatMode;
+    android.app.PendingIntent mSessionActivity;
+    final android.os.Bundle mSessionInfo;
+    int mShuffleMode;
+    android.support.v4.media.session.PlaybackStateCompat mState;
+    private final android.support.v4.media.session.MediaSessionCompat$MediaSessionImplBase$MediaSessionStub mStub;
+    private final android.support.v4.media.session.MediaSessionCompat$Token mToken;
+    private androidx.media.VolumeProviderCompat$Callback mVolumeCallback;
+    androidx.media.VolumeProviderCompat mVolumeProvider;
+    int mVolumeType;
+}

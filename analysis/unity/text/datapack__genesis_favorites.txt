@@ -1,0 +1,11 @@
+{
+  "SchemaVersion": 1,
+  "Items": [
+    {
+      "ListReference": "T4",
+      "TileID": "tile.magicmode.mainFlowSample",
+      "SettingsTitle": "Magic",
+      "IapGate": "MAGIC_MODE"
+    }
+  ]
+}

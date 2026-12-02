@@ -1,0 +1,112 @@
+{
+ "dexes": [
+  {
+   "file": "assets/audience_network/classes.dex",
+   "size": 57076,
+   "class_defs": 38,
+   "method_ids": 39,
+   "field_ids": 62
+  },
+  {
+   "file": "assets/audience_network/classes2.dex",
+   "size": 5237600,
+   "class_defs": 3292,
+   "method_ids": 28436,
+   "field_ids": 14181
+  },
+  {
+   "file": "classes.dex",
+   "size": 11669680,
+   "class_defs": 8423,
+   "method_ids": 64168,
+   "field_ids": 30266
+  },
+  {
+   "file": "classes10.dex",
+   "size": 8801396,
+   "class_defs": 9020,
+   "method_ids": 65481,
+   "field_ids": 26618
+  },
+  {
+   "file": "classes11.dex",
+   "size": 7497992,
+   "class_defs": 5657,
+   "method_ids": 63857,
+   "field_ids": 23920
+  },
+  {
+   "file": "classes12.dex",
+   "size": 80704,
+   "class_defs": 50,
+   "method_ids": 667,
+   "field_ids": 209
+  },
+  {
+   "file": "classes13.dex",
+   "size": 1972,
+   "class_defs": 7,
+   "method_ids": 8,
+   "field_ids": 8
+  },
+  {
+   "file": "classes2.dex",
+   "size": 724140,
+   "class_defs": 91,
+   "method_ids": 3642,
+   "field_ids": 1053
+  },
+  {
+   "file": "classes3.dex",
+   "size": 10410032,
+   "class_defs": 8708,
+   "method_ids": 58305,
+   "field_ids": 21955
+  },
+  {
+   "file": "classes4.dex",
+   "size": 9053392,
+   "class_defs": 7997,
+   "method_ids": 65487,
+   "field_ids": 31404
+  },
+  {
+   "file": "classes5.dex",
+   "size": 9970824,
+   "class_defs": 9925,
+   "method_ids": 65510,
+   "field_ids": 42680
+  },
+  {
+   "file": "classes6.dex",
+   "size": 8084012,
+   "class_defs": 6352,
+   "method_ids": 65338,
+   "field_ids": 30343
+  },
+  {
+   "file": "classes7.dex",
+   "size": 8256616,
+   "class_defs": 11547,
+   "method_ids": 65311,
+   "field_ids": 34777
+  },
+  {
+   "file": "classes8.dex",
+   "size": 8261264,
+   "class_defs": 8475,
+   "method_ids": 65459,
+   "field_ids": 36898
+  },
+  {
+   "file": "classes9.dex",
+   "size": 9219860,
+   "class_defs": 8127,
+   "method_ids": 64482,
+   "field_ids": 40435
+  }
+ ],
+ "total_classes": 87709,
+ "total_method_ids": 676190,
+ "total_field_ids": 334809
+}

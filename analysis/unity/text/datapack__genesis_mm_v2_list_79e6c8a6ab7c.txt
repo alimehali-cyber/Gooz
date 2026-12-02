@@ -1,0 +1,155 @@
+{
+  "ListID": "list.magicmode.potions",
+  "Title": "Potions",
+  "PresentationMode": "Normal",
+  "RecordBreadCrumb": true,
+  "Items": [
+    {
+      "TileID": "tile-1",
+      "Title": "Brew",
+      "Icon": "witches-and-wizzards_brew-potion",
+      "ActionList": [
+        {
+          "AdvancedLogic": {
+            "cases": [
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.ingredient_inventory_migration!=/gfc.magicmode.initiated in true/gfc.magicmode.magical_focus!=/gfc.magicmode.BrewSession>=0/gfc.magicmode.BrewSession<2147483647]",
+                  "expression": "<GFC.magicmode._Ingredients_count_where_alive_ne_false>>=2"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_MATERIALIZE_STOCK=magicmode:Ingredients:ingredient:genesis_magicmode_ingredient_stock_map:ingredient_inventory_migration:10000>>BP_GFC_MODIFY_PROPERTY=magicmode:BrewSession:+1>>BP_SET_GENESIS_VAR=mmBrewSession:<GFC.magicmode.BrewSession>>>BP_GFC_SET_STRING=magicmode:BrewPhase:ready>>scenario.magicmode.brew",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.ingredient_inventory_migration=/gfc.magicmode.initiated in true/gfc.magicmode.magical_focus!=/gfc.magicmode.BrewSession>=0/gfc.magicmode.BrewSession<2147483647]",
+                  "expression": "<GFC.magicmode.ingredient_stock.data8:potion-ingredients:2>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:3>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:4>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:5>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:6>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:7>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:8>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:9>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:10>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:11>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:12>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:13>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:14>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:15>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:16>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:17>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:18>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:19>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:20>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:21>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:22>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:23>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:24>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:25>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:26>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:27>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:28>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:29>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:30>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:31>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:32>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:33>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:34>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:35>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:36>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:37>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:38>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:39>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:40>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:41>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:42>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:43>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:44>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:45>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:46>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:47>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:48>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:49>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:50>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:51>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:52>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:53>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:54>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:55>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:56>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:57>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:58>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:59>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:60>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:61>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:62>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:63>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:64>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:65>+<GFC.magicmode.ingredient_stock.data8:potion-ingredients:66>>=2"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_MATERIALIZE_STOCK=magicmode:Ingredients:ingredient:genesis_magicmode_ingredient_stock_map:ingredient_inventory_migration:10000>>BP_GFC_MODIFY_PROPERTY=magicmode:BrewSession:+1>>BP_SET_GENESIS_VAR=mmBrewSession:<GFC.magicmode.BrewSession>>>BP_GFC_SET_STRING=magicmode:BrewPhase:ready>>scenario.magicmode.brew",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              }
+            ],
+            "else_when_no_matches": {
+              "route_options": [
+                {
+                  "route_to": "BP_MATERIALIZE_STOCK=magicmode:Ingredients:ingredient:genesis_magicmode_ingredient_stock_map:ingredient_inventory_migration:10000>>scenario.magicmode.brewWithWhat",
+                  "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                  "weight": 1
+                }
+              ]
+            },
+            "preserve_parent_list": true
+          }
+        }
+      ],
+      "Subtitle": "",
+      "SecondLine": "Concoct a potion",
+      "ConfirmationString": ""
+    },
+    {
+      "TileID": "tile-2",
+      "Title": "Forage",
+      "Icon": "witches-and-wizzards_forage",
+      "TileButtonImageOverride": "arrow",
+      "ActionList": [
+        {
+          "AdvancedLogic": {
+            "cases": [
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.specialization=potions]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_MATERIALIZE_STOCK=magicmode:Ingredients:ingredient:genesis_magicmode_ingredient_stock_map:ingredient_inventory_migration:10000>>BP_SHOW_LIST=genesis_mm_v2_list_0d3e5d9cb714|push",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              }
+            ],
+            "else_when_no_matches": {
+              "route_options": [
+                {
+                  "route_to": "BP_MATERIALIZE_STOCK=magicmode:Ingredients:ingredient:genesis_magicmode_ingredient_stock_map:ingredient_inventory_migration:10000>>BP_SHOW_LIST=genesis_mm_v2_list_5374d34c2939|push",
+                  "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "Subtitle": "",
+      "SecondLine": "Retrieve potion ingredients",
+      "ConfirmationString": ""
+    },
+    {
+      "TileID": "tile-3",
+      "Title": "Ingredients",
+      "Icon": "witches-and-wizzards_ingredients",
+      "ActionList": [
+        {
+          "AdvancedLogic": {
+            "else_when_no_matches": {
+              "route_options": [
+                {
+                  "route_to": "BP_MATERIALIZE_STOCK=magicmode:Ingredients:ingredient:genesis_magicmode_ingredient_stock_map:ingredient_inventory_migration:10000>>scenario.magicmode.potionIngredients",
+                  "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "Subtitle": "",
+      "SecondLine": "View your current stock of potion ingredients",
+      "ConfirmationString": "",
+      "IsEnabled": "([gfc.magicmode.ingredient_inventory_migration=] && ([gfc.magicmode.ingredient_stock.data8:potion-ingredients:2>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:3>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:4>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:5>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:6>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:7>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:8>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:9>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:10>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:11>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:12>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:13>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:14>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:15>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:16>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:17>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:18>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:19>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:20>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:21>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:22>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:23>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:24>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:25>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:26>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:27>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:28>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:29>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:30>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:31>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:32>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:33>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:34>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:35>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:36>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:37>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:38>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:39>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:40>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:41>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:42>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:43>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:44>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:45>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:46>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:47>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:48>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:49>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:50>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:51>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:52>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:53>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:54>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:55>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:56>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:57>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:58>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:59>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:60>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:61>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:62>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:63>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:64>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:65>0] || [gfc.magicmode.ingredient_stock.data8:potion-ingredients:66>0])) || ([gfc.magicmode.ingredient_inventory_migration!=] && [gfc.magicmode._Ingredients_count_where_alive_ne_false>0])"
+    },
+    {
+      "TileID": "tile-4",
+      "Title": "Potion Inventory",
+      "Icon": "witches-and-wizzards_potion-inventory",
+      "TileButtonImageOverride": "arrow",
+      "ActionList": [
+        {
+          "AdvancedLogic": {
+            "else_when_no_matches": {
+              "route_options": [
+                {
+                  "route_to": "BP_SHOW_LIST=genesis_mm_v2_list_383ec7188803|push",
+                  "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "Subtitle": "",
+      "SecondLine": "View your current stock of brewed potions",
+      "ConfirmationString": "",
+      "IsEnabled": "true && [gfc.magicmode._PotionInventory_count_where_count_ge_1>0]",
+      "RefreshPresentation": true,
+      "RefreshIsEnabled": true
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+ScenarioID,IsEntryPoint,HeroAge,Filter,Style,Title,Body,ExteriorTitle,FeedbackStyleScenario,EntryNarrative,EmojiString,ChoiceList,ConfirmationString,ActionList,IntValue,StringValue,ScenarioID,DropDownList,DropDownTitles,SliderList,SliderTitles,Impacts,ResultNarratives,GiveItem
+HERO_DEATH001,X,,,1,Hero Death,Hero will die by natural causes,Obituary,,,skull-and-bones,[Do it],,,,,[BP_HERO_DEATH],,,,,,,

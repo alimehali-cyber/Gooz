@@ -1,0 +1,94 @@
+{
+  "achievements": [
+    {
+      "id": "acGenesisMagicBlessedBe",
+      "header": "Magic Mode",
+      "emoji": "witches-and-wizzards_chant-activity",
+      "title": "Blessed Be",
+      "description": "Join a coven",
+      "filter": "[gfc.magicmode.in_coven in true]",
+      "debugOnly": false
+    },
+    {
+      "id": "acGenesisMagicSarahPaulson",
+      "header": "Magic Mode",
+      "emoji": "witches-and-wizzards_magical-tome",
+      "title": "Sarah Paulson",
+      "description": "Become the Supreme of your coven",
+      "filter": "[hero.alive in true/gfc.magicmode.in_coven in true/gfc.magicmode.rank in Supreme]",
+      "debugOnly": false
+    },
+    {
+      "id": "acGenesisMagicWhosAGoodBoy",
+      "header": "Magic Mode",
+      "emoji": "face-frog",
+      "title": "Who's a Good Boy?",
+      "description": "Turn an enemy into an animal",
+      "filter": "<hero:age> >= 0",
+      "debugOnly": true
+    },
+    {
+      "id": "acGenesisMagicTrotIntoMyHeart",
+      "header": "Magic Mode",
+      "emoji": "magic-mode_centaur_04",
+      "title": "Trot Into My Heart",
+      "description": "Receive a blessing from a centaur",
+      "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.ingredient_inventory_migration!=/gfc.magicmode.ForageSessionHeroAge=<hero:age>/gfc.magicmode.forage.session_state=centaur_complete/gfc.magicmode.CentaurSeenThisAge=1/gfc.magicmode.ForageSessionCount>=2/gfc.magicmode.ForageSessionCount<=3/gfc.magicmode.forage.centaur.entity_id!=/gfc.magicmode._ForageEncounters_count_whereall_entityid_eq_<GFC.magicmode.forage.centaur.entity_id>__and__role_eq_centaur=1/gfc.magicmode.SessionBiomeType!=/gfc.magicmode.forage.ingredient_1.entity_id!=/gfc.magicmode._Ingredients_count_whereall_entityid_eq_<GFC.magicmode.forage.ingredient_1.entity_id>__and__entitytype_eq_ingredient=1/gfc.magicmode.SessionBiomeType=<object:<GFC.magicmode.forage.ingredient_1.entity_id>.ingredientType>/gfc.magicmode.forage.current.entity_id!=/gfc.magicmode._Ingredients_count_whereall_entityid_eq_<GFC.magicmode.forage.current.entity_id>__and__entitytype_eq_ingredient=1/gfc.magicmode.SessionBiomeType=<object:<GFC.magicmode.forage.current.entity_id>.ingredientType>]",
+      "debugOnly": false
+    },
+    {
+      "id": "acGenesisMagicWandCrossedLovers",
+      "header": "Magic Mode",
+      "emoji": "crossed-swords",
+      "title": "Wand-Crossed Lovers",
+      "description": "Date a rival witch",
+      "filter": "[hero.alive in true/gfc.magicmode.initiated in true/gfc.magicmode._rival_coven_count_where_lover_eq_1=1]",
+      "debugOnly": false
+    },
+    {
+      "id": "acGenesisMagicSpellslinger",
+      "header": "Magic Mode",
+      "emoji": "witches-and-wizzards_cast-spell",
+      "title": "Spellslinger",
+      "description": "Learn all spells",
+      "filter": "[hero.alive in true/gfc.magicmode.initiated in true/gfc.magicmode.learned.Spell_1 in true/gfc.magicmode.known.spell_1.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_1=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_1.entity_id>__and__itemId_eq_Spell_1=1/gfc.magicmode.learned.Spell_2 in true/gfc.magicmode.known.spell_2.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_2=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_2.entity_id>__and__itemId_eq_Spell_2=1/gfc.magicmode.learned.Spell_3 in true/gfc.magicmode.known.spell_3.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_3=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_3.entity_id>__and__itemId_eq_Spell_3=1/gfc.magicmode.learned.Spell_4 in true/gfc.magicmode.known.spell_4.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_4=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_4.entity_id>__and__itemId_eq_Spell_4=1/gfc.magicmode.learned.Spell_5 in true/gfc.magicmode.known.spell_5.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_5=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_5.entity_id>__and__itemId_eq_Spell_5=1/gfc.magicmode.learned.Spell_6 in true/gfc.magicmode.known.spell_6.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_6=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_6.entity_id>__and__itemId_eq_Spell_6=1/gfc.magicmode.learned.Spell_7 in true/gfc.magicmode.known.spell_7.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_7=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_7.entity_id>__and__itemId_eq_Spell_7=1/gfc.magicmode.learned.Spell_8 in true/gfc.magicmode.known.spell_8.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_8=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_8.entity_id>__and__itemId_eq_Spell_8=1/gfc.magicmode.learned.Spell_9 in true/gfc.magicmode.known.spell_9.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_9=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_9.entity_id>__and__itemId_eq_Spell_9=1/gfc.magicmode.learned.Spell_10 in true/gfc.magicmode.known.spell_10.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_10=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_10.entity_id>__and__itemId_eq_Spell_10=1/gfc.magicmode.learned.Spell_11 in true/gfc.magicmode.known.spell_11.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_11=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_11.entity_id>__and__itemId_eq_Spell_11=1/gfc.magicmode.learned.Spell_12 in true/gfc.magicmode.known.spell_12.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_12=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_12.entity_id>__and__itemId_eq_Spell_12=1/gfc.magicmode.learned.Spell_13 in true/gfc.magicmode.known.spell_13.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_13=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_13.entity_id>__and__itemId_eq_Spell_13=1/gfc.magicmode.learned.Spell_14 in true/gfc.magicmode.known.spell_14.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_14=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_14.entity_id>__and__itemId_eq_Spell_14=1/gfc.magicmode.learned.Spell_15 in true/gfc.magicmode.known.spell_15.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_15=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_15.entity_id>__and__itemId_eq_Spell_15=1/gfc.magicmode.learned.Spell_16 in true/gfc.magicmode.known.spell_16.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_16=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_16.entity_id>__and__itemId_eq_Spell_16=1/gfc.magicmode.learned.Spell_17 in true/gfc.magicmode.known.spell_17.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_17=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_17.entity_id>__and__itemId_eq_Spell_17=1/gfc.magicmode.learned.Spell_18 in true/gfc.magicmode.known.spell_18.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_18=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_18.entity_id>__and__itemId_eq_Spell_18=1/gfc.magicmode.learned.Spell_19 in true/gfc.magicmode.known.spell_19.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_19=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_19.entity_id>__and__itemId_eq_Spell_19=1/gfc.magicmode.learned.Spell_20 in true/gfc.magicmode.known.spell_20.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_20=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_20.entity_id>__and__itemId_eq_Spell_20=1/gfc.magicmode.learned.Spell_21 in true/gfc.magicmode.known.spell_21.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_21=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_21.entity_id>__and__itemId_eq_Spell_21=1/gfc.magicmode.learned.Spell_22 in true/gfc.magicmode.known.spell_22.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_22=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_22.entity_id>__and__itemId_eq_Spell_22=1/gfc.magicmode.learned.Spell_23 in true/gfc.magicmode.known.spell_23.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_23=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_23.entity_id>__and__itemId_eq_Spell_23=1/gfc.magicmode.learned.Spell_25 in true/gfc.magicmode.known.spell_25.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_25=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_25.entity_id>__and__itemId_eq_Spell_25=1/gfc.magicmode.learned.Spell_26 in true/gfc.magicmode.known.spell_26.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_26=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_26.entity_id>__and__itemId_eq_Spell_26=1/gfc.magicmode.learned.Spell_27 in true/gfc.magicmode.known.spell_27.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_27=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_27.entity_id>__and__itemId_eq_Spell_27=1/gfc.magicmode.learned.Spell_28 in true/gfc.magicmode.known.spell_28.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_28=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_28.entity_id>__and__itemId_eq_Spell_28=1/gfc.magicmode.learned.Spell_29 in true/gfc.magicmode.known.spell_29.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_29=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_29.entity_id>__and__itemId_eq_Spell_29=1/gfc.magicmode.learned.Spell_30 in true/gfc.magicmode.known.spell_30.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_30=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_30.entity_id>__and__itemId_eq_Spell_30=1/gfc.magicmode.learned.Spell_31 in true/gfc.magicmode.known.spell_31.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_31=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_31.entity_id>__and__itemId_eq_Spell_31=1/gfc.magicmode.learned.Spell_32 in true/gfc.magicmode.known.spell_32.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_32=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_32.entity_id>__and__itemId_eq_Spell_32=1/gfc.magicmode.learned.Spell_34 in true/gfc.magicmode.known.spell_34.entity_id!=/gfc.magicmode._spells_count_where_itemId_eq_Spell_34=1/gfc.magicmode._spells_count_whereall_entityid_eq_<GFC.magicmode.known.spell_34.entity_id>__and__itemId_eq_Spell_34=1]",
+      "debugOnly": false
+    },
+    {
+      "id": "acGenesisMagicToilAndTrouble",
+      "header": "Magic Mode",
+      "emoji": "witches-and-wizzards_potion-inventory",
+      "title": "Toil and Trouble",
+      "description": "Learn all potion recipes",
+      "filter": "<GFC.magicmode._UnlearnedRecipesL1_count> + <GFC.magicmode._UnlearnedRecipesL2_count> < 1",
+      "debugOnly": true
+    },
+    {
+      "id": "acGenesisMagicAPoxOnYou",
+      "header": "Magic Mode",
+      "emoji": "face-sick",
+      "title": "A Pox on You",
+      "description": "Curse someone with an illness",
+      "filter": "[hero.alive in true/gfc.magicmode.initiated in true/gfc.magicmode.LastCastItemKind in spell/gfc.magicmode.LastCastTargetKind in npc/gfc.magicmode.LastCastOutcome in success,retorted/genesis.mm_cast_target_entityid!=/genesis.mm_cast_target_entityid=<npc:entityid>/genesis.mm_cast_entityid!=/gfc.magicmode._spells_contains_entityid_{genesis.mm_cast_entityid} in true/gfc.magicmode.LastCastItemId=<object:{genesis.mm_cast_entityid}.itemId>/gfc.magicmode.LastCastItemId in Spell_16,Spell_26,Spell_28,Spell_29/genesis.mm_cast_state in complete]",
+      "debugOnly": false
+    },
+    {
+      "id": "acGenesisMagicMatchmaker",
+      "header": "Magic Mode",
+      "emoji": "face-hug",
+      "title": "Matchmaker, Matchmaker",
+      "description": "Make someone fall in love with a friend",
+      "filter": "<hero:age> >= 0",
+      "debugOnly": true
+    },
+    {
+      "id": "acGenesisMagicDeeplyFamiliar",
+      "header": "Magic Mode",
+      "emoji": "magic-animal-emoji_siamese-cat",
+      "title": "Deeply Familiar",
+      "description": "Max out your relationship with your familiar",
+      "filter": "[gfc.magicmode.has_familiar in true/gfc.magicmode._BoundFamiliar_count=1/gfc.magicmode._BoundFamiliar_count_whereall_entityid_eq_<GFC.magicmode.familiar.entity_id>__and__assigned_eq_true__and__att_bond_ge_100=1]",
+      "debugOnly": false
+    }
+  ]
+}

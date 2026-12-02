@@ -1,0 +1,4 @@
+key,type,value,reset_on_ageup,minimum,maximum
+coven_trial,string,,,,
+coven_type,string,,,,
+supreme_is_hero,int,0,false,,

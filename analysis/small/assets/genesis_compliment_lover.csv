@@ -1,0 +1,2 @@
+ScenarioID,IsEntryPoint,HeroAge,Filter,Style,Title,Body,ExteriorTitle,FeedbackStyleScenario,EntryNarrative,EmojiString,ChoiceList,ConfirmationString,ActionList,IntValue,StringValue,ScenarioID,DropDownList,DropDownTitles,SliderList,SliderTitles,Impacts,ResultNarratives,GiveItem
+COMPLIMENT001,X,,[hero.lover],0,Compliment,You have someone to make a compliment: <lover>,Special,,,face-kiss,[Compliment],,,,,[BP_COMPLIMENT],,,,,,,

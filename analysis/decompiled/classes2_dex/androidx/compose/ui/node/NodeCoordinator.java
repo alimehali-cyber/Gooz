@@ -1,0 +1,33 @@
+package androidx.compose.ui.node;
+public abstract class NodeCoordinator extends androidx.compose.ui.node.LookaheadCapablePlaceable implements androidx.compose.ui.layout.Measurable, androidx.compose.ui.layout.LayoutCoordinates, androidx.compose.ui.node.OwnerScope {
+    public static final int $stable = 0;
+    public static final androidx.compose.ui.node.NodeCoordinator$Companion Companion = None;
+    public static final String ExpectAttachedLayoutCoordinates = "LayoutCoordinate operations are only valid when isAttached is true";
+    private static final androidx.compose.ui.node.NodeCoordinator$HitTestSource PointerInputSource = None;
+    private static final androidx.compose.ui.node.NodeCoordinator$HitTestSource SemanticsSource = None;
+    public static final String UnmeasuredError = "Asking for measurement result of unmeasured layout modifier";
+    private static final androidx.compose.ui.graphics.ReusableGraphicsLayerScope graphicsLayerScope;
+    private static final kotlin.jvm.functions.Function1 onCommitAffectingLayer;
+    private static final kotlin.jvm.functions.Function1 onCommitAffectingLayerParams;
+    private static final androidx.compose.ui.node.LayerPositionalProperties tmpLayerPositionalProperties;
+    private static final float[] tmpMatrix;
+    private androidx.compose.ui.layout.MeasureResult _measureResult;
+    private androidx.compose.ui.geometry.MutableRect _rectCache;
+    private final kotlin.jvm.functions.Function1 drawBlock;
+    private final kotlin.jvm.functions.Function0 invalidateParentLayer;
+    private boolean isClipping;
+    private float lastLayerAlpha;
+    private boolean lastLayerDrawingWasSkipped;
+    private androidx.compose.ui.node.OwnedLayer layer;
+    private kotlin.jvm.functions.Function1 layerBlock;
+    private androidx.compose.ui.unit.Density layerDensity;
+    private androidx.compose.ui.unit.LayoutDirection layerLayoutDirection;
+    private androidx.compose.ui.node.LayerPositionalProperties layerPositionalProperties;
+    private final androidx.compose.ui.node.LayoutNode layoutNode;
+    private java.util.Map oldAlignmentLines;
+    private long position;
+    private boolean released;
+    private androidx.compose.ui.node.NodeCoordinator wrapped;
+    private androidx.compose.ui.node.NodeCoordinator wrappedBy;
+    private float zIndex;
+}

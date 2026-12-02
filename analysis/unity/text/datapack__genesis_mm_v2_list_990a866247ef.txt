@@ -1,0 +1,38 @@
+{
+  "ListID": "list.magicmode.familiarPick",
+  "Title": "Familiars",
+  "PresentationMode": "Normal",
+  "RecordBreadCrumb": true,
+  "DataSource": "gfc:magicmode:FamiliarCandidates",
+  "EntityTypeFilter": "Familiar",
+  "TitleProperty": "name",
+  "SecondLineProperty": "color_string",
+  "IconProperty": "emoji",
+  "FallbackRoutes": [
+    {
+      "RouteType": "Scenario",
+      "ScenarioID": "scenario.magicmode.contract",
+      "ScenarioFile": "genesis_magicmode_familiars"
+    }
+  ],
+  "AutoPopulate": true,
+  "AutoPopulateEntityType": "Familiar",
+  "DrawCount": 5,
+  "RerollPolicy": "never",
+  "AssignedFlagProperty": "assigned",
+  "SortTilesByMetric": "age",
+  "SortTilesIsAscending": true,
+  "AutoPopulateUniqueProperties": [
+    "name",
+    "age",
+    "color_string"
+  ],
+  "AutoPopulateReconcileUniqueProperties": [
+    "color_string"
+  ],
+  "SubtitleProperty": "age",
+  "SubtitlePrefix": "Age ",
+  "SubtitleIntegerGrouping": true,
+  "ButtonStyle": "dots",
+  "IsVisible": "[gfc.magicmode.in_coven in true][gfc.magicmode.has_familiar in false]"
+}

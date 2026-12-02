@@ -1,0 +1,790 @@
+{
+  "ListID": "list.magicmode.potionRecipes",
+  "Title": "Potion Recipes",
+  "PresentationMode": "Normal",
+  "RecordBreadCrumb": true,
+  "Sections": [
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_15",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_12",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_14",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_16",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_17",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_7",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_8",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_31",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_34",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_28",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_6",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_29",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_4",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_10",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_11",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_5",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_27",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_30",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_21",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_18",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_32",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_26",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_19",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_13",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_20",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_22",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_9",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_33",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_23",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_2",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_1",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_3",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_24",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:recipes",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_25",
+      "RefreshPresentation": true,
+      "IsVisible": "[gfc.magicmode.initiated in true]",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.knownRecipeProfile",
+          "ScenarioFile": "genesis_magicmode_known_recipe_profile",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ]
+    }
+  ]
+}

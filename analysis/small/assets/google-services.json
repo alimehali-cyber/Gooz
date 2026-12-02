@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "428728995852",
+    "project_id": "c16-universal",
+    "storage_bucket": "c16-universal.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:428728995852:android:bb2e17b57a5d979ea29e29",
+        "android_client_info": {
+          "package_name": "com.candywriter.bitlife"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "428728995852-3b8bkvg1keiiobbsjtme2tcolt4u4q32.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA2027C0ph_DWOhxkNhIU-JuddQGetW74o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "428728995852-3b8bkvg1keiiobbsjtme2tcolt4u4q32.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "428728995852-i9kh0l4tm72j4kdnfd6qdtk1tpmv6pnv.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.wtfapps.apollo16",
+                "app_store_id": "1374403536"
+              }
+            }
+          ]
+        }
+      },
+      "admob_app_id": "ca-app-pub-8813021242581700~8167187297"
+    }
+  ],
+  "configuration_version": "1"
+}

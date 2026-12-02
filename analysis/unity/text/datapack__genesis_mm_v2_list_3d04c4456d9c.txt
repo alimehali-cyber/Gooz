@@ -1,0 +1,722 @@
+{
+  "ListID": "list.magicmode.tomeSpells",
+  "Title": "Spells",
+  "PresentationMode": "Normal",
+  "RecordBreadCrumb": true,
+  "Sections": [
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_8",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_8",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_3",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_3",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_6",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_6",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_5",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_5",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_7",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_7",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_10",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_10",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_1",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_1",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_2",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_2",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_31",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_31",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_4",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_4",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_9",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_9",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_18",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_18",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_15",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_15",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_12",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_12",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_16",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_16",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_19",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_19",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_13",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_13",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_32",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_32",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_14",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_14",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_20",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_20",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_11",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_11",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_17",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_17",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_27",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_27",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_25",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_25",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_24",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_24",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_29",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_29",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_23",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_23",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_30",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_30",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_22",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_22",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_28",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_28",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_26",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_26",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_21",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_21",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_34",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_34",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:spells",
+      "EntityTypeFilter": "spell",
+      "DrawFilter": "itemId==Spell_33",
+      "TitleProperty": "name",
+      "SecondLineProperty": "secondaryText",
+      "IconProperty": "emoji",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.spellProfile.Spell_33",
+          "ScenarioFile": "genesis_magicmode_casting",
+          "EntityTypes": [
+            "spell"
+          ]
+        }
+      ]
+    }
+  ]
+}

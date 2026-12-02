@@ -1,0 +1,422 @@
+{
+  "ListID": "list.magicmode.mainMenu",
+  "Title": "Magic",
+  "PresentationMode": "Normal",
+  "RecordBreadCrumb": true,
+  "IsVisible": "[hero.age>=18][gfc.magicmode.initiated in true][gfc.magicmode.in_coven in true][gfc.magicmode.person_type in magical_person][gfc.magicmode.relationship_string in you]",
+  "Sections": [
+    {
+      "Items": [
+        {
+          "TileID": "tile.magicmode.you",
+          "Title": "You",
+          "Icon": "hero",
+          "ActionList": [
+            {
+              "AdvancedLogic": {
+                "else_when_no_matches": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_TRIGGER_ACHIEVEMENT=acGenesisMagicSpellslinger>>scenario.magicmode.profile",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "Subtitle": "<GFC.magicmode.rank>",
+          "SecondLine": "",
+          "ConfirmationString": "",
+          "BarGraph": {
+            "Title": "Witchcraft",
+            "Value": "<GFC.magicmode.witchcraft>",
+            "Style": "ALL_PURPLE"
+          },
+          "ButtonStyle": "dots"
+        },
+        {
+          "TileID": "tile-1",
+          "Title": "Specialize",
+          "Icon": "witches-and-wizzards_specialize",
+          "ActionList": [
+            {
+              "AdvancedLogic": {
+                "setup_route": "BP_FOCUS_ENTITY=gfc.magicmode.CovenSupreme:first:prefix=supreme",
+                "cases": [
+                  {
+                    "if": {
+                      "filter": "[gfc.magicmode.in_coven in true/gfc.magicmode.specialized in false/gfc.magicmode.specialization=/gfc.magicmode._CovenSupreme_count=1/gfc.magicmode.coven.member_09.entity_id!=/entity.entitytype=magical_person/entity.entityid=<GFC.magicmode.coven.member_09.entity_id>/entity.rank=3/entity.is_rival_coven=0/entity.coven_status in supreme/entity.relationship_string!=]"
+                    },
+                    "then": {
+                      "route_options": [
+                        {
+                          "route_to": "scenario.magicmode.specializationPick",
+                          "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                          "weight": 1
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "else_when_no_matches": {
+                  "route_options": []
+                }
+              }
+            }
+          ],
+          "Subtitle": "",
+          "SecondLine": "Declare your magical specialty",
+          "ConfirmationString": "",
+          "IsVisible": "[gfc.magicmode.specialized in false][gfc.magicmode.specialization=]",
+          "ButtonStyle": "dots",
+          "IsEnabled": "[gfc.magicmode.in_coven in true][gfc.magicmode._CovenSupreme_count=1][gfc.magicmode.coven.member_09.entity_id!=]"
+        },
+        {
+          "TileID": "tile.magicmode.familiar",
+          "Title": "Familiar",
+          "Subtitle": "",
+          "SecondLine": "Bond with a magical entity",
+          "Icon": "question-mark",
+          "IsVisible": "[gfc.magicmode.has_familiar in false]",
+          "ActionList": [
+            {
+              "Index": 0,
+              "ConditionList": [
+                {
+                  "ListID": "list.magicmode.familiarPick"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "TileID": "review-tile-73acc3635026",
+          "Title": "<object:<GFC.magicmode.familiar.entity_id>.name>",
+          "Icon": "<object:<GFC.magicmode.familiar.entity_id>.emoji>",
+          "ActionList": [
+            {
+              "Index": 0,
+              "ConditionList": [
+                {
+                  "ListID": "list.magicmode.familiar"
+                }
+              ]
+            }
+          ],
+          "Subtitle": "",
+          "SecondLine": "",
+          "ConfirmationString": "",
+          "IsVisible": "[gfc.magicmode.has_familiar in true]",
+          "BarGraph": {
+            "Title": "Relationship",
+            "Value": "<object:<GFC.magicmode.familiar.entity_id>.att_bond>",
+            "Style": "STATS"
+          },
+          "RefreshPresentation": true
+        },
+        {
+          "TileID": "tile-2",
+          "Title": "Magical Tome",
+          "Icon": "witches-and-wizzards_magical-tome",
+          "ActionList": [
+            {
+              "Index": 0,
+              "ConditionList": [
+                {
+                  "ListID": "list.magicmode.magicalTome"
+                }
+              ]
+            }
+          ],
+          "Subtitle": "",
+          "SecondLine": "View your spells and potion recipes",
+          "ConfirmationString": ""
+        },
+        {
+          "TileID": "tile.magicmode.heir",
+          "Title": "Heir",
+          "Subtitle": "",
+          "SecondLine": "Choose who inherits your Magical Tome",
+          "Icon": "identity",
+          "IsEnabled": "[hero.child.Alive][gfc.magicmode.heir_id=]",
+          "ButtonStyle": "dots",
+          "ActionList": [
+            {
+              "Index": 0,
+              "AdvancedLogic": {
+                "availability_condition": {
+                  "filter": "[hero.child.Alive/gfc.magicmode.heir_id=]"
+                },
+                "preserve_parent_list": true,
+                "else_when_no_matches": {
+                  "route_options": [
+                    {
+                      "route_to": "scenario.magicmode.heirPick",
+                      "scenario_file": "genesis_magicmode_heir",
+                      "weight": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "IsVisible": "[hero.child.Alive][gfc.magicmode.heir_id=]"
+        },
+        {
+          "TileID": "tile-3",
+          "Title": "Trial",
+          "Icon": "magic-potion-emoji_torch",
+          "ActionList": [
+            {
+              "AdvancedLogic": {
+                "availability_condition": {
+                  "filter": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/gfc.magicmode.trial_informed in true/gfc.magicmode.trial_completed in false]"
+                },
+                "else_when_no_matches": {
+                  "route_options": []
+                },
+                "preserve_parent_list": true,
+                "cases": [
+                  {
+                    "if": {
+                      "filter": "[gfc.magicmode.TrialState in active,ascension/gfc.magicmode.specialization in potions/gfc.magicmode.AgeUpTrialName in Trial of the Chameleon/gfc.magicmode.TrialTask3Id in Spell_20]"
+                    },
+                    "then": {
+                      "route_options": [
+                        {
+                          "route_to": "BP_GFC_SET_STRING=magicmode:TrialTask3Name:Spells>>scenario.magicmode.trial",
+                          "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                          "weight": 1
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "if": {
+                      "filter": "[gfc.magicmode.TrialState in active,ascension/gfc.magicmode.specialization in potions/gfc.magicmode.AgeUpTrialName in Trial of the Hollows/gfc.magicmode.TrialTask3Id in Spell_18]"
+                    },
+                    "then": {
+                      "route_options": [
+                        {
+                          "route_to": "BP_GFC_SET_STRING=magicmode:TrialTask3Name:Spells>>scenario.magicmode.trial",
+                          "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                          "weight": 1
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "if": {
+                      "filter": "[gfc.magicmode.TrialState in active,ascension/gfc.magicmode.specialization in potions/gfc.magicmode.AgeUpTrialName in Trial of the Maladies/gfc.magicmode.TrialTask3Id in Spell_16]"
+                    },
+                    "then": {
+                      "route_options": [
+                        {
+                          "route_to": "BP_GFC_SET_STRING=magicmode:TrialTask3Name:Spells>>scenario.magicmode.trial",
+                          "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                          "weight": 1
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "if": {
+                      "filter": "[gfc.magicmode.TrialState in active]"
+                    },
+                    "then": {
+                      "route_options": [
+                        {
+                          "route_to": "scenario.magicmode.trial",
+                          "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                          "weight": 1
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "if": {
+                      "filter": "[gfc.magicmode.TrialState in ascension]"
+                    },
+                    "then": {
+                      "route_options": [
+                        {
+                          "route_to": "scenario.magicmode.trial",
+                          "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                          "weight": 1
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "Subtitle": "",
+          "SecondLine": "View your Coven Trial progress",
+          "ConfirmationString": "",
+          "IsVisible": "[gfc.magicmode.in_coven in true][gfc.magicmode.trial_informed in true][gfc.magicmode.trial_completed in false]",
+          "ButtonStyle": "dots",
+          "IsEnabled": "[hero.alive in true/hero.age>=18/hero.ownsiap(68)/!hero.CurrentlyInPrison/gfc.magicmode.initiated in true/gfc.magicmode.in_coven in true/gfc.magicmode.TrialState in active,ascension/gfc.magicmode.trial_informed in true/gfc.magicmode.trial_completed in false]"
+        }
+      ]
+    },
+    {
+      "Header": "Activities",
+      "Items": [
+        {
+          "TileID": "tile-4",
+          "Title": "Coven",
+          "Icon": "witch",
+          "ActionList": [
+            {
+              "Index": 0,
+              "ConditionList": [
+                {
+                  "ListID": "list.magicmode.coven"
+                }
+              ]
+            }
+          ],
+          "Subtitle": "",
+          "SecondLine": "",
+          "ConfirmationString": "",
+          "IsEnabled": "[gfc.magicmode._coven_count_where_alive_ne_false>0]",
+          "BarGraph": {
+            "Title": "Relationship",
+            "Value": "<function:collection_avg:magicmode:coven:relationship>",
+            "Style": "ALL_GREEN"
+          },
+          "RefreshPresentation": true,
+          "RefreshIsEnabled": true
+        },
+        {
+          "TileID": "tile-5",
+          "Title": "Cast Spell",
+          "Icon": "witches-and-wizzards_cast-spell",
+          "ActionList": [
+            {
+              "Index": 0,
+              "ConditionList": [
+                {
+                  "ListID": "list.magicmode.spells"
+                }
+              ]
+            }
+          ],
+          "Subtitle": "",
+          "SecondLine": "Charm or curse someone",
+          "ConfirmationString": ""
+        },
+        {
+          "TileID": "tile-6",
+          "Title": "Leave Coven",
+          "Icon": "hand-waving",
+          "ActionList": [
+            {
+              "AdvancedLogic": {
+                "cases": [
+                  {
+                    "if": {
+                      "filter": "[gfc.magicmode.InitPhase=3/gfc.magicmode.in_coven in true/gfc.coven.supreme_is_hero=1]"
+                    },
+                    "then": {
+                      "route_options": [
+                        {
+                          "route_to": "BP_SET_CONTROLLER_VAR=mm_tel_status_before:<GFC.magicmode.rank>>>BP_SET_CONTROLLER_VAR=mm_tel_status_alignment:<GFC.magicmode.coven_alignment>>>BP_ASSIGN_SLOT=feature.offer.good.entity_id:->>BP_ASSIGN_SLOT=feature.offer.evil.entity_id:->>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:coven:<GFC.magicmode.coven.member_01.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:coven:<GFC.magicmode.coven.member_02.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:coven:<GFC.magicmode.coven.member_03.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:coven:<GFC.magicmode.coven.member_04.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:coven:<GFC.magicmode.coven.member_05.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:coven:<GFC.magicmode.coven.member_06.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:coven:<GFC.magicmode.coven.member_07.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:coven:<GFC.magicmode.coven.member_08.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:rival_coven:<GFC.magicmode.rival.member_01.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:rival_coven:<GFC.magicmode.rival.member_02.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:rival_coven:<GFC.magicmode.rival.member_03.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:rival_coven:<GFC.magicmode.rival.member_04.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:rival_coven:<GFC.magicmode.rival.member_05.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:rival_coven:<GFC.magicmode.rival.member_06.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:rival_coven:<GFC.magicmode.rival.member_07.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:rival_coven:<GFC.magicmode.rival.member_08.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:rival_coven:<GFC.magicmode.rival.member_09.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:RivalSupreme:<GFC.magicmode.rival.member_09.entity_id>>>BP_ASSIGN_SLOT=feature.supreme.entity_id:->>BP_GFC_SET_BOOL=magicmode:in_coven:false>>BP_GFC_MODIFY_PROPERTY=magicmode:coven_join_age:=-1>>BP_GFC_MODIFY_PROPERTY=magicmode:RejoinPhase:=0>>BP_TELEMETRY=BitLife_MagicModeCovenStatusChanged|ChangeType:quit;RankBefore:<telemetry:map:mm_rank:{genesis.mm_tel_status_before}>;RankAfter:none;CovenAlignment:<telemetry:map:mm_alignment:{genesis.mm_tel_status_alignment}>;Reason:player_choice;WitchcraftAtChange:<GFC.magicmode.witchcraft>;AgeAtChange:<hero:age>;SuccessionChoice:<telemetry:map:mm_empty:>;NumSupremeTitlesLifetime:<telemetry:map:mm_empty:>>>scenario.magicmode.t4.witchLeavesCoven",
+                          "weight": 1,
+                          "scenario_file": "genesis_magicmode"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "if": {
+                      "filter": "[gfc.magicmode.InitPhase=3/gfc.magicmode.in_coven in true/gfc.coven.supreme_is_hero=0]"
+                    },
+                    "then": {
+                      "route_options": [
+                        {
+                          "route_to": "BP_SET_CONTROLLER_VAR=mm_tel_status_before:<GFC.magicmode.rank>>>BP_SET_CONTROLLER_VAR=mm_tel_status_alignment:<GFC.magicmode.coven_alignment>>>BP_ASSIGN_SLOT=feature.offer.good.entity_id:->>BP_ASSIGN_SLOT=feature.offer.evil.entity_id:->>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:coven:<GFC.magicmode.coven.member_01.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:coven:<GFC.magicmode.coven.member_02.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:coven:<GFC.magicmode.coven.member_03.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:coven:<GFC.magicmode.coven.member_04.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:coven:<GFC.magicmode.coven.member_05.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:coven:<GFC.magicmode.coven.member_06.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:coven:<GFC.magicmode.coven.member_07.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:coven:<GFC.magicmode.coven.member_08.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:coven:<GFC.magicmode.coven.member_09.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:rival_coven:<GFC.magicmode.rival.member_01.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:rival_coven:<GFC.magicmode.rival.member_02.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:rival_coven:<GFC.magicmode.rival.member_03.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:rival_coven:<GFC.magicmode.rival.member_04.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:rival_coven:<GFC.magicmode.rival.member_05.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:rival_coven:<GFC.magicmode.rival.member_06.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:rival_coven:<GFC.magicmode.rival.member_07.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:rival_coven:<GFC.magicmode.rival.member_08.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:rival_coven:<GFC.magicmode.rival.member_09.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:CovenSupreme:<GFC.magicmode.coven.member_09.entity_id>>>BP_REMOVE_FROM_GFC_COLLECTION=magicmode:RivalSupreme:<GFC.magicmode.rival.member_09.entity_id>>>BP_ASSIGN_SLOT=feature.supreme.entity_id:->>BP_GFC_SET_BOOL=magicmode:in_coven:false>>BP_GFC_MODIFY_PROPERTY=magicmode:coven_join_age:=-1>>BP_GFC_MODIFY_PROPERTY=magicmode:RejoinPhase:=0>>BP_TELEMETRY=BitLife_MagicModeCovenStatusChanged|ChangeType:quit;RankBefore:<telemetry:map:mm_rank:{genesis.mm_tel_status_before}>;RankAfter:none;CovenAlignment:<telemetry:map:mm_alignment:{genesis.mm_tel_status_alignment}>;Reason:player_choice;WitchcraftAtChange:<GFC.magicmode.witchcraft>;AgeAtChange:<hero:age>;SuccessionChoice:<telemetry:map:mm_empty:>;NumSupremeTitlesLifetime:<telemetry:map:mm_empty:>>>scenario.magicmode.t4.witchLeavesCoven",
+                          "weight": 1,
+                          "scenario_file": "genesis_magicmode"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "if": {
+                      "filter": "[gfc.magicmode.InitPhase=3]"
+                    },
+                    "then": {
+                      "route_options": []
+                    }
+                  }
+                ],
+                "else_when_no_matches": {
+                  "route_options": [
+                    {
+                      "route_to": "scenario.magicmode.witchLeavesCoven",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "Subtitle": "",
+          "SecondLine": "Leave your current coven",
+          "ConfirmationString": "Are you sure you want to leave your coven behind?\n\nYou can join another coven, but not this one.",
+          "IsVisible": "[gfc.magicmode.in_coven in true]",
+          "ButtonStyle": "dots"
+        },
+        {
+          "TileID": "tile-7",
+          "Title": "Potions",
+          "Icon": "witches-and-wizzards_brew-potion",
+          "ActionList": [
+            {
+              "Index": 0,
+              "ConditionList": [
+                {
+                  "ListID": "list.magicmode.potions"
+                }
+              ]
+            }
+          ],
+          "Subtitle": "",
+          "SecondLine": "Brew potions in your workshop",
+          "ConfirmationString": ""
+        },
+        {
+          "TileID": "tile-8",
+          "Title": "Rival Coven",
+          "Icon": "costume-devil",
+          "ActionList": [
+            {
+              "Index": 0,
+              "ConditionList": [
+                {
+                  "ListID": "list.magicmode.rivalCoven"
+                }
+              ]
+            }
+          ],
+          "Subtitle": "",
+          "SecondLine": "",
+          "ConfirmationString": "",
+          "IsEnabled": "[gfc.magicmode._rival_coven_count_where_alive_ne_false>0]",
+          "BarGraph": {
+            "Title": "Hostility",
+            "Value": "<GFC.magicmode.rival_hostility>",
+            "Style": "ALL_RED"
+          },
+          "RefreshPresentation": true,
+          "RefreshIsEnabled": true
+        }
+      ]
+    }
+  ]
+}

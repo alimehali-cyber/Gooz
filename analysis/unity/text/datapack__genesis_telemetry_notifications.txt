@@ -1,0 +1,338 @@
+{
+  "signals": {
+    "magic_chant_started": {
+      "container": "magicmode",
+      "receipt": "TelemetryPathStarted",
+      "identity": {
+        "id_key": "TelemetryLineageId",
+        "generation_key": "TelemetryGeneration"
+      },
+      "events": [
+        {
+          "event": "BitLife_MagicModePathStarted",
+          "properties": {
+            "Entry": {
+              "container_key": "TelemetryEntry"
+            },
+            "CovenAlignment": {
+              "container_key": "coven_alignment",
+              "map": "mm_alignment"
+            },
+            "MagicalFocus": {
+              "container_key": "coven_alignment",
+              "map": "mm_alignment"
+            },
+            "Specialization": {
+              "container_key": "specialization",
+              "map": "mm_school"
+            },
+            "StartingWitchcraft": {
+              "container_key": "witchcraft"
+            },
+            "HeroAge": {
+              "hero": "age"
+            },
+            "NumMagicLessonsBeforeStart": {
+              "container_key": "TelemetryCompletedMagicLessons"
+            },
+            "GenerationNumber": {
+              "container_key": "TelemetryGeneration"
+            }
+          }
+        }
+      ]
+    },
+    "magical_life_started": {
+      "container": "magicmode",
+      "receipt": "TelemetryPathStarted",
+      "identity": {
+        "id_key": "TelemetryLineageId",
+        "generation_key": "TelemetryGeneration"
+      },
+      "events": [
+        {
+          "event": "BitLife_MagicModePathStarted",
+          "properties": {
+            "Entry": {
+              "literal": "magical_life_option"
+            },
+            "CovenAlignment": {
+              "literal": ""
+            },
+            "MagicalFocus": {
+              "literal": ""
+            },
+            "Specialization": {
+              "container_key": "specialization",
+              "map": "mm_school"
+            },
+            "StartingWitchcraft": {
+              "container_key": "witchcraft"
+            },
+            "HeroAge": {
+              "hero": "age"
+            },
+            "NumMagicLessonsBeforeStart": {
+              "literal": "0"
+            },
+            "GenerationNumber": {
+              "container_key": "TelemetryGeneration"
+            }
+          }
+        }
+      ]
+    },
+    "lineage_life_started": {
+      "container": "magicmode",
+      "receipt": "TelemetryPathStarted",
+      "require_nonempty_key": "tome_parent_skill_ids",
+      "identity": {
+        "id_key": "TelemetryLineageId",
+        "generation_key": "TelemetryGeneration",
+        "inherit_related": true
+      },
+      "events": [
+        {
+          "event": "BitLife_MagicModePathStarted",
+          "properties": {
+            "Entry": {
+              "literal": "inherited_tome"
+            },
+            "CovenAlignment": {
+              "literal": ""
+            },
+            "MagicalFocus": {
+              "literal": ""
+            },
+            "Specialization": {
+              "container_key": "specialization",
+              "map": "mm_school"
+            },
+            "StartingWitchcraft": {
+              "container_key": "witchcraft"
+            },
+            "HeroAge": {
+              "hero": "age"
+            },
+            "NumMagicLessonsBeforeStart": {
+              "literal": "0"
+            },
+            "GenerationNumber": {
+              "container_key": "TelemetryGeneration"
+            }
+          }
+        },
+        {
+          "event": "BitLife_MagicModeTomeTransfer",
+          "properties": {
+            "TransferType": {
+              "literal": "lineage_life_started"
+            },
+            "LineageID": {
+              "container_key": "TelemetryLineageId"
+            },
+            "GenerationNumber": {
+              "container_key": "TelemetryGeneration"
+            },
+            "HeirRelation": {
+              "literal": ""
+            },
+            "NumSkillsInTome": {
+              "delimited_count": "tome_parent_skill_ids",
+              "delimiter": "|"
+            },
+            "HighestSkillLevelInTome": {
+              "literal": "1"
+            },
+            "ParentSpecialization": {
+              "container_key": "tome_parent_school",
+              "map": "mm_school"
+            },
+            "HeroSpecialization": {
+              "container_key": "specialization",
+              "map": "mm_school"
+            },
+            "WitchcraftAtTransfer": {
+              "container_key": "witchcraft"
+            }
+          }
+        }
+      ]
+    },
+    "tome_received": {
+      "container": "magicmode",
+      "receipt": "TelemetryTomeReceived",
+      "require_nonempty_key": "tome_parent_skill_ids",
+      "require_identity": true,
+      "events": [
+        {
+          "event": "BitLife_MagicModeTomeTransfer",
+          "properties": {
+            "TransferType": {
+              "literal": "tome_inherited"
+            },
+            "LineageID": {
+              "container_key": "TelemetryLineageId"
+            },
+            "GenerationNumber": {
+              "container_key": "TelemetryGeneration"
+            },
+            "HeirRelation": {
+              "literal": ""
+            },
+            "NumSkillsInTome": {
+              "delimited_count": "tome_parent_skill_ids",
+              "delimiter": "|"
+            },
+            "HighestSkillLevelInTome": {
+              "literal": "1"
+            },
+            "ParentSpecialization": {
+              "container_key": "tome_parent_school",
+              "map": "mm_school"
+            },
+            "HeroSpecialization": {
+              "container_key": "specialization",
+              "map": "mm_school"
+            },
+            "WitchcraftAtTransfer": {
+              "container_key": "witchcraft"
+            }
+          }
+        }
+      ]
+    },
+    "inherited_skill_learned": {
+      "container": "magicmode",
+      "receipt": "TelemetryInheritedSkill.{SkillId}",
+      "receipt_set": true,
+      "require_identity": true,
+      "events": [
+        {
+          "event": "BitLife_MagicModeSkillLearned",
+          "properties": {
+            "SkillName": {
+              "context": "name"
+            },
+            "SkillType": {
+              "context": "type",
+              "map": "mm_skill_type"
+            },
+            "SkillLevel": {
+              "context": "level"
+            },
+            "SkillAlignment": {
+              "context": "alignment",
+              "map": "mm_alignment"
+            },
+            "Source": {
+              "literal": "tome_inheritance"
+            },
+            "IsOwnSpecialization": {
+              "context": "own_specialization"
+            },
+            "NumSkillsKnownAfter": {
+              "collection_count": [
+                "spells",
+                "recipes"
+              ]
+            },
+            "Rank": {
+              "container_key": "rank",
+              "map": "mm_rank"
+            },
+            "Specialization": {
+              "container_key": "specialization",
+              "map": "mm_school"
+            },
+            "LineageID": {
+              "container_key": "TelemetryLineageId"
+            }
+          }
+        }
+      ]
+    },
+    "native_npc_interaction": {
+      "container": "magicmode",
+      "receipt": "TelemetryNativeInteraction.{ObservationId}",
+      "receipt_set": true,
+      "events": [
+        {
+          "event": "BitLife_MagicModeNpcInteraction",
+          "properties": {
+            "EntityType": {
+              "context": "entity_type"
+            },
+            "EntityRole": {
+              "context": "entity_role"
+            },
+            "InteractionType": {
+              "context": "interaction"
+            },
+            "Result": {
+              "context": "result"
+            },
+            "RelationshipAfter": {
+              "context": "relationship_after"
+            },
+            "HeroWitchcraft": {
+              "container_key": "witchcraft"
+            },
+            "Rank": {
+              "container_key": "rank",
+              "map": "mm_rank"
+            }
+          }
+        }
+      ]
+    },
+    "supreme_status_changed": {
+      "container": "magicmode",
+      "receipt": "TelemetrySupremeStatus",
+      "receipt_suffix_key": "TelemetrySupremeEpoch",
+      "receipt_set": true,
+      "account_counter": {
+        "key": "magic_supreme_titles",
+        "epoch_key": "TelemetrySupremeEpoch",
+        "property": "NumSupremeTitlesLifetime"
+      },
+      "events": [
+        {
+          "event": "BitLife_MagicModeCovenStatusChanged",
+          "properties": {
+            "ChangeType": {
+              "literal": "became_supreme"
+            },
+            "RankBefore": {
+              "container_key": "TelemetryStatusBefore",
+              "map": "mm_rank"
+            },
+            "RankAfter": {
+              "literal": "supreme"
+            },
+            "CovenAlignment": {
+              "container_key": "TelemetryStatusAlignment",
+              "map": "mm_alignment"
+            },
+            "Reason": {
+              "literal": "trial_complete"
+            },
+            "WitchcraftAtChange": {
+              "container_key": "witchcraft"
+            },
+            "AgeAtChange": {
+              "hero": "age"
+            },
+            "SuccessionChoice": {
+              "container_key": "TelemetrySuccessionChoice",
+              "map": "mm_succession"
+            },
+            "NumSupremeTitlesLifetime": {
+              "account_counter": true
+            }
+          }
+        }
+      ]
+    }
+  }
+}

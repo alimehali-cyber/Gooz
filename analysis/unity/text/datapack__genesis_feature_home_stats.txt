@@ -1,0 +1,18 @@
+{
+  "SchemaVersion": 1,
+  "Stats": [
+    {
+      "Id": "magicmode.witchcraft",
+      "ContainerId": "magicmode",
+      "Property": "witchcraft",
+      "Slot": 5,
+      "Priority": 100,
+      "Label": "Witchcraft",
+      "FixedColor": "#B82CC5",
+      "Emoji": "a16_witches-and-wizzards_chant-activity",
+      "ActivationProperty": "initiated",
+      "ActivationValue": true,
+      "PreserveColorOnDeath": false
+    }
+  ]
+}

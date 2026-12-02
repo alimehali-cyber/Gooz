@@ -1,0 +1,2 @@
+ScenarioID,IsEntryPoint,HeroAge,Filter,Style,Title,Body,ExteriorTitle,FeedbackStyleScenario,EntryNarrative,EmojiString,ChoiceList,ConfirmationString,ActionList,IntValue,StringValue,ScenarioID,DropDownList,DropDownTitles,SliderList,SliderTitles,Impacts,ResultNarratives,GiveItem
+SENIOR_CENTER_ARGUE001,X,,[hero.friend],0,Argument,You have someone to argue: <friend>,Senior Center,,,face-angry-curse,[Start drama],,"[{""Index"":0,""ConditionList"":[{""BluePrintType"":19,""BluePrintData"":{""StringValue"": "started drama"}}]}]",,,,,,,,,,

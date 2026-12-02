@@ -1,0 +1,202 @@
+{
+  "actions": {
+    "compliment": {
+      "container": "magicmode",
+      "signal": "native_npc_interaction",
+      "interaction": "compliment",
+      "scenario_types": [
+        "ScenarioRelationshipCompliment"
+      ],
+      "memberships": [
+        {
+          "collection": "coven",
+          "entity_type": "coven_npc",
+          "role_property": "rank",
+          "role_map": "mm_rank"
+        },
+        {
+          "collection": "rival_coven",
+          "entity_type": "coven_npc",
+          "role_property": "rank",
+          "role_map": "mm_rank"
+        },
+        {
+          "collection": "CovenSupreme",
+          "entity_type": "coven_npc",
+          "role_property": "rank",
+          "role_map": "mm_rank"
+        },
+        {
+          "collection": "RivalSupreme",
+          "entity_type": "coven_npc",
+          "role_property": "rank",
+          "role_map": "mm_rank"
+        },
+        {
+          "collection": "BoundFamiliar",
+          "entity_type": "familiar",
+          "role_literal": "familiar"
+        }
+      ]
+    },
+    "insult": {
+      "container": "magicmode",
+      "signal": "native_npc_interaction",
+      "interaction": "insult",
+      "scenario_types": [
+        "ScenarioRelationshipInsult"
+      ],
+      "memberships": [
+        {
+          "collection": "coven",
+          "entity_type": "coven_npc",
+          "role_property": "rank",
+          "role_map": "mm_rank"
+        },
+        {
+          "collection": "rival_coven",
+          "entity_type": "coven_npc",
+          "role_property": "rank",
+          "role_map": "mm_rank"
+        },
+        {
+          "collection": "CovenSupreme",
+          "entity_type": "coven_npc",
+          "role_property": "rank",
+          "role_map": "mm_rank"
+        },
+        {
+          "collection": "RivalSupreme",
+          "entity_type": "coven_npc",
+          "role_property": "rank",
+          "role_map": "mm_rank"
+        },
+        {
+          "collection": "BoundFamiliar",
+          "entity_type": "familiar",
+          "role_literal": "familiar"
+        }
+      ]
+    },
+    "gift": {
+      "container": "magicmode",
+      "signal": "native_npc_interaction",
+      "interaction": "gift",
+      "scenario_types": [
+        "ScenarioRelationshipGift"
+      ],
+      "memberships": [
+        {
+          "collection": "coven",
+          "entity_type": "coven_npc",
+          "role_property": "rank",
+          "role_map": "mm_rank"
+        },
+        {
+          "collection": "rival_coven",
+          "entity_type": "coven_npc",
+          "role_property": "rank",
+          "role_map": "mm_rank"
+        },
+        {
+          "collection": "CovenSupreme",
+          "entity_type": "coven_npc",
+          "role_property": "rank",
+          "role_map": "mm_rank"
+        },
+        {
+          "collection": "RivalSupreme",
+          "entity_type": "coven_npc",
+          "role_property": "rank",
+          "role_map": "mm_rank"
+        },
+        {
+          "collection": "BoundFamiliar",
+          "entity_type": "familiar",
+          "role_literal": "familiar"
+        }
+      ]
+    },
+    "ask_out": {
+      "container": "magicmode",
+      "signal": "native_npc_interaction",
+      "interaction": "ask_out",
+      "scenario_types": [
+        "ScenarioLoveFriend"
+      ],
+      "memberships": [
+        {
+          "collection": "coven",
+          "entity_type": "coven_npc",
+          "role_property": "rank",
+          "role_map": "mm_rank"
+        },
+        {
+          "collection": "rival_coven",
+          "entity_type": "coven_npc",
+          "role_property": "rank",
+          "role_map": "mm_rank"
+        },
+        {
+          "collection": "CovenSupreme",
+          "entity_type": "coven_npc",
+          "role_property": "rank",
+          "role_map": "mm_rank"
+        },
+        {
+          "collection": "RivalSupreme",
+          "entity_type": "coven_npc",
+          "role_property": "rank",
+          "role_map": "mm_rank"
+        },
+        {
+          "collection": "BoundFamiliar",
+          "entity_type": "familiar",
+          "role_literal": "familiar"
+        }
+      ]
+    },
+    "hook_up": {
+      "container": "magicmode",
+      "signal": "native_npc_interaction",
+      "interaction": "hook_up",
+      "scenario_types": [
+        "ScenarioFriendHookup"
+      ],
+      "memberships": [
+        {
+          "collection": "coven",
+          "entity_type": "coven_npc",
+          "role_property": "rank",
+          "role_map": "mm_rank"
+        },
+        {
+          "collection": "rival_coven",
+          "entity_type": "coven_npc",
+          "role_property": "rank",
+          "role_map": "mm_rank"
+        },
+        {
+          "collection": "CovenSupreme",
+          "entity_type": "coven_npc",
+          "role_property": "rank",
+          "role_map": "mm_rank"
+        },
+        {
+          "collection": "RivalSupreme",
+          "entity_type": "coven_npc",
+          "role_property": "rank",
+          "role_map": "mm_rank"
+        },
+        {
+          "collection": "BoundFamiliar",
+          "entity_type": "familiar",
+          "role_literal": "familiar"
+        }
+      ],
+      "continuation_types": [
+        "ScenarioSafeSex"
+      ]
+    }
+  }
+}

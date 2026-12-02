@@ -1,0 +1,2 @@
+ScenarioID,IsEntryPoint,HeroAge,Filter,Style,Title,Body,ExteriorTitle,FeedbackStyleScenario,EntryNarrative,EmojiString,ChoiceList,ConfirmationString,ActionList,IntValue,StringValue,ScenarioID,DropDownList,DropDownTitles,SliderList,SliderTitles,Impacts,ResultNarratives,GiveItem
+INSULT001,X,,[hero.friend],0,Insult,You have someone to insult: <friend>,Special,,,face-angry-curse,[Do it],,"[{""Index"":0,""ConditionList"":[{""BluePrintType"":16,""BluePrintData"":{}}]}]",,,,,,,,,,

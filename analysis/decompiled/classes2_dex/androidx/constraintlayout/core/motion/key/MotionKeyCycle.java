@@ -1,0 +1,36 @@
+package androidx.constraintlayout.core.motion.key;
+public class MotionKeyCycle extends androidx.constraintlayout.core.motion.key.MotionKey {
+    public static final int KEY_TYPE = 4;
+    static final String NAME = "KeyCycle";
+    public static final int SHAPE_BOUNCE = 6;
+    public static final int SHAPE_COS_WAVE = 5;
+    public static final int SHAPE_REVERSE_SAW_WAVE = 4;
+    public static final int SHAPE_SAW_WAVE = 3;
+    public static final int SHAPE_SIN_WAVE = 0;
+    public static final int SHAPE_SQUARE_WAVE = 1;
+    public static final int SHAPE_TRIANGLE_WAVE = 2;
+    private static final String TAG = "KeyCycle";
+    public static final String WAVE_OFFSET = "waveOffset";
+    public static final String WAVE_PERIOD = "wavePeriod";
+    public static final String WAVE_PHASE = "wavePhase";
+    public static final String WAVE_SHAPE = "waveShape";
+    private float mAlpha;
+    private int mCurveFit;
+    private String mCustomWaveShape;
+    private float mElevation;
+    private float mProgress;
+    private float mRotation;
+    private float mRotationX;
+    private float mRotationY;
+    private float mScaleX;
+    private float mScaleY;
+    private String mTransitionEasing;
+    private float mTransitionPathRotate;
+    private float mTranslationX;
+    private float mTranslationY;
+    private float mTranslationZ;
+    private float mWaveOffset;
+    private float mWavePeriod;
+    private float mWavePhase;
+    private int mWaveShape;
+}

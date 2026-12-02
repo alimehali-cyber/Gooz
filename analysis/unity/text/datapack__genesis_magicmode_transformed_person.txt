@@ -1,0 +1,907 @@
+{
+  "ListID": "list.magicmode.transformedPet",
+  "Title": "Brother",
+  "PresentationMode": "Normal",
+  "RecordBreadCrumb": true,
+  "Items": [
+    {
+      "TileID": "tile.magicmode.transformed.profile",
+      "SpecialItem": "PersonProfile"
+    },
+    {
+      "TileID": "tile.magicmode.transformed.activities",
+      "Title": "Activities",
+      "SpecialItem": "Divider"
+    },
+    {
+      "TileID": "tile.magicmode.transformed.bathe",
+      "Title": "Bathe",
+      "SecondLine": "Give <npc:him|her> a bath",
+      "Icon": "sponge",
+      "ConfirmationString": "",
+      "ButtonStyle": "dots",
+      "IsEnabled": "[person.transformed=1]",
+      "ActionList": [
+        {
+          "Index": 0,
+          "AdvancedLogic": {
+            "preserve_parent_list": true,
+            "cases": [
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Big Cat]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffectionAlt.bigcat",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Bird]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffectionAlt.bird",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Cat]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffectionAlt.cat",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Dog]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffectionAlt.dog",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Fish]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffectionAlt.fish",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Horse]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffectionAlt.horse",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Komodo Dragon]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffectionAlt.komododragon",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Llama]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffectionAlt.llama",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Pangolin]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffectionAlt.pangolin",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Platypus]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffectionAlt.platypus",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Primate]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffectionAlt.primate",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Rabbit]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffectionAlt.rabbit",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Rodent]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffectionAlt.rodent",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Skunk]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffectionAlt.skunk",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Sloth]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffectionAlt.sloth",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Snake]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffectionAlt.snake",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Turtle]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffectionAlt.turtle",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Unicorn]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffectionAlt.unicorn",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Zebra]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffectionAlt.zebra",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              }
+            ],
+            "else_when_no_matches": {
+              "route_options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "TileID": "tile.magicmode.transformed.revert",
+      "Title": "Revert",
+      "SecondLine": "Change <npc:him|her> back",
+      "Icon": "switch",
+      "ConfirmationString": "Are you sure you want to turn this person back into a human?",
+      "ButtonStyle": "dots",
+      "IsEnabled": "[person.transformed=1]",
+      "ActionList": [
+        {
+          "Index": 0,
+          "AdvancedLogic": {
+            "preserve_parent_list": true,
+            "else_when_no_matches": {
+              "route_options": [
+                {
+                  "route_to": "BP_BRIDGE_FOCUS=current>>BP_APPLY_EFFECT=transform:revert>>scenario.magicmode.thatWasTraumatizingNeverDoThatAgainWillYouStillGiveMeTreats",
+                  "scenario_file": "genesis_magicmode_kuzco",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "TileID": "tile.magicmode.transformed.spendtime",
+      "Title": "Spend Time",
+      "SecondLine": "Spend time with <npc:him|her>",
+      "Icon": "clock-wood",
+      "ConfirmationString": "",
+      "ButtonStyle": "dots",
+      "IsEnabled": "[person.transformed=1]",
+      "ActionList": [
+        {
+          "Index": 0,
+          "AdvancedLogic": {
+            "preserve_parent_list": true,
+            "cases": [
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Big Cat]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.bestBudsLetSGoBuddyWhoSUpForAdventure.bigcat",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Bird]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.bestBudsLetSGoBuddyWhoSUpForAdventure.bird",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Cat]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.bestBudsLetSGoBuddyWhoSUpForAdventure.cat",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Dog]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.bestBudsLetSGoBuddyWhoSUpForAdventure.dog",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Fish]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.bestBudsLetSGoBuddyWhoSUpForAdventure.fish",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Horse]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.bestBudsLetSGoBuddyWhoSUpForAdventure.horse",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Komodo Dragon]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.bestBudsLetSGoBuddyWhoSUpForAdventure.komododragon",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Llama]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.bestBudsLetSGoBuddyWhoSUpForAdventure.llama",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Pangolin]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.bestBudsLetSGoBuddyWhoSUpForAdventure.pangolin",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Platypus]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.bestBudsLetSGoBuddyWhoSUpForAdventure.platypus",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Primate]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.bestBudsLetSGoBuddyWhoSUpForAdventure.primate",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Rabbit]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.bestBudsLetSGoBuddyWhoSUpForAdventure.rabbit",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Rodent]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.bestBudsLetSGoBuddyWhoSUpForAdventure.rodent",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Skunk]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.bestBudsLetSGoBuddyWhoSUpForAdventure.skunk",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Sloth]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.bestBudsLetSGoBuddyWhoSUpForAdventure.sloth",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Snake]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.bestBudsLetSGoBuddyWhoSUpForAdventure.snake",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Turtle]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.bestBudsLetSGoBuddyWhoSUpForAdventure.turtle",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Unicorn]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.bestBudsLetSGoBuddyWhoSUpForAdventure.unicorn",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Zebra]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.bestBudsLetSGoBuddyWhoSUpForAdventure.zebra",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              }
+            ],
+            "else_when_no_matches": {
+              "route_options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "TileID": "tile.magicmode.transformed.treat",
+      "Title": "Treat",
+      "SecondLine": "Give <npc:him|her> a treat",
+      "Icon": "bacon",
+      "ConfirmationString": "",
+      "ButtonStyle": "dots",
+      "IsEnabled": "[person.transformed=1]",
+      "ActionList": [
+        {
+          "Index": 0,
+          "AdvancedLogic": {
+            "preserve_parent_list": true,
+            "cases": [
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Big Cat]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffection.bigcat",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Bird]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffection.bird",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Cat]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffection.cat",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Dog]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffection.dog",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Fish]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffection.fish",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Horse]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffection.horse",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Komodo Dragon]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffection.komododragon",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Llama]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffection.llama",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Pangolin]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffection.pangolin",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Platypus]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffection.platypus",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Primate]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffection.primate",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Rabbit]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffection.rabbit",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Rodent]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffection.rodent",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Skunk]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffection.skunk",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Sloth]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffection.sloth",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Snake]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffection.snake",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Turtle]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffection.turtle",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Unicorn]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffection.unicorn",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[person.transformed=1/person.transformed_animal in Zebra]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_BRIDGE_FOCUS=current>>BP_SET_GENESIS_VAR=mm_care_state:ready>>scenario.magicmode.becauseILoveHimOhYouReAdorableTokenAffection.zebra",
+                      "scenario_file": "genesis_magicmode_kuzco",
+                      "weight": 1
+                    }
+                  ]
+                }
+              }
+            ],
+            "else_when_no_matches": {
+              "route_options": []
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

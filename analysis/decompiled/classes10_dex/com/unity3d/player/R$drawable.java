@@ -1,0 +1,34 @@
+package com.unity3d.player;
+public final class R$drawable {
+    public static int car_stolen_large = 2131231085;
+    public static int car_stolen_small = 2131231086;
+    public static int cash_large = 2131231087;
+    public static int cash_small = 2131231088;
+    public static int default_large = 2131231117;
+    public static int default_small = 2131231118;
+    public static int found_pet_large = 2131231247;
+    public static int found_pet_small = 2131231248;
+    public static int getting_robbed_large = 2131231249;
+    public static int getting_robbed_small = 2131231250;
+    public static int heirloom1_large = 2131231255;
+    public static int heirloom1_small = 2131231256;
+    public static int heirloom2_large = 2131231257;
+    public static int heirloom2_small = 2131231258;
+    public static int heirloom3_large = 2131231259;
+    public static int heirloom3_small = 2131231260;
+    public static int horse_tip_large = 2131231261;
+    public static int horse_tip_small = 2131231262;
+    public static int lottery_tip_large = 2131231340;
+    public static int lottery_tip_small = 2131231341;
+    public static int pet_escape_large = 2131231584;
+    public static int pet_escape_small = 2131231585;
+    public static int prison_assault_large = 2131231588;
+    public static int prison_assault_small = 2131231589;
+    public static int prison_pardon_large = 2131231590;
+    public static int prison_pardon_small = 2131231591;
+    public static int sperm_small = 2131231592;
+    public static int sweepstakes_large = 2131231593;
+    public static int sweepstakes_small = 2131231594;
+    public static int voice_hero_large = 2131231703;
+    public static int voice_hero_small = 2131231704;
+}

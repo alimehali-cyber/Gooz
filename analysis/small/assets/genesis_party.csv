@@ -1,0 +1,2 @@
+ScenarioID,IsEntryPoint,HeroAge,Filter,Style,Title,Body,ExteriorTitle,FeedbackStyleScenario,EntryNarrative,EmojiString,ChoiceList,ConfirmationString,ActionList,IntValue,StringValue,ScenarioID,DropDownList,DropDownTitles,SliderList,SliderTitles,Impacts,ResultNarratives,GiveItem
+PARTY001,X,,[hero.friend],0,Party,You have someone to party: <friend>,Special,,,heart-black,[Do it],,"[{""Index"":0,""ConditionList"":[{""BluePrintType"":17,""BluePrintData"":{}}]}]",,,,,,,,,,

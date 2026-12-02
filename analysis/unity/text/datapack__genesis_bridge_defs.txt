@@ -1,0 +1,13 @@
+# Genesis Bridge Definitions
+# NPC type -> typed default property package + interaction/type-gating flags.
+# Columns: NpcType,DefaultProperties,InteractionGating
+#   DefaultProperties : flat JSON object {"key":"value",...} (quoted; commas are literal inside quotes)
+#   InteractionGating : pipe-delimited flags (read but currently unused; reserved for type gating)
+# NPC-ONLY for now. Contract/id-space stay species-agnostic; only this CSV declares
+# which types participate. Do NOT add pets/objects here.
+NpcType,DefaultProperties,InteractionGating
+mother,"{""relation"":""mother"",""bond"":""60"",""spell_affinity"":""20"",""MagicLessonRefusalAge"":""0""}",cast_spell|give_potion
+father,"{""relation"":""father"",""bond"":""55"",""spell_affinity"":""15"",""MagicLessonRefusalAge"":""0""}",cast_spell|give_potion
+sibling,"{""relation"":""sibling"",""bond"":""45"",""spell_affinity"":""25""}",cast_spell
+coworker,"{""relation"":""coworker"",""bond"":""20"",""spell_affinity"":""10""}",
+annual_lover,"{""relation"":""lover""}",

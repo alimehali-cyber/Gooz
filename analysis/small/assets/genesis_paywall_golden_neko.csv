@@ -1,0 +1,2 @@
+ScenarioID,IsEntryPoint,HeroAge,Filter,Style,Title,Body,ExteriorTitle,FeedbackStyleScenario,EntryNarrative,EmojiString,ChoiceList,ConfirmationString,ActionList,IntValue,StringValue,ScenarioID,DropDownList,DropDownTitles,SliderList,SliderTitles,Impacts,ResultNarratives,GiveItem
+PAYWALL,X,,[!hero.ownsIAP(60)],,Paywall,Show paywall for Golden Neko.,Special,,,,[Do it],,"[{"Index":0,"ConditionList":[{"BluePrintType":6,"BluePrintData":{"IntValue":80,"StringValue":"15","ObjectData":[{"Key":"category","Value":"3"}]}}]}]",,,,,,,,,,

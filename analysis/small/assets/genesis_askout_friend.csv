@@ -1,0 +1,2 @@
+ScenarioID,IsEntryPoint,HeroAge,Filter,Style,Title,Body,ExteriorTitle,FeedbackStyleScenario,EntryNarrative,EmojiString,ChoiceList,ConfirmationString,ActionList,IntValue,StringValue,ScenarioID,DropDownList,DropDownTitles,SliderList,SliderTitles,Impacts,ResultNarratives,GiveItem
+ASKOUT001,X,,[hero.friend],0,Ask Out,You have someone to love: <friend>,Special,,,heart-red,[Love],,"[{""Index"":0,""ConditionList"":[{""BluePrintType"":10,""BluePrintData"":{}}]}]",,,,,,,,,,

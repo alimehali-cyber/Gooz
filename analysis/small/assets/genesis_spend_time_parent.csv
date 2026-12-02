@@ -1,0 +1,2 @@
+ScenarioID,IsEntryPoint,HeroAge,Filter,Style,Title,Body,ExteriorTitle,FeedbackStyleScenario,EntryNarrative,EmojiString,ChoiceList,ConfirmationString,ActionList,IntValue,StringValue,ScenarioID,DropDownList,DropDownTitles,SliderList,SliderTitles,Impacts,ResultNarratives,GiveItem
+GIFT001,X,,[hero.parent],0,Gift,Hi! Spend some time with <parent> today!,Special,,,clock-wood,[Do it],,,,,[BP_SPEND_TIME],,,,,,,

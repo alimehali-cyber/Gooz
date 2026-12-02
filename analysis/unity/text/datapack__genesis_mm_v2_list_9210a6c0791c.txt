@@ -1,0 +1,77 @@
+{
+  "ListID": "list.magicmode.rivalCoven",
+  "PresentationMode": "Normal",
+  "RecordBreadCrumb": true,
+  "Sections": [
+    {
+      "BarGraph": {
+        "Style": "ALL_PURPLE",
+        "Title": "Witchcraft",
+        "Value": "witchcraft"
+      },
+      "DataSource": "gfc:magicmode:rival_coven",
+      "DrawFilter": "rank==3",
+      "EntityTypeFilter": "magical_person",
+      "FallbackRoutes": [
+        {
+          "ListID": "list.magicmode.witch",
+          "RouteType": "List"
+        }
+      ],
+      "IconProperty": "emoji",
+      "IsVisible": "[gfc.magicmode.in_coven in true]",
+      "SecondLineProperty": "relationship_string",
+      "SortTilesByMetric": "witchcraft",
+      "SortTilesIsAscending": false,
+      "SubtitleProperty": "rank_string",
+      "TitleProperty": "name"
+    },
+    {
+      "BarGraph": {
+        "Style": "ALL_PURPLE",
+        "Title": "Witchcraft",
+        "Value": "witchcraft"
+      },
+      "DataSource": "gfc:magicmode:rival_coven",
+      "DrawFilter": "rank==2",
+      "EntityTypeFilter": "magical_person",
+      "FallbackRoutes": [
+        {
+          "ListID": "list.magicmode.witch",
+          "RouteType": "List"
+        }
+      ],
+      "IconProperty": "emoji",
+      "IsVisible": "[gfc.magicmode.in_coven in true]",
+      "SecondLineProperty": "relationship_string",
+      "SortTilesByMetric": "witchcraft",
+      "SortTilesIsAscending": false,
+      "SubtitleProperty": "rank_string",
+      "TitleProperty": "name"
+    },
+    {
+      "BarGraph": {
+        "Style": "ALL_PURPLE",
+        "Title": "Witchcraft",
+        "Value": "witchcraft"
+      },
+      "DataSource": "gfc:magicmode:rival_coven",
+      "DrawFilter": "rank==1",
+      "EntityTypeFilter": "magical_person",
+      "FallbackRoutes": [
+        {
+          "ListID": "list.magicmode.witch",
+          "RouteType": "List"
+        }
+      ],
+      "IconProperty": "emoji",
+      "IsVisible": "[gfc.magicmode.in_coven in true]",
+      "SecondLineProperty": "relationship_string",
+      "SortTilesByMetric": "witchcraft",
+      "SortTilesIsAscending": false,
+      "SubtitleProperty": "rank_string",
+      "TitleProperty": "name"
+    }
+  ],
+  "Title": "Rival Coven"
+}

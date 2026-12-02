@@ -1,0 +1,34 @@
+package androidx.compose.ui.graphics;
+public final class BlendMode {
+    private static final int Clear;
+    private static final int Color;
+    private static final int ColorBurn;
+    private static final int ColorDodge;
+    public static final androidx.compose.ui.graphics.BlendMode$Companion Companion;
+    private static final int Darken;
+    private static final int Difference;
+    private static final int Dst;
+    private static final int DstAtop;
+    private static final int DstIn;
+    private static final int DstOut;
+    private static final int DstOver;
+    private static final int Exclusion;
+    private static final int Hardlight;
+    private static final int Hue;
+    private static final int Lighten;
+    private static final int Luminosity;
+    private static final int Modulate;
+    private static final int Multiply;
+    private static final int Overlay;
+    private static final int Plus;
+    private static final int Saturation;
+    private static final int Screen;
+    private static final int Softlight;
+    private static final int Src;
+    private static final int SrcAtop;
+    private static final int SrcIn;
+    private static final int SrcOut;
+    private static final int SrcOver;
+    private static final int Xor;
+    private final int value;
+}

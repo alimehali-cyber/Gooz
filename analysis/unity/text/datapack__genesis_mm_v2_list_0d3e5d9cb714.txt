@@ -1,0 +1,682 @@
+{
+  "ListID": "list.magicmode.forageAlt",
+  "Title": "Forage",
+  "PresentationMode": "Normal",
+  "RecordBreadCrumb": true,
+  "Items": [
+    {
+      "TileID": "tile-1",
+      "Title": "Enchanted Glade",
+      "Icon": "potion-emoji_enchanted-glade",
+      "ActionList": [
+        {
+          "AdvancedLogic": {
+            "preserve_parent_list": true,
+            "cases": [
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.witchcraft>=0/gfc.magicmode.witchcraft<=25/gfc.magicmode.TeleportsThisAge>=3]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "scenario.magicmode.iMOuttaJuice",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.witchcraft>=26/gfc.magicmode.witchcraft<=50/gfc.magicmode.TeleportsThisAge>=4]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "scenario.magicmode.iMOuttaJuice",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.witchcraft>=51/gfc.magicmode.witchcraft<=75/gfc.magicmode.TeleportsThisAge>=5]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "scenario.magicmode.iMOuttaJuice",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.witchcraft>=76/gfc.magicmode.witchcraft<=100/gfc.magicmode.TeleportsThisAge>=6]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "scenario.magicmode.iMOuttaJuice",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/!gfc.magicmode.forage.session_state=active/!gfc.magicmode.forage.session_state=centaur/!gfc.magicmode.forage.session_state=duel/!gfc.magicmode.forage.session_state=finishing/!gfc.magicmode.forage.session_state=centaur_complete]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_SET_STRING=magicmode:SessionBiomeName:Enchanted Glade>>BP_GFC_SET_STRING=magicmode:SessionBiomeEmoji:potion-emoji_enchanted-glade>>BP_GFC_SET_STRING=magicmode:forage.biome_name:Enchanted Glade>>BP_GFC_SET_STRING=magicmode:SessionBiomeType:herb>>BP_GFC_SET_STRING=magicmode:ForageIngredientCategoryPlural:herbs>>BP_GFC_MODIFY_PROPERTY=magicmode:ForageSessionHeroAge:=<hero:age>>>BP_GFC_SET_STRING=magicmode:forage.session_state:offered>>scenario.magicmode.magicBiome",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.ForageSessionHeroAge=<hero:age>/gfc.magicmode.forage.session_state=duel/gfc.magicmode.DuelSessionState in offered]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_SET_STRING=magicmode:SessionBiomeName:Enchanted Glade>>BP_GFC_SET_STRING=magicmode:SessionBiomeEmoji:potion-emoji_enchanted-glade>>BP_GFC_SET_STRING=magicmode:forage.biome_name:Enchanted Glade>>BP_GFC_SET_STRING=magicmode:SessionBiomeType:herb>>BP_GFC_SET_STRING=magicmode:ForageIngredientCategoryPlural:herbs>>BP_GFC_MODIFY_PROPERTY=magicmode:ForageSessionHeroAge:=<hero:age>>>BP_GFC_SET_STRING=magicmode:forage.session_state:offered>>scenario.magicmode.magicBiome",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.ForageSessionHeroAge=<hero:age>/gfc.magicmode.forage.session_state=duel/gfc.magicmode.DuelFromForage=0]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_SET_STRING=magicmode:SessionBiomeName:Enchanted Glade>>BP_GFC_SET_STRING=magicmode:SessionBiomeEmoji:potion-emoji_enchanted-glade>>BP_GFC_SET_STRING=magicmode:forage.biome_name:Enchanted Glade>>BP_GFC_SET_STRING=magicmode:SessionBiomeType:herb>>BP_GFC_SET_STRING=magicmode:ForageIngredientCategoryPlural:herbs>>BP_GFC_MODIFY_PROPERTY=magicmode:ForageSessionHeroAge:=<hero:age>>>BP_GFC_SET_STRING=magicmode:forage.session_state:offered>>scenario.magicmode.magicBiome",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.ForageSessionHeroAge!=<hero:age>]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_SET_STRING=magicmode:SessionBiomeName:Enchanted Glade>>BP_GFC_SET_STRING=magicmode:SessionBiomeEmoji:potion-emoji_enchanted-glade>>BP_GFC_SET_STRING=magicmode:forage.biome_name:Enchanted Glade>>BP_GFC_SET_STRING=magicmode:SessionBiomeType:herb>>BP_GFC_SET_STRING=magicmode:ForageIngredientCategoryPlural:herbs>>BP_GFC_MODIFY_PROPERTY=magicmode:ForageSessionHeroAge:=<hero:age>>>BP_GFC_SET_STRING=magicmode:forage.session_state:offered>>scenario.magicmode.magicBiome",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.ForageSessionHeroAge=<hero:age>/gfc.magicmode.forage.session_state in active,centaur,finishing,centaur_complete]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_SET_STRING=magicmode:SessionBiomeName:Enchanted Glade>>BP_GFC_SET_STRING=magicmode:SessionBiomeEmoji:potion-emoji_enchanted-glade>>BP_GFC_SET_STRING=magicmode:forage.biome_name:Enchanted Glade>>BP_GFC_SET_STRING=magicmode:SessionBiomeType:herb>>BP_GFC_SET_STRING=magicmode:ForageIngredientCategoryPlural:herbs>>BP_GFC_MODIFY_PROPERTY=magicmode:ForageSessionHeroAge:=<hero:age>>>BP_GFC_SET_STRING=magicmode:forage.session_state:offered>>scenario.magicmode.magicBiome",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.ForageSessionHeroAge=<hero:age>/gfc.magicmode.forage.session_state=duel/gfc.magicmode.DuelFromForage=1/!gfc.magicmode.DuelSessionState=offered]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_REMOVE_FROM_GFC_COLLECTION=magicmode:DuelOpponent:<GFC.magicmode.forage.rival.entity_id>:if_present>>BP_GFC_SET_STRING=magicmode:DuelSessionState:complete>>BP_GFC_MODIFY_PROPERTY=magicmode:DuelFromForage:=0>>BP_GFC_SET_STRING=magicmode:SessionBiomeName:Enchanted Glade>>BP_GFC_SET_STRING=magicmode:SessionBiomeEmoji:potion-emoji_enchanted-glade>>BP_GFC_SET_STRING=magicmode:forage.biome_name:Enchanted Glade>>BP_GFC_SET_STRING=magicmode:SessionBiomeType:herb>>BP_GFC_SET_STRING=magicmode:ForageIngredientCategoryPlural:herbs>>BP_GFC_MODIFY_PROPERTY=magicmode:ForageSessionHeroAge:=<hero:age>>>BP_GFC_SET_STRING=magicmode:forage.session_state:offered>>scenario.magicmode.magicBiome",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              }
+            ],
+            "else_when_no_matches": {
+              "route_options": []
+            }
+          }
+        }
+      ],
+      "Subtitle": "",
+      "SecondLine": "You can find Herbs here",
+      "ConfirmationString": "",
+      "IsEnabled": "[gfc.magicmode.initiated in true]",
+      "ButtonStyle": "dots"
+    },
+    {
+      "TileID": "tile-2",
+      "Title": "Mycelian Mire",
+      "Icon": "potion-emoji_mycelian-mire",
+      "ActionList": [
+        {
+          "AdvancedLogic": {
+            "preserve_parent_list": true,
+            "cases": [
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.witchcraft>=0/gfc.magicmode.witchcraft<=25/gfc.magicmode.TeleportsThisAge>=3]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "scenario.magicmode.iMOuttaJuice",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.witchcraft>=26/gfc.magicmode.witchcraft<=50/gfc.magicmode.TeleportsThisAge>=4]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "scenario.magicmode.iMOuttaJuice",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.witchcraft>=51/gfc.magicmode.witchcraft<=75/gfc.magicmode.TeleportsThisAge>=5]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "scenario.magicmode.iMOuttaJuice",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.witchcraft>=76/gfc.magicmode.witchcraft<=100/gfc.magicmode.TeleportsThisAge>=6]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "scenario.magicmode.iMOuttaJuice",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/!gfc.magicmode.forage.session_state=active/!gfc.magicmode.forage.session_state=centaur/!gfc.magicmode.forage.session_state=duel/!gfc.magicmode.forage.session_state=finishing/!gfc.magicmode.forage.session_state=centaur_complete]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_SET_STRING=magicmode:SessionBiomeName:Mycelian Mire>>BP_GFC_SET_STRING=magicmode:SessionBiomeEmoji:potion-emoji_mycelian-mire>>BP_GFC_SET_STRING=magicmode:forage.biome_name:Mycelian Mire>>BP_GFC_SET_STRING=magicmode:SessionBiomeType:mushroom>>BP_GFC_SET_STRING=magicmode:ForageIngredientCategoryPlural:mushrooms>>BP_GFC_MODIFY_PROPERTY=magicmode:ForageSessionHeroAge:=<hero:age>>>BP_GFC_SET_STRING=magicmode:forage.session_state:offered>>scenario.magicmode.magicBiome",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.ForageSessionHeroAge=<hero:age>/gfc.magicmode.forage.session_state=duel/gfc.magicmode.DuelSessionState in offered]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_SET_STRING=magicmode:SessionBiomeName:Mycelian Mire>>BP_GFC_SET_STRING=magicmode:SessionBiomeEmoji:potion-emoji_mycelian-mire>>BP_GFC_SET_STRING=magicmode:forage.biome_name:Mycelian Mire>>BP_GFC_SET_STRING=magicmode:SessionBiomeType:mushroom>>BP_GFC_SET_STRING=magicmode:ForageIngredientCategoryPlural:mushrooms>>BP_GFC_MODIFY_PROPERTY=magicmode:ForageSessionHeroAge:=<hero:age>>>BP_GFC_SET_STRING=magicmode:forage.session_state:offered>>scenario.magicmode.magicBiome",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.ForageSessionHeroAge=<hero:age>/gfc.magicmode.forage.session_state=duel/gfc.magicmode.DuelFromForage=0]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_SET_STRING=magicmode:SessionBiomeName:Mycelian Mire>>BP_GFC_SET_STRING=magicmode:SessionBiomeEmoji:potion-emoji_mycelian-mire>>BP_GFC_SET_STRING=magicmode:forage.biome_name:Mycelian Mire>>BP_GFC_SET_STRING=magicmode:SessionBiomeType:mushroom>>BP_GFC_SET_STRING=magicmode:ForageIngredientCategoryPlural:mushrooms>>BP_GFC_MODIFY_PROPERTY=magicmode:ForageSessionHeroAge:=<hero:age>>>BP_GFC_SET_STRING=magicmode:forage.session_state:offered>>scenario.magicmode.magicBiome",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.ForageSessionHeroAge!=<hero:age>]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_SET_STRING=magicmode:SessionBiomeName:Mycelian Mire>>BP_GFC_SET_STRING=magicmode:SessionBiomeEmoji:potion-emoji_mycelian-mire>>BP_GFC_SET_STRING=magicmode:forage.biome_name:Mycelian Mire>>BP_GFC_SET_STRING=magicmode:SessionBiomeType:mushroom>>BP_GFC_SET_STRING=magicmode:ForageIngredientCategoryPlural:mushrooms>>BP_GFC_MODIFY_PROPERTY=magicmode:ForageSessionHeroAge:=<hero:age>>>BP_GFC_SET_STRING=magicmode:forage.session_state:offered>>scenario.magicmode.magicBiome",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.ForageSessionHeroAge=<hero:age>/gfc.magicmode.forage.session_state in active,centaur,finishing,centaur_complete]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_SET_STRING=magicmode:SessionBiomeName:Mycelian Mire>>BP_GFC_SET_STRING=magicmode:SessionBiomeEmoji:potion-emoji_mycelian-mire>>BP_GFC_SET_STRING=magicmode:forage.biome_name:Mycelian Mire>>BP_GFC_SET_STRING=magicmode:SessionBiomeType:mushroom>>BP_GFC_SET_STRING=magicmode:ForageIngredientCategoryPlural:mushrooms>>BP_GFC_MODIFY_PROPERTY=magicmode:ForageSessionHeroAge:=<hero:age>>>BP_GFC_SET_STRING=magicmode:forage.session_state:offered>>scenario.magicmode.magicBiome",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.ForageSessionHeroAge=<hero:age>/gfc.magicmode.forage.session_state=duel/gfc.magicmode.DuelFromForage=1/!gfc.magicmode.DuelSessionState=offered]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_REMOVE_FROM_GFC_COLLECTION=magicmode:DuelOpponent:<GFC.magicmode.forage.rival.entity_id>:if_present>>BP_GFC_SET_STRING=magicmode:DuelSessionState:complete>>BP_GFC_MODIFY_PROPERTY=magicmode:DuelFromForage:=0>>BP_GFC_SET_STRING=magicmode:SessionBiomeName:Mycelian Mire>>BP_GFC_SET_STRING=magicmode:SessionBiomeEmoji:potion-emoji_mycelian-mire>>BP_GFC_SET_STRING=magicmode:forage.biome_name:Mycelian Mire>>BP_GFC_SET_STRING=magicmode:SessionBiomeType:mushroom>>BP_GFC_SET_STRING=magicmode:ForageIngredientCategoryPlural:mushrooms>>BP_GFC_MODIFY_PROPERTY=magicmode:ForageSessionHeroAge:=<hero:age>>>BP_GFC_SET_STRING=magicmode:forage.session_state:offered>>scenario.magicmode.magicBiome",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              }
+            ],
+            "else_when_no_matches": {
+              "route_options": []
+            }
+          }
+        }
+      ],
+      "Subtitle": "",
+      "SecondLine": "You can find Mushrooms here",
+      "ConfirmationString": "",
+      "IsEnabled": "[gfc.magicmode.initiated in true]",
+      "ButtonStyle": "dots"
+    },
+    {
+      "TileID": "tile-3",
+      "Title": "Howling Wastes",
+      "Icon": "potion-emoji_howling-wastes",
+      "ActionList": [],
+      "Subtitle": "",
+      "SecondLine": "Develop your Witchcraft further to teleport here",
+      "ConfirmationString": "",
+      "IsEnabled": "false",
+      "IsVisible": "[gfc.magicmode.specialization=potions][gfc.magicmode.witchcraft<50]",
+      "ButtonStyle": "dots"
+    },
+    {
+      "TileID": "tile-3-unlocked",
+      "Title": "Howling Wastes",
+      "Icon": "potion-emoji_howling-wastes",
+      "ActionList": [
+        {
+          "AdvancedLogic": {
+            "preserve_parent_list": true,
+            "cases": [
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.specialization=potions/gfc.magicmode.witchcraft>=50/gfc.magicmode.witchcraft>=0/gfc.magicmode.witchcraft<=25/gfc.magicmode.TeleportsThisAge>=3]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "scenario.magicmode.iMOuttaJuice",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.specialization=potions/gfc.magicmode.witchcraft>=50/gfc.magicmode.witchcraft>=26/gfc.magicmode.witchcraft<=50/gfc.magicmode.TeleportsThisAge>=4]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "scenario.magicmode.iMOuttaJuice",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.specialization=potions/gfc.magicmode.witchcraft>=50/gfc.magicmode.witchcraft>=51/gfc.magicmode.witchcraft<=75/gfc.magicmode.TeleportsThisAge>=5]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "scenario.magicmode.iMOuttaJuice",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.specialization=potions/gfc.magicmode.witchcraft>=50/gfc.magicmode.witchcraft>=76/gfc.magicmode.witchcraft<=100/gfc.magicmode.TeleportsThisAge>=6]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "scenario.magicmode.iMOuttaJuice",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.specialization=potions/gfc.magicmode.witchcraft>=50/!gfc.magicmode.forage.session_state=active/!gfc.magicmode.forage.session_state=centaur/!gfc.magicmode.forage.session_state=duel/!gfc.magicmode.forage.session_state=finishing/!gfc.magicmode.forage.session_state=centaur_complete]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_SET_STRING=magicmode:SessionBiomeName:Howling Wastes>>BP_GFC_SET_STRING=magicmode:SessionBiomeEmoji:potion-emoji_howling-wastes>>BP_GFC_SET_STRING=magicmode:forage.biome_name:Howling Wastes>>BP_GFC_SET_STRING=magicmode:SessionBiomeType:reagent>>BP_GFC_SET_STRING=magicmode:ForageIngredientCategoryPlural:reagents>>BP_GFC_MODIFY_PROPERTY=magicmode:ForageSessionHeroAge:=<hero:age>>>BP_GFC_SET_STRING=magicmode:forage.session_state:offered>>scenario.magicmode.magicBiome",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.specialization=potions/gfc.magicmode.witchcraft>=50/gfc.magicmode.ForageSessionHeroAge=<hero:age>/gfc.magicmode.forage.session_state=duel/gfc.magicmode.DuelSessionState in offered]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_SET_STRING=magicmode:SessionBiomeName:Howling Wastes>>BP_GFC_SET_STRING=magicmode:SessionBiomeEmoji:potion-emoji_howling-wastes>>BP_GFC_SET_STRING=magicmode:forage.biome_name:Howling Wastes>>BP_GFC_SET_STRING=magicmode:SessionBiomeType:reagent>>BP_GFC_SET_STRING=magicmode:ForageIngredientCategoryPlural:reagents>>BP_GFC_MODIFY_PROPERTY=magicmode:ForageSessionHeroAge:=<hero:age>>>BP_GFC_SET_STRING=magicmode:forage.session_state:offered>>scenario.magicmode.magicBiome",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.specialization=potions/gfc.magicmode.witchcraft>=50/gfc.magicmode.ForageSessionHeroAge=<hero:age>/gfc.magicmode.forage.session_state=duel/gfc.magicmode.DuelFromForage=0]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_SET_STRING=magicmode:SessionBiomeName:Howling Wastes>>BP_GFC_SET_STRING=magicmode:SessionBiomeEmoji:potion-emoji_howling-wastes>>BP_GFC_SET_STRING=magicmode:forage.biome_name:Howling Wastes>>BP_GFC_SET_STRING=magicmode:SessionBiomeType:reagent>>BP_GFC_SET_STRING=magicmode:ForageIngredientCategoryPlural:reagents>>BP_GFC_MODIFY_PROPERTY=magicmode:ForageSessionHeroAge:=<hero:age>>>BP_GFC_SET_STRING=magicmode:forage.session_state:offered>>scenario.magicmode.magicBiome",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.specialization=potions/gfc.magicmode.witchcraft>=50/gfc.magicmode.ForageSessionHeroAge!=<hero:age>]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_SET_STRING=magicmode:SessionBiomeName:Howling Wastes>>BP_GFC_SET_STRING=magicmode:SessionBiomeEmoji:potion-emoji_howling-wastes>>BP_GFC_SET_STRING=magicmode:forage.biome_name:Howling Wastes>>BP_GFC_SET_STRING=magicmode:SessionBiomeType:reagent>>BP_GFC_SET_STRING=magicmode:ForageIngredientCategoryPlural:reagents>>BP_GFC_MODIFY_PROPERTY=magicmode:ForageSessionHeroAge:=<hero:age>>>BP_GFC_SET_STRING=magicmode:forage.session_state:offered>>scenario.magicmode.magicBiome",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.ForageSessionHeroAge=<hero:age>/gfc.magicmode.forage.session_state in active,centaur,finishing,centaur_complete]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_SET_STRING=magicmode:SessionBiomeName:Howling Wastes>>BP_GFC_SET_STRING=magicmode:SessionBiomeEmoji:potion-emoji_howling-wastes>>BP_GFC_SET_STRING=magicmode:forage.biome_name:Howling Wastes>>BP_GFC_SET_STRING=magicmode:SessionBiomeType:reagent>>BP_GFC_SET_STRING=magicmode:ForageIngredientCategoryPlural:reagents>>BP_GFC_MODIFY_PROPERTY=magicmode:ForageSessionHeroAge:=<hero:age>>>BP_GFC_SET_STRING=magicmode:forage.session_state:offered>>scenario.magicmode.magicBiome",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.ForageSessionHeroAge=<hero:age>/gfc.magicmode.forage.session_state=duel/gfc.magicmode.DuelFromForage=1/!gfc.magicmode.DuelSessionState=offered]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_REMOVE_FROM_GFC_COLLECTION=magicmode:DuelOpponent:<GFC.magicmode.forage.rival.entity_id>:if_present>>BP_GFC_SET_STRING=magicmode:DuelSessionState:complete>>BP_GFC_MODIFY_PROPERTY=magicmode:DuelFromForage:=0>>BP_GFC_SET_STRING=magicmode:SessionBiomeName:Howling Wastes>>BP_GFC_SET_STRING=magicmode:SessionBiomeEmoji:potion-emoji_howling-wastes>>BP_GFC_SET_STRING=magicmode:forage.biome_name:Howling Wastes>>BP_GFC_SET_STRING=magicmode:SessionBiomeType:reagent>>BP_GFC_SET_STRING=magicmode:ForageIngredientCategoryPlural:reagents>>BP_GFC_MODIFY_PROPERTY=magicmode:ForageSessionHeroAge:=<hero:age>>>BP_GFC_SET_STRING=magicmode:forage.session_state:offered>>scenario.magicmode.magicBiome",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              }
+            ],
+            "else_when_no_matches": {
+              "route_options": []
+            }
+          }
+        }
+      ],
+      "Subtitle": "",
+      "SecondLine": "You can find Reagents here",
+      "ConfirmationString": "",
+      "IsEnabled": "[gfc.magicmode.initiated in true/gfc.magicmode.specialization=potions/gfc.magicmode.witchcraft>=50]",
+      "IsVisible": "[gfc.magicmode.specialization=potions][gfc.magicmode.witchcraft>=50]",
+      "ButtonStyle": "dots"
+    },
+    {
+      "TileID": "tile-4",
+      "Title": "Lorebeast Labyrinth",
+      "Icon": "potion-emoji_lorebeast-labyrinth",
+      "ActionList": [],
+      "Subtitle": "",
+      "SecondLine": "Develop your Witchcraft further to teleport here",
+      "ConfirmationString": "",
+      "IsEnabled": "false",
+      "IsVisible": "[gfc.magicmode.specialization=potions][gfc.magicmode.witchcraft<75]",
+      "ButtonStyle": "dots"
+    },
+    {
+      "TileID": "tile-4-unlocked",
+      "Title": "Lorebeast Labyrinth",
+      "Icon": "potion-emoji_lorebeast-labyrinth",
+      "ActionList": [
+        {
+          "AdvancedLogic": {
+            "preserve_parent_list": true,
+            "cases": [
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.specialization=potions/gfc.magicmode.witchcraft>=75/gfc.magicmode.witchcraft>=0/gfc.magicmode.witchcraft<=25/gfc.magicmode.TeleportsThisAge>=3]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "scenario.magicmode.iMOuttaJuice",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.specialization=potions/gfc.magicmode.witchcraft>=75/gfc.magicmode.witchcraft>=26/gfc.magicmode.witchcraft<=50/gfc.magicmode.TeleportsThisAge>=4]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "scenario.magicmode.iMOuttaJuice",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.specialization=potions/gfc.magicmode.witchcraft>=75/gfc.magicmode.witchcraft>=51/gfc.magicmode.witchcraft<=75/gfc.magicmode.TeleportsThisAge>=5]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "scenario.magicmode.iMOuttaJuice",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.specialization=potions/gfc.magicmode.witchcraft>=75/gfc.magicmode.witchcraft>=76/gfc.magicmode.witchcraft<=100/gfc.magicmode.TeleportsThisAge>=6]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "scenario.magicmode.iMOuttaJuice",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.specialization=potions/gfc.magicmode.witchcraft>=75/!gfc.magicmode.forage.session_state=active/!gfc.magicmode.forage.session_state=centaur/!gfc.magicmode.forage.session_state=duel/!gfc.magicmode.forage.session_state=finishing/!gfc.magicmode.forage.session_state=centaur_complete]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_SET_STRING=magicmode:SessionBiomeName:Lorebeast Labyrinth>>BP_GFC_SET_STRING=magicmode:SessionBiomeEmoji:potion-emoji_lorebeast-labyrinth>>BP_GFC_SET_STRING=magicmode:forage.biome_name:Lorebeast Labyrinth>>BP_GFC_SET_STRING=magicmode:SessionBiomeType:animal parts>>BP_GFC_SET_STRING=magicmode:ForageIngredientCategoryPlural:animal parts>>BP_GFC_MODIFY_PROPERTY=magicmode:ForageSessionHeroAge:=<hero:age>>>BP_GFC_SET_STRING=magicmode:forage.session_state:offered>>scenario.magicmode.magicBiome",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.specialization=potions/gfc.magicmode.witchcraft>=75/gfc.magicmode.ForageSessionHeroAge=<hero:age>/gfc.magicmode.forage.session_state=duel/gfc.magicmode.DuelSessionState in offered]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_SET_STRING=magicmode:SessionBiomeName:Lorebeast Labyrinth>>BP_GFC_SET_STRING=magicmode:SessionBiomeEmoji:potion-emoji_lorebeast-labyrinth>>BP_GFC_SET_STRING=magicmode:forage.biome_name:Lorebeast Labyrinth>>BP_GFC_SET_STRING=magicmode:SessionBiomeType:animal parts>>BP_GFC_SET_STRING=magicmode:ForageIngredientCategoryPlural:animal parts>>BP_GFC_MODIFY_PROPERTY=magicmode:ForageSessionHeroAge:=<hero:age>>>BP_GFC_SET_STRING=magicmode:forage.session_state:offered>>scenario.magicmode.magicBiome",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.specialization=potions/gfc.magicmode.witchcraft>=75/gfc.magicmode.ForageSessionHeroAge=<hero:age>/gfc.magicmode.forage.session_state=duel/gfc.magicmode.DuelFromForage=0]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_SET_STRING=magicmode:SessionBiomeName:Lorebeast Labyrinth>>BP_GFC_SET_STRING=magicmode:SessionBiomeEmoji:potion-emoji_lorebeast-labyrinth>>BP_GFC_SET_STRING=magicmode:forage.biome_name:Lorebeast Labyrinth>>BP_GFC_SET_STRING=magicmode:SessionBiomeType:animal parts>>BP_GFC_SET_STRING=magicmode:ForageIngredientCategoryPlural:animal parts>>BP_GFC_MODIFY_PROPERTY=magicmode:ForageSessionHeroAge:=<hero:age>>>BP_GFC_SET_STRING=magicmode:forage.session_state:offered>>scenario.magicmode.magicBiome",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.specialization=potions/gfc.magicmode.witchcraft>=75/gfc.magicmode.ForageSessionHeroAge!=<hero:age>]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_SET_STRING=magicmode:SessionBiomeName:Lorebeast Labyrinth>>BP_GFC_SET_STRING=magicmode:SessionBiomeEmoji:potion-emoji_lorebeast-labyrinth>>BP_GFC_SET_STRING=magicmode:forage.biome_name:Lorebeast Labyrinth>>BP_GFC_SET_STRING=magicmode:SessionBiomeType:animal parts>>BP_GFC_SET_STRING=magicmode:ForageIngredientCategoryPlural:animal parts>>BP_GFC_MODIFY_PROPERTY=magicmode:ForageSessionHeroAge:=<hero:age>>>BP_GFC_SET_STRING=magicmode:forage.session_state:offered>>scenario.magicmode.magicBiome",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.ForageSessionHeroAge=<hero:age>/gfc.magicmode.forage.session_state in active,centaur,finishing,centaur_complete]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_GFC_SET_STRING=magicmode:SessionBiomeName:Lorebeast Labyrinth>>BP_GFC_SET_STRING=magicmode:SessionBiomeEmoji:potion-emoji_lorebeast-labyrinth>>BP_GFC_SET_STRING=magicmode:forage.biome_name:Lorebeast Labyrinth>>BP_GFC_SET_STRING=magicmode:SessionBiomeType:animal parts>>BP_GFC_SET_STRING=magicmode:ForageIngredientCategoryPlural:animal parts>>BP_GFC_MODIFY_PROPERTY=magicmode:ForageSessionHeroAge:=<hero:age>>>BP_GFC_SET_STRING=magicmode:forage.session_state:offered>>scenario.magicmode.magicBiome",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "filter": "[gfc.magicmode.initiated in true/gfc.magicmode.ForageSessionHeroAge=<hero:age>/gfc.magicmode.forage.session_state=duel/gfc.magicmode.DuelFromForage=1/!gfc.magicmode.DuelSessionState=offered]"
+                },
+                "then": {
+                  "route_options": [
+                    {
+                      "route_to": "BP_REMOVE_FROM_GFC_COLLECTION=magicmode:DuelOpponent:<GFC.magicmode.forage.rival.entity_id>:if_present>>BP_GFC_SET_STRING=magicmode:DuelSessionState:complete>>BP_GFC_MODIFY_PROPERTY=magicmode:DuelFromForage:=0>>BP_GFC_SET_STRING=magicmode:SessionBiomeName:Lorebeast Labyrinth>>BP_GFC_SET_STRING=magicmode:SessionBiomeEmoji:potion-emoji_lorebeast-labyrinth>>BP_GFC_SET_STRING=magicmode:forage.biome_name:Lorebeast Labyrinth>>BP_GFC_SET_STRING=magicmode:SessionBiomeType:animal parts>>BP_GFC_SET_STRING=magicmode:ForageIngredientCategoryPlural:animal parts>>BP_GFC_MODIFY_PROPERTY=magicmode:ForageSessionHeroAge:=<hero:age>>>BP_GFC_SET_STRING=magicmode:forage.session_state:offered>>scenario.magicmode.magicBiome",
+                      "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                      "weight": 1
+                    }
+                  ]
+                }
+              }
+            ],
+            "else_when_no_matches": {
+              "route_options": []
+            }
+          }
+        }
+      ],
+      "Subtitle": "",
+      "SecondLine": "You can find Animal Parts here",
+      "ConfirmationString": "",
+      "IsEnabled": "[gfc.magicmode.initiated in true/gfc.magicmode.specialization=potions/gfc.magicmode.witchcraft>=75]",
+      "IsVisible": "[gfc.magicmode.specialization=potions][gfc.magicmode.witchcraft>=75]",
+      "ButtonStyle": "dots"
+    }
+  ]
+}

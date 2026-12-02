@@ -1,0 +1,286 @@
+{
+  "ListID": "list.magicmode.magicalTome",
+  "Title": "Magical Tome",
+  "PresentationMode": "Normal",
+  "RecordBreadCrumb": true,
+  "Items": [
+    {
+      "TileID": "tile-1",
+      "Title": "Potion Recipes",
+      "Icon": "witches-and-wizzards_potion-inventory",
+      "ActionList": [
+        {
+          "AdvancedLogic": {
+            "else_when_no_matches": {
+              "route_options": [
+                {
+                  "route_to": "BP_SHOW_LIST=genesis_mm_v2_list_d63c6f6b3375|auto",
+                  "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "Subtitle": "",
+      "SecondLine": "Review the potion recipes you've learned",
+      "ConfirmationString": ""
+    },
+    {
+      "TileID": "tile-2",
+      "Title": "Spells",
+      "Icon": "witches-and-wizzards_cast-spell",
+      "ActionList": [
+        {
+          "AdvancedLogic": {
+            "else_when_no_matches": {
+              "route_options": [
+                {
+                  "route_to": "BP_SHOW_LIST=genesis_mm_v2_list_3d04c4456d9c|auto",
+                  "scenario_file": "genesis_magic_mode_v2_playable_preview",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "Subtitle": "",
+      "SecondLine": "Review the spells you can cast",
+      "ConfirmationString": ""
+    },
+    {
+      "TileID": "section-3",
+      "Title": "Hidden Spells",
+      "IsSeparator": true,
+      "IsVisible": "[gfc.magicmode.rank=Supreme][gfc.magicmode.specialization=spellcasting]"
+    },
+    {
+      "TileID": "tile-4",
+      "Title": "???",
+      "Icon": "question-mark",
+      "ActionList": [],
+      "Subtitle": "",
+      "SecondLine": "Unlock by being cured by a doctor",
+      "ConfirmationString": "",
+      "IsEnabled": "false",
+      "IsVisible": "[gfc.magicmode.rank=Supreme][gfc.magicmode.specialization=spellcasting][gfc.magicmode.learned.Spell_21 in false][gfc.magicmode._spells_count_where_itemId_eq_Spell_21=0][gfc.magicmode.known.spell_21.entity_id=]"
+    },
+    {
+      "TileID": "tile-5",
+      "Title": "???",
+      "Icon": "question-mark",
+      "ActionList": [],
+      "Subtitle": "",
+      "SecondLine": "Unlock by dating 5 people",
+      "ConfirmationString": "",
+      "IsEnabled": "false",
+      "IsVisible": "[gfc.magicmode.rank=Supreme][gfc.magicmode.specialization=spellcasting][gfc.magicmode.learned.Spell_22 in false][gfc.magicmode._spells_count_where_itemId_eq_Spell_22=0][gfc.magicmode.known.spell_22.entity_id=]"
+    },
+    {
+      "TileID": "tile-6",
+      "Title": "???",
+      "Icon": "question-mark",
+      "ActionList": [],
+      "Subtitle": "",
+      "SecondLine": "Unlock by receiving an OF gift",
+      "ConfirmationString": "",
+      "IsEnabled": "false",
+      "IsVisible": "[gfc.magicmode.rank=Supreme][gfc.magicmode.specialization=spellcasting][gfc.magicmode.learned.Spell_23 in false][gfc.magicmode._spells_count_where_itemId_eq_Spell_23=0][gfc.magicmode.known.spell_23.entity_id=]"
+    },
+    {
+      "TileID": "tile-7",
+      "Title": "???",
+      "Icon": "question-mark",
+      "ActionList": [],
+      "Subtitle": "",
+      "SecondLine": "Unlock by joining an animal rights organization",
+      "ConfirmationString": "",
+      "IsEnabled": "false",
+      "IsVisible": "[gfc.magicmode.rank=Supreme][gfc.magicmode.specialization=spellcasting][gfc.magicmode.learned.Spell_24 in false][gfc.magicmode._spells_count_where_itemId_eq_Spell_24=0][gfc.magicmode.known.spell_24.entity_id=]"
+    },
+    {
+      "TileID": "tile-8",
+      "Title": "???",
+      "Icon": "question-mark",
+      "ActionList": [],
+      "Subtitle": "",
+      "SecondLine": "Unlock by going on a tapeworm diet",
+      "ConfirmationString": "",
+      "IsEnabled": "false",
+      "IsVisible": "[gfc.magicmode.rank=Supreme][gfc.magicmode.specialization=spellcasting][gfc.magicmode.learned.Spell_26 in false][gfc.magicmode._spells_count_where_itemId_eq_Spell_26=0][gfc.magicmode.known.spell_26.entity_id=]"
+    },
+    {
+      "TileID": "tile-9",
+      "Title": "???",
+      "Icon": "question-mark",
+      "ActionList": [],
+      "Subtitle": "",
+      "SecondLine": "Unlock by insulting a lover",
+      "ConfirmationString": "",
+      "IsEnabled": "false",
+      "IsVisible": "[gfc.magicmode.rank=Supreme][gfc.magicmode.specialization=spellcasting][gfc.magicmode.learned.Spell_27 in false][gfc.magicmode._spells_count_where_itemId_eq_Spell_27=0][gfc.magicmode.known.spell_27.entity_id=]"
+    },
+    {
+      "TileID": "tile-10",
+      "Title": "???",
+      "Icon": "question-mark",
+      "ActionList": [],
+      "Subtitle": "",
+      "SecondLine": "Unlock by doing drugs at a nightclub",
+      "ConfirmationString": "",
+      "IsEnabled": "false",
+      "IsVisible": "[gfc.magicmode.rank=Supreme][gfc.magicmode.specialization=spellcasting][gfc.magicmode.learned.Spell_28 in false][gfc.magicmode._spells_count_where_itemId_eq_Spell_28=0][gfc.magicmode.known.spell_28.entity_id=]"
+    },
+    {
+      "TileID": "tile-11",
+      "Title": "???",
+      "Icon": "question-mark",
+      "ActionList": [],
+      "Subtitle": "",
+      "SecondLine": "Unlock by taking a course of martial arts",
+      "ConfirmationString": "",
+      "IsEnabled": "false",
+      "IsVisible": "[gfc.magicmode.rank=Supreme][gfc.magicmode.specialization=spellcasting][gfc.magicmode.learned.Spell_25 in false][gfc.magicmode._spells_count_where_itemId_eq_Spell_25=0][gfc.magicmode.known.spell_25.entity_id=]"
+    },
+    {
+      "TileID": "tile-12",
+      "Title": "???",
+      "Icon": "question-mark",
+      "ActionList": [],
+      "Subtitle": "",
+      "SecondLine": "Unlock by abandoning one of your kids",
+      "ConfirmationString": "",
+      "IsEnabled": "false",
+      "IsVisible": "[gfc.magicmode.rank=Supreme][gfc.magicmode.specialization=spellcasting][gfc.magicmode.learned.Spell_30 in false][gfc.magicmode._spells_count_where_itemId_eq_Spell_30=0][gfc.magicmode.known.spell_30.entity_id=]"
+    },
+    {
+      "TileID": "tile-13",
+      "Title": "???",
+      "Icon": "question-mark",
+      "ActionList": [],
+      "Subtitle": "",
+      "SecondLine": "Unlock by going to the gym",
+      "ConfirmationString": "",
+      "IsEnabled": "false",
+      "IsVisible": "[gfc.magicmode.rank=Supreme][gfc.magicmode.specialization=spellcasting][gfc.magicmode.learned.Spell_29 in false][gfc.magicmode._spells_count_where_itemId_eq_Spell_29=0][gfc.magicmode.known.spell_29.entity_id=]"
+    },
+    {
+      "TileID": "section-14",
+      "Title": "Hidden Potion Recipes",
+      "IsSeparator": true,
+      "IsVisible": "[gfc.magicmode.rank=Supreme][gfc.magicmode.specialization=potions]"
+    },
+    {
+      "TileID": "tile-15",
+      "Title": "???",
+      "Icon": "question-mark",
+      "ActionList": [],
+      "Subtitle": "",
+      "SecondLine": "Unlock by celebrating an anniversary",
+      "ConfirmationString": "",
+      "IsEnabled": "false",
+      "IsVisible": "[gfc.magicmode.rank=Supreme][gfc.magicmode.specialization=potions][gfc.magicmode.learned.Pot_21 in false][gfc.magicmode._recipes_count_where_itemId_eq_Pot_21=0][gfc.magicmode.known.pot_21.entity_id=]"
+    },
+    {
+      "TileID": "tile-16",
+      "Title": "???",
+      "Icon": "question-mark",
+      "ActionList": [],
+      "Subtitle": "",
+      "SecondLine": "Unlock by successfully undergoing plastic surgery",
+      "ConfirmationString": "",
+      "IsEnabled": "false",
+      "IsVisible": "[gfc.magicmode.rank=Supreme][gfc.magicmode.specialization=potions][gfc.magicmode.learned.Pot_22 in false][gfc.magicmode._recipes_count_where_itemId_eq_Pot_22=0][gfc.magicmode.known.pot_22.entity_id=]"
+    },
+    {
+      "TileID": "tile-17",
+      "Title": "???",
+      "Icon": "question-mark",
+      "ActionList": [],
+      "Subtitle": "",
+      "SecondLine": "Unlock by having a threesome",
+      "ConfirmationString": "",
+      "IsEnabled": "false",
+      "IsVisible": "[gfc.magicmode.rank=Supreme][gfc.magicmode.specialization=potions][gfc.magicmode.learned.Pot_23 in false][gfc.magicmode._recipes_count_where_itemId_eq_Pot_23=0][gfc.magicmode.known.pot_23.entity_id=]"
+    },
+    {
+      "TileID": "tile-18",
+      "Title": "???",
+      "Icon": "question-mark",
+      "ActionList": [],
+      "Subtitle": "",
+      "SecondLine": "Unlock by working hard at work",
+      "ConfirmationString": "",
+      "IsEnabled": "false",
+      "IsVisible": "[gfc.magicmode.rank=Supreme][gfc.magicmode.specialization=potions][gfc.magicmode.learned.Pot_24 in false][gfc.magicmode._recipes_count_where_itemId_eq_Pot_24=0][gfc.magicmode.known.pot_24.entity_id=]"
+    },
+    {
+      "TileID": "tile-19",
+      "Title": "???",
+      "Icon": "question-mark",
+      "ActionList": [],
+      "Subtitle": "",
+      "SecondLine": "Unlock by getting a manicure, pedicure, or wax",
+      "ConfirmationString": "",
+      "IsEnabled": "false",
+      "IsVisible": "[gfc.magicmode.rank=Supreme][gfc.magicmode.specialization=potions][gfc.magicmode.learned.Pot_25 in false][gfc.magicmode._recipes_count_where_itemId_eq_Pot_25=0][gfc.magicmode.known.pot_25.entity_id=]"
+    },
+    {
+      "TileID": "tile-20",
+      "Title": "???",
+      "Icon": "question-mark",
+      "ActionList": [],
+      "Subtitle": "",
+      "SecondLine": "Unlock by trolling someone on social media",
+      "ConfirmationString": "",
+      "IsEnabled": "false",
+      "IsVisible": "[gfc.magicmode.rank=Supreme][gfc.magicmode.specialization=potions][gfc.magicmode.learned.Pot_26 in false][gfc.magicmode._recipes_count_where_itemId_eq_Pot_26=0][gfc.magicmode.known.pot_26.entity_id=]"
+    },
+    {
+      "TileID": "tile-21",
+      "Title": "???",
+      "Icon": "question-mark",
+      "ActionList": [],
+      "Subtitle": "",
+      "SecondLine": "Unlock by getting a pet",
+      "ConfirmationString": "",
+      "IsEnabled": "false",
+      "IsVisible": "[gfc.magicmode.rank=Supreme][gfc.magicmode.specialization=potions][gfc.magicmode.learned.Pot_27 in false][gfc.magicmode._recipes_count_where_itemId_eq_Pot_27=0][gfc.magicmode.known.pot_27.entity_id=]"
+    },
+    {
+      "TileID": "tile-22",
+      "Title": "???",
+      "Icon": "question-mark",
+      "ActionList": [],
+      "Subtitle": "",
+      "SecondLine": "Unlock by working fewer hours at work",
+      "ConfirmationString": "",
+      "IsEnabled": "false",
+      "IsVisible": "[gfc.magicmode.rank=Supreme][gfc.magicmode.specialization=potions][gfc.magicmode.learned.Pot_28 in false][gfc.magicmode._recipes_count_where_itemId_eq_Pot_28=0][gfc.magicmode.known.pot_28.entity_id=]"
+    },
+    {
+      "TileID": "tile-23",
+      "Title": "???",
+      "Icon": "question-mark",
+      "ActionList": [],
+      "Subtitle": "",
+      "SecondLine": "Unlock by visiting the witch doctor",
+      "ConfirmationString": "",
+      "IsEnabled": "false",
+      "IsVisible": "[gfc.magicmode.rank=Supreme][gfc.magicmode.specialization=potions][gfc.magicmode.learned.Pot_29 in false][gfc.magicmode._recipes_count_where_itemId_eq_Pot_29=0][gfc.magicmode.known.pot_29.entity_id=]"
+    },
+    {
+      "TileID": "tile-24",
+      "Title": "???",
+      "Icon": "question-mark",
+      "ActionList": [],
+      "Subtitle": "",
+      "SecondLine": "Unlock by getting a tan",
+      "ConfirmationString": "",
+      "IsEnabled": "false",
+      "IsVisible": "[gfc.magicmode.rank=Supreme][gfc.magicmode.specialization=potions][gfc.magicmode.learned.Pot_30 in false][gfc.magicmode._recipes_count_where_itemId_eq_Pot_30=0][gfc.magicmode.known.pot_30.entity_id=]"
+    }
+  ]
+}

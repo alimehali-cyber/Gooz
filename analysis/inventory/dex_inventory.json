@@ -1,0 +1,107 @@
+[
+ {
+  "file": "assets/audience_network/classes.dex",
+  "classes": 38,
+  "targets": 38,
+  "decompiled": 38,
+  "failed": 0
+ },
+ {
+  "file": "assets/audience_network/classes2.dex",
+  "classes": 3292,
+  "targets": 10,
+  "decompiled": 10,
+  "failed": 0
+ },
+ {
+  "file": "classes.dex",
+  "classes": 8423,
+  "targets": 12,
+  "decompiled": 12,
+  "failed": 0
+ },
+ {
+  "file": "classes10.dex",
+  "classes": 9020,
+  "targets": 90,
+  "decompiled": 90,
+  "failed": 0
+ },
+ {
+  "file": "classes11.dex",
+  "classes": 5657,
+  "targets": 12,
+  "decompiled": 12,
+  "failed": 0
+ },
+ {
+  "file": "classes12.dex",
+  "classes": 50,
+  "targets": 50,
+  "decompiled": 50,
+  "failed": 0
+ },
+ {
+  "file": "classes13.dex",
+  "classes": 7,
+  "targets": 7,
+  "decompiled": 7,
+  "failed": 0
+ },
+ {
+  "file": "classes2.dex",
+  "classes": 91,
+  "targets": 91,
+  "decompiled": 91,
+  "failed": 0
+ },
+ {
+  "file": "classes3.dex",
+  "classes": 8708,
+  "targets": 9,
+  "decompiled": 9,
+  "failed": 0
+ },
+ {
+  "file": "classes4.dex",
+  "classes": 7997,
+  "targets": 27,
+  "decompiled": 27,
+  "failed": 0
+ },
+ {
+  "file": "classes5.dex",
+  "classes": 9925,
+  "targets": 18,
+  "decompiled": 18,
+  "failed": 0
+ },
+ {
+  "file": "classes6.dex",
+  "classes": 6352,
+  "targets": 12,
+  "decompiled": 12,
+  "failed": 0
+ },
+ {
+  "file": "classes7.dex",
+  "classes": 11547,
+  "targets": 10,
+  "decompiled": 10,
+  "failed": 0
+ },
+ {
+  "file": "classes8.dex",
+  "classes": 8475,
+  "targets": 12,
+  "decompiled": 12,
+  "failed": 0
+ },
+ {
+  "file": "classes9.dex",
+  "classes": 8127,
+  "targets": 12,
+  "decompiled": 12,
+  "failed": 0
+ }
+]

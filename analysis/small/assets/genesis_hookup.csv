@@ -1,0 +1,2 @@
+ScenarioID,IsEntryPoint,HeroAge,Filter,Style,Title,Body,ExteriorTitle,FeedbackStyleScenario,EntryNarrative,EmojiString,ChoiceList,ConfirmationString,ActionList,IntValue,StringValue,ScenarioID,DropDownList,DropDownTitles,SliderList,SliderTitles,Impacts,ResultNarratives,GiveItem
+HOOKUP001,X,,[hero.friend],0,Hook up,You have someone to hook up: <friend>,Special,,,heart-black,[Do it],,"[{""Index"":0,""ConditionList"":[{""BluePrintType"":15,""BluePrintData"":{}}]}]",,,,,,,,,,

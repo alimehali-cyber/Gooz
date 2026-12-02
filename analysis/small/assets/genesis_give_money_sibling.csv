@@ -1,0 +1,2 @@
+ScenarioID,IsEntryPoint,HeroAge,Filter,Style,Title,Body,ExteriorTitle,FeedbackStyleScenario,EntryNarrative,EmojiString,ChoiceList,ConfirmationString,ActionList,IntValue,StringValue,ScenarioID,DropDownList,DropDownTitles,SliderList,SliderTitles,Impacts,ResultNarratives,GiveItem
+GIVEMONEY001,X,,[hero.sibling],0,Give Money,Give money to: <sibling>,Special,,,money-flying,[Give],,"[{""Index"":0,""ConditionList"":[{""BluePrintType"":14,""BluePrintData"":{}}]}]",,,,,,,,,,

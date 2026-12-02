@@ -1,0 +1,1199 @@
+{
+  "ListID": "list.magicmode.potionInventory",
+  "Title": "Potion Inventory",
+  "PresentationMode": "Normal",
+  "RecordBreadCrumb": true,
+  "Sections": [
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_7",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_7 in true] && [gfc.magicmode.known.pot_7.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_7=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_7=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_7",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_7.entity_id",
+        "stock.pot_7.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_8",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_8 in true] && [gfc.magicmode.known.pot_8.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_8=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_8=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_8",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_8.entity_id",
+        "stock.pot_8.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_31",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_31 in true] && [gfc.magicmode.known.pot_31.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_31=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_31=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_31",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_31.entity_id",
+        "stock.pot_31.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_6",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_6 in true] && [gfc.magicmode.known.pot_6.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_6=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_6=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_6",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_6.entity_id",
+        "stock.pot_6.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_4",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_4 in true] && [gfc.magicmode.known.pot_4.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_4=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_4=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_4",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_4.entity_id",
+        "stock.pot_4.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_10",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_10 in true] && [gfc.magicmode.known.pot_10.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_10=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_10=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_10",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_10.entity_id",
+        "stock.pot_10.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_5",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_5 in true] && [gfc.magicmode.known.pot_5.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_5=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_5=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_5",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_5.entity_id",
+        "stock.pot_5.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_9",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_9 in true] && [gfc.magicmode.known.pot_9.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_9=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_9=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_9",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_9.entity_id",
+        "stock.pot_9.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_2",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_2 in true] && [gfc.magicmode.known.pot_2.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_2=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_2=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_2",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_2.entity_id",
+        "stock.pot_2.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_1",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_1 in true] && [gfc.magicmode.known.pot_1.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_1=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_1=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_1",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_1.entity_id",
+        "stock.pot_1.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_3",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_3 in true] && [gfc.magicmode.known.pot_3.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_3=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_3=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_3",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_3.entity_id",
+        "stock.pot_3.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_15",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_15 in true] && [gfc.magicmode.known.pot_15.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_15=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_15=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_15",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_15.entity_id",
+        "stock.pot_15.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_12",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_12 in true] && [gfc.magicmode.known.pot_12.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_12=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_12=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_12",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_12.entity_id",
+        "stock.pot_12.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_14",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_14 in true] && [gfc.magicmode.known.pot_14.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_14=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_14=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_14",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_14.entity_id",
+        "stock.pot_14.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_16",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_16 in true] && [gfc.magicmode.known.pot_16.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_16=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_16=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_16",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_16.entity_id",
+        "stock.pot_16.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_17",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_17 in true] && [gfc.magicmode.known.pot_17.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_17=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_17=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_17",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_17.entity_id",
+        "stock.pot_17.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_11",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_11 in true] && [gfc.magicmode.known.pot_11.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_11=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_11=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_11",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_11.entity_id",
+        "stock.pot_11.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_18",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_18 in true] && [gfc.magicmode.known.pot_18.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_18=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_18=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_18",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_18.entity_id",
+        "stock.pot_18.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_32",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_32 in true] && [gfc.magicmode.known.pot_32.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_32=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_32=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_32",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_32.entity_id",
+        "stock.pot_32.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_19",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_19 in true] && [gfc.magicmode.known.pot_19.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_19=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_19=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_19",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_19.entity_id",
+        "stock.pot_19.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_13",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_13 in true] && [gfc.magicmode.known.pot_13.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_13=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_13=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_13",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_13.entity_id",
+        "stock.pot_13.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_20",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_20 in true] && [gfc.magicmode.known.pot_20.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_20=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_20=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_20",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_20.entity_id",
+        "stock.pot_20.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_34",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_34 in true] && [gfc.magicmode.known.pot_34.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_34=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_34=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_34",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_34.entity_id",
+        "stock.pot_34.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_28",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_28 in true] && [gfc.magicmode.known.pot_28.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_28=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_28=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_28",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_28.entity_id",
+        "stock.pot_28.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_29",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_29 in true] && [gfc.magicmode.known.pot_29.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_29=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_29=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_29",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_29.entity_id",
+        "stock.pot_29.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_27",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_27 in true] && [gfc.magicmode.known.pot_27.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_27=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_27=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_27",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_27.entity_id",
+        "stock.pot_27.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_30",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_30 in true] && [gfc.magicmode.known.pot_30.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_30=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_30=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_30",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_30.entity_id",
+        "stock.pot_30.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_21",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_21 in true] && [gfc.magicmode.known.pot_21.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_21=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_21=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_21",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_21.entity_id",
+        "stock.pot_21.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_26",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_26 in true] && [gfc.magicmode.known.pot_26.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_26=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_26=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_26",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_26.entity_id",
+        "stock.pot_26.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_22",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_22 in true] && [gfc.magicmode.known.pot_22.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_22=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_22=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_22",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_22.entity_id",
+        "stock.pot_22.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_33",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_33 in true] && [gfc.magicmode.known.pot_33.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_33=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_33=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_33",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_33.entity_id",
+        "stock.pot_33.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_23",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_23 in true] && [gfc.magicmode.known.pot_23.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_23=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_23=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_23",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_23.entity_id",
+        "stock.pot_23.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_24",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_24 in true] && [gfc.magicmode.known.pot_24.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_24=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_24=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_24",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_24.entity_id",
+        "stock.pot_24.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    },
+    {
+      "DataSource": "gfc:magicmode:PotionInventory",
+      "EntityTypeFilter": "potion",
+      "DrawFilter": "itemId==Pot_25",
+      "RefreshPresentation": true,
+      "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true] && [gfc.magicmode.learned.Pot_25 in true] && [gfc.magicmode.known.pot_25.entity_id!=] && [gfc.magicmode._recipes_count_where_itemId_eq_Pot_25=1] && [gfc.magicmode._PotionInventory_count_where_itemId_eq_Pot_25=1]",
+      "TitleProperty": "name",
+      "SubtitleProperty": "count",
+      "SubtitlePrefix": "",
+      "SubtitleSuffix": "",
+      "SubtitleIntegerGrouping": true,
+      "SecondLineProperty": "secondaryText",
+      "ButtonStyle": "dots",
+      "IapGate": "MAGIC_MODE",
+      "IapNotMetBehavior": "Hide",
+      "FallbackRoutes": [
+        {
+          "RouteType": "Scenario",
+          "ScenarioID": "scenario.magicmode.potionProfile.Pot_25",
+          "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+          "EntityTypes": [
+            "potion"
+          ]
+        }
+      ],
+      "RetainedObjectFilter": "count>0",
+      "RequiredObjectReferences": [
+        "known.pot_25.entity_id",
+        "stock.pot_25.entity_id"
+      ],
+      "RequiredObjectCollections": [
+        "recipes",
+        "PotionInventory"
+      ]
+    }
+  ],
+  "IsVisible": "true && [hero.age>=18] && [hero.ownsiap(68)] && [gfc.magicmode.initiated in true]"
+}

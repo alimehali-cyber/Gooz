@@ -1,0 +1,4 @@
+ScenarioID,IsEntryPoint,HeroAge,Filter,Style,Title,Body,ExteriorTitle,FeedbackStyleScenario,EntryNarrative,EmojiString,ChoiceList,ConfirmationString,ActionList,IntValue,StringValue,ScenarioID,DropDownList,DropDownTitles,SliderList,SliderTitles,Impacts,ResultNarratives,GiveItem
+REWARDED_VIDEO001,,,,0,Sweeptakes Case 1,You have luck today!,Special,,,Drug-Dealer-Job-Devil-dust,[Video reward],,"[{""Index"":0,""ConditionList"":[{""ScenarioID"":""REWARDED_VIDEO003"",""BluePrintType"":8,""BluePrintData"":{""StringValue"":""mp_send_scout""}}]}]",,,,,,,,,,
+REWARDED_VIDEO002,X,,,0,Sweeptakes Case 2,You have another chance!,Special,,,beer-keg,[Video reward 2],,,,,[BP_REWARDED_VIDEO=mp_send_scout|REWARDED_VIDEO003],,,,,,,
+REWARDED_VIDEO003,,,,0,Sweeptakes Case 3,Too much luck!,Special,,,Drug-Dealer-Job-Devil-dust,[Video reward 3],,,,,,,,,,,,

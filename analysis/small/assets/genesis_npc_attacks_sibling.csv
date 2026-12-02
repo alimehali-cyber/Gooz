@@ -1,0 +1,2 @@
+ScenarioID,IsEntryPoint,HeroAge,Filter,Style,Title,Body,ExteriorTitle,FeedbackStyleScenario,EntryNarrative,EmojiString,ChoiceList,ConfirmationString,ActionList,IntValue,StringValue,ScenarioID,DropDownList,DropDownTitles,SliderList,SliderTitles,Impacts,ResultNarratives,GiveItem
+NPC_ATTACKS_001,X,,[hero.sibling],0,Attacks,<sibling> is attacking you,Special,,,boxing,[Do it],,"[{""Index"":0,""ConditionList"":[{""BluePrintType"":22,""BluePrintData"":{}}]}]",,,,,,,,,,

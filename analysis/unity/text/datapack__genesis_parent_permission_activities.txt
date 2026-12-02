@@ -1,0 +1,44 @@
+{
+  "Activities": [
+    {
+      "Id": "magic_lessons",
+      "Container": "magicmode",
+      "ContextPrefix": "magicLesson",
+      "ScenarioFile": "genesis_magic_mode_v2_playable_preview",
+      "ManualEntry": "scenario.magicmode.magicLessonsRequest",
+      "InvitationEntry": "scenario.magicmode.magicLessonsInvitationRequest",
+      "InvitationFilter": "({GameManager.Inst.MonetizationVars.ShouldShowMagicModeIAPContent()} || {GameManager.Inst.MonetizationVars.DoesUserHaveAccessToMagicMode()})",
+      "CountProperty": "MagicLessonsThisAge",
+      "AccumulatorProperty": "MagicLessonWitchcraft",
+      "ScoreProperty": "witchcraft",
+      "RefusalAgeProperty": "MagicLessonRefusalAge",
+      "PendingProperty": "MagicLessonPromptPending",
+      "ShownProperty": "MagicLessonPromptShown",
+      "PreferredProperty": "person_type",
+      "PreferredValue": "magical_person",
+      "MinAge": 13,
+      "MaxAge": 17,
+      "InvitationAge": 13,
+      "DeferredMaxAge": 18,
+      "MaximumLessons": 3,
+      "PermissionSum": 100,
+      "Permitted": "scenario.magicmode.magicLessonsActivityListItem",
+      "Refused": "scenario.magicmode.magicLessonsParentNonbeliever",
+      "RepeatedRefusal": "scenario.magicmode.magicLessonsParentNonbelieverSibling",
+      "Orphan": "scenario.magicmode.magicLessonsOrphan",
+      "PreferredInvitation": "scenario.magicmode.inheritedHeroMagicLessons",
+      "NormalInvitation": "scenario.magicmode.woodsMagicLessons",
+      "GuardedScenarios": [
+        "scenario.magicmode.inheritedHeroMagicLessons",
+        "scenario.magicmode.woodsMagicLessons",
+        "scenario.magicmode.inheritedHeroTookLesson",
+        "scenario.magicmode.woodsMagicLessonsParentAgrees",
+        "scenario.magicmode.woodsMagicLessonsParentSaysNo",
+        "scenario.magicmode.magicLessonsActivityListItem",
+        "scenario.magicmode.magicLessonsParentNonbeliever",
+        "scenario.magicmode.magicLessonsParentNonbelieverSibling",
+        "scenario.magicmode.magicLessonsOrphan"
+      ]
+    }
+  ]
+}
