@@ -19,6 +19,7 @@ on:
       - 'modding/inject_locale_packs.py'
       - 'modding/translations/shape_fa.py'
       - 'modding/translations/daily_rewards_fa.json'
+      - 'modding/translations/occupation_fa.json'
       - 'modding/patches_locale_poc/**'
 
 permissions:
@@ -132,8 +133,9 @@ jobs:
             echo "- Clean English TextAssets (0 text patches) + Vazirmatn font swap."
             echo "- Injected assets/cache packs: persian.bytes, domain_fightclub_persian.bytes, domain_daily_rewards_persian.bytes."
             echo "- domain_daily_rewards_persian.bytes is fully translated (84 strings, real Persian)."
-            echo "- base + fightclub persian packs are verbatim french copies (placeholder content) so the language registers in every domain."
-            echo "- Test on device: does Persian appear in the Settings language picker? If selected, is Daily Rewards in Persian?"
+            echo "- persian.bytes (base/main pack) has the 119 occupation/job-title strings translated to Persian (matched by stable record keys); the rest stays French."
+            echo "- domain_fightclub_persian.bytes is a verbatim french copy (placeholder content) so the language registers in every domain."
+            echo "- Test on device: does Persian appear in the Settings language picker? If selected, are Daily Rewards AND the Occupation/job titles in Persian?"
             python - <<'PY'
           import json
           m = json.load(open('/tmp/BL_poc_unsigned.apk.CHANGES.json'))
