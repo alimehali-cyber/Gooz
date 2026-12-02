@@ -15,6 +15,11 @@ on:
     branches: [ arena/1f7c8595-gooz ]
     paths:
       - '.github/workflows/build-persian-locale-poc.yml'
+      - 'modding/build_persian_locale_packs.py'
+      - 'modding/inject_locale_packs.py'
+      - 'modding/translations/shape_fa.py'
+      - 'modding/translations/daily_rewards_fa.json'
+      - 'modding/patches_locale_poc/**'
 
 permissions:
   contents: read

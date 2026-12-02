@@ -36,7 +36,14 @@ from arabic_reshaper import (ArabicReshaper, config_for_true_type_font,
 
 _FONT = os.path.normpath(os.path.join(HERE, '..', 'fonts',
                                       'Vazirmatn-Regular.ttf'))
-_RESHAPER = ArabicReshaper(config_for_true_type_font(_FONT, ENABLE_LETTERS_LIGATURES))
+try:
+    # font-aware ligature config (needs fontTools + the Vazirmatn TTF)
+    _RESHAPE_CFG = config_for_true_type_font(_FONT, ENABLE_LETTERS_LIGATURES)
+except Exception:
+    # fontTools unavailable or font missing (e.g. minimal CI) -> default
+    # presentation-form config, which still joins Persian correctly.
+    _RESHAPE_CFG = None
+_RESHAPER = ArabicReshaper(_RESHAPE_CFG)
 
 def shape(text):
     """Contextual-shape Persian/Arabic script; everything else passes through."""
