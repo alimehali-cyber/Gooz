@@ -55,9 +55,13 @@ jobs:
           build_status=${PIPESTATUS[0]}
           set -e
           if [[ "$build_status" -ne 0 ]]; then
+            diagnostics="$(grep -E '(^e: |: error:|^\* What went wrong|^\* Exception is|^Execution failed|^FAILURE:|^> Task .* FAILED)' "$RUNNER_TEMP/ananas-gradle.log" | tail -n 25 || true)"
+            if [[ -z "$diagnostics" ]]; then
+              diagnostics="$(tail -n 25 "$RUNNER_TEMP/ananas-gradle.log")"
+            fi
             while IFS= read -r line; do
               echo "::error title=Gradle build failure::$line"
-            done < <(tail -n 40 "$RUNNER_TEMP/ananas-gradle.log")
+            done <<< "$diagnostics"
             exit "$build_status"
           fi
 
