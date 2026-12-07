@@ -17,7 +17,9 @@ object Fa {
     )
     private val verifiedTomanRows = emptyMap<Int, Long>() // Populate only from an approved, sourced wage table.
 
-    fun digits(n: Long): String = n.toString().map { char ->
+    fun digits(n: Long): String = localizeDigits(n.toString())
+
+    private fun localizeDigits(value: String): String = value.map { char ->
         if (char in '0'..'9') (PERSIAN_ZERO + (char - '0')).toChar() else char
     }.joinToString("")
 
@@ -26,7 +28,7 @@ object Fa {
         val negative = raw.startsWith('-')
         val numericText = if (negative) raw.drop(1) else raw
         val grouped = numericText.reversed().chunked(3).joinToString(THOUSANDS.toString()).reversed()
-        return Fa.digits(if (negative) "-$grouped" else grouped)
+        return (if (negative) "−" else "") + localizeDigits(grouped)
     }
 
     /** centi-WA; without a verified conversion row the UI never invents a Toman amount. */

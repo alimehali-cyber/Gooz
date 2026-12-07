@@ -7,8 +7,17 @@ import android.database.sqlite.SQLiteOpenHelper
 import ir.ananas.model.*
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.BufferedInputStream
+import java.io.BufferedOutputStream
 import java.io.File
+import java.io.FileInputStream
+import java.io.FileOutputStream
+import java.io.InputStream
+import java.io.OutputStream
 import java.util.UUID
+import java.util.zip.ZipEntry
+import java.util.zip.ZipInputStream
+import java.util.zip.ZipOutputStream
 
 data class LedgerItem(val lifeIndex: Int, val birthYear: Int, val deathYear: Int?, val cause: String?, val inheritedTrait: String)
 
@@ -31,7 +40,7 @@ class AnanasDatabase(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
 
     override fun onCreate(db: SQLiteDatabase) {
         SCHEMA.forEach { statement -> db.execSQL(statement) }
-        db.execSQL("INSERT INTO world_state(id, year, era_id) VALUES(1, 1404, 'e5')")
+        db.execSQL("INSERT INTO world_state(id, year, era_id, inflation, unemployment, rent_pressure, school_quality, health_access, family_norms, road_risk, opportunity) VALUES(1, 1404, 'e5', 0, 0, 0, 50, 50, 50, 10, 50)")
         db.execSQL("INSERT INTO save_meta(id, save_id, schema_version, content_version, pack_set, created_at, app_version, rng_salt, write_counter) VALUES(1, '', 1, '', 'core', 0, '0.1.0', '', 0)")
         db.execSQL("INSERT INTO migrations(version, applied_at, checksum) VALUES(1, ${System.currentTimeMillis()}, 'schema-v1')")
     }
@@ -83,8 +92,9 @@ class AnanasDatabase(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
         }
     }
 
-    fun load(expectedContentVersion: String): SaveLoadResult {
-        val db = readableDatabase
+    fun load(expectedContentVersion: String): SaveLoadResult = loadFrom(readableDatabase, expectedContentVersion)
+
+    private fun loadFrom(db: SQLiteDatabase, expectedContentVersion: String): SaveLoadResult {
         val meta = db.rawQuery("SELECT save_id, schema_version, content_version, rng_salt FROM save_meta WHERE id=1", null).use { cursor ->
             if (!cursor.moveToFirst() || cursor.getString(0).isNullOrBlank()) return SaveLoadResult.Missing
             Meta(cursor.getString(0), cursor.getInt(1), cursor.getString(2), cursor.getString(3))
@@ -169,14 +179,182 @@ class AnanasDatabase(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
         return rows
     }
 
+    /** Export the complete SQLite save, including lineage and replay history, as a portable .ananas archive. */
+    fun exportBackup(output: OutputStream) {
+        val source = appContext.getDatabasePath(DATABASE_NAME)
+        check(source.exists()) { "No save database exists" }
+        writableDatabase.rawQuery("PRAGMA wal_checkpoint(FULL)", null).use { cursor ->
+            if (cursor.moveToFirst() && cursor.getInt(0) != 0) error("Could not checkpoint the save")
+        }
+        ZipOutputStream(BufferedOutputStream(output)).use { zip ->
+            val manifest = JSONObject().apply {
+                put("format", BACKUP_FORMAT)
+                put("formatVersion", BACKUP_FORMAT_VERSION)
+            }.toString().toByteArray(Charsets.UTF_8)
+            zip.putNextEntry(ZipEntry(BACKUP_MANIFEST))
+            zip.write(manifest)
+            zip.closeEntry()
+            zip.putNextEntry(ZipEntry(BACKUP_DATABASE))
+            FileInputStream(source).use { input -> input.copyTo(zip, BUFFER_SIZE) }
+            zip.closeEntry()
+        }
+    }
+
+    /** Validate an archive completely before swapping it in; the current save is snapshotted first. */
+    fun importBackup(input: InputStream, expectedContentVersion: String): SaveLoadResult {
+        val databaseFile = appContext.getDatabasePath(DATABASE_NAME)
+        val directory = databaseFile.parentFile ?: error("Save directory unavailable")
+        check(directory.exists() || directory.mkdirs()) { "Save directory unavailable" }
+        val stagedDatabase = File(directory, "$DATABASE_NAME.import-${UUID.randomUUID()}")
+        var manifestSeen = false
+        var databaseSeen = false
+        var totalBytes = 0L
+        try {
+            ZipInputStream(BufferedInputStream(input)).use { zip ->
+                while (true) {
+                    val entry = zip.nextEntry ?: break
+                    if (entry.isDirectory) throw IllegalArgumentException("Directories are not allowed in a save archive")
+                    when (entry.name) {
+                        BACKUP_MANIFEST -> {
+                            if (manifestSeen) throw IllegalArgumentException("Duplicate save manifest")
+                            manifestSeen = true
+                            val bytes = zip.readBounded(MAX_MANIFEST_BYTES)
+                            totalBytes += bytes.size
+                            val manifest = JSONObject(String(bytes, Charsets.UTF_8))
+                            require(manifest.optString("format") == BACKUP_FORMAT && manifest.optInt("formatVersion") == BACKUP_FORMAT_VERSION) {
+                                "Unsupported save archive"
+                            }
+                        }
+                        BACKUP_DATABASE -> {
+                            if (databaseSeen) throw IllegalArgumentException("Duplicate save database")
+                            databaseSeen = true
+                            FileOutputStream(stagedDatabase).use { output ->
+                                val buffer = ByteArray(BUFFER_SIZE)
+                                while (true) {
+                                    val count = zip.read(buffer)
+                                    if (count < 0) break
+                                    totalBytes += count
+                                    require(totalBytes <= MAX_BACKUP_BYTES) { "Save archive is too large" }
+                                    output.write(buffer, 0, count)
+                                }
+                                output.fd.sync()
+                            }
+                        }
+                        else -> throw IllegalArgumentException("Unexpected file in save archive")
+                    }
+                    zip.closeEntry()
+                    require(totalBytes <= MAX_BACKUP_BYTES) { "Save archive is too large" }
+                }
+            }
+            require(manifestSeen && databaseSeen && stagedDatabase.length() > 0) { "Save archive is incomplete" }
+
+            val importedVersion = validateBackupDatabase(stagedDatabase)
+            if (importedVersion != expectedContentVersion) return SaveLoadResult.ContentMismatch(importedVersion)
+
+            check(snapshotToAutosave()) { "Could not create a recovery snapshot" }
+            val incoming = SQLiteDatabase.openDatabase(stagedDatabase.absolutePath, null, SQLiteDatabase.OPEN_READONLY)
+            try {
+                val liveDb = writableDatabase
+                liveDb.beginTransactionNonExclusive()
+                try {
+                    DELETE_TABLES_FOR_REPLACE.forEach { table -> liveDb.delete(table, null, null) }
+                    COPY_TABLES_FOR_REPLACE.forEach { table -> copyRows(incoming, liveDb, table) }
+                    liveDb.setTransactionSuccessful()
+                } finally {
+                    liveDb.endTransaction()
+                }
+            } finally {
+                incoming.close()
+            }
+            return when (val loaded = load(expectedContentVersion)) {
+                is SaveLoadResult.Ready -> loaded
+                else -> throw IllegalStateException("Imported save could not be reopened")
+            }
+        } finally {
+            deleteDatabaseFiles(stagedDatabase)
+        }
+    }
+
+    private fun deleteDatabaseFiles(file: File) {
+        file.delete()
+        File(file.path + "-wal").delete()
+        File(file.path + "-shm").delete()
+        File(file.path + "-journal").delete()
+    }
+
+    private fun copyRows(source: SQLiteDatabase, destination: SQLiteDatabase, table: String) {
+        source.rawQuery("SELECT * FROM $table", null).use { cursor ->
+            val columns = (0 until cursor.columnCount).map(cursor::getColumnName)
+            while (cursor.moveToNext()) {
+                val values = ContentValues()
+                columns.forEachIndexed { index, column ->
+                    when (cursor.getType(index)) {
+                        android.database.Cursor.FIELD_TYPE_NULL -> values.putNull(column)
+                        android.database.Cursor.FIELD_TYPE_INTEGER -> values.put(column, cursor.getLong(index))
+                        android.database.Cursor.FIELD_TYPE_FLOAT -> values.put(column, cursor.getDouble(index))
+                        android.database.Cursor.FIELD_TYPE_BLOB -> values.put(column, cursor.getBlob(index))
+                        else -> values.put(column, cursor.getString(index))
+                    }
+                }
+                destination.insertOrThrow(table, null, values)
+            }
+        }
+    }
+
+    private fun validateBackupDatabase(file: File): String {
+        val candidate = SQLiteDatabase.openDatabase(file.absolutePath, null, SQLiteDatabase.OPEN_READONLY)
+        candidate.use { db ->
+            db.rawQuery("PRAGMA quick_check", null).use { cursor ->
+                require(cursor.moveToFirst() && cursor.getString(0) == "ok") { "Save database failed integrity check" }
+            }
+            db.rawQuery("PRAGMA foreign_key_check", null).use { cursor ->
+                require(!cursor.moveToFirst()) { "Save database has broken relationships" }
+            }
+            val meta = db.rawQuery("SELECT schema_version, content_version, save_id FROM save_meta WHERE id=1", null).use { cursor ->
+                require(cursor.moveToFirst()) { "Save metadata is missing" }
+                Triple(cursor.getInt(0), cursor.getString(1), cursor.getString(2))
+            }
+            require(meta.first == DATABASE_VERSION) { "Unsupported save schema" }
+            require(meta.second.isNotBlank() && meta.third.isNotBlank()) { "Archive does not contain a playable save" }
+            db.rawQuery("SELECT name, age, birth_year FROM character WHERE id=1", null).use { cursor ->
+                require(cursor.moveToFirst()) { "Character data is missing" }
+                require(cursor.getInt(1) in 0..130 && cursor.getInt(2) in 1200..1600) { "Character data is invalid" }
+            }
+            db.rawQuery("SELECT year FROM world_state WHERE id=1", null).use { cursor ->
+                require(cursor.moveToFirst() && cursor.getInt(0) in 1200..1600) { "World state is invalid" }
+            }
+            require(loadFrom(db, meta.second) is SaveLoadResult.Ready) { "Archive does not contain a readable save" }
+            return meta.second
+        }
+    }
+
+    private fun InputStream.readBounded(limit: Int): ByteArray {
+        val output = java.io.ByteArrayOutputStream()
+        val buffer = ByteArray(BUFFER_SIZE)
+        var total = 0
+        while (true) {
+            val count = read(buffer)
+            if (count < 0) break
+            total += count
+            require(total <= limit) { "Save manifest is too large" }
+            output.write(buffer, 0, count)
+        }
+        return output.toByteArray()
+    }
+
     /** Preserve the previous known-good save before destructive reset. */
     fun snapshotToAutosave(): Boolean {
         val source = appContext.getDatabasePath(DATABASE_NAME)
         if (!source.exists()) return false
         return runCatching {
-            readableDatabase.rawQuery("PRAGMA wal_checkpoint(FULL)", null).use { }
+            readableDatabase.rawQuery("PRAGMA wal_checkpoint(FULL)", null).use { cursor ->
+                check(cursor.moveToFirst() && cursor.getInt(0) == 0) { "Could not checkpoint the save" }
+            }
             val destination = File(appContext.filesDir, "autosave.db")
-            source.inputStream().use { input -> destination.outputStream().use { output -> input.copyTo(output) } }
+            source.inputStream().use { input -> FileOutputStream(destination).use { output ->
+                input.copyTo(output, BUFFER_SIZE)
+                output.fd.sync()
+            } }
             true
         }.getOrDefault(false)
     }
@@ -288,6 +466,21 @@ class AnanasDatabase(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
     companion object {
         private const val DATABASE_NAME = "save.db"
         private const val DATABASE_VERSION = 1
+        private const val BACKUP_FORMAT = "ir.ananas.save"
+        private const val BACKUP_FORMAT_VERSION = 1
+        private const val BACKUP_MANIFEST = "manifest.json"
+        private const val BACKUP_DATABASE = "save.db"
+        private const val MAX_MANIFEST_BYTES = 4 * 1024
+        private const val MAX_BACKUP_BYTES = 32L * 1024L * 1024L
+        private const val BUFFER_SIZE = 8 * 1024
+        private val DELETE_TABLES_FOR_REPLACE = listOf(
+            "npc_memory", "npcs", "character", "qualities", "fired_events", "cooldowns",
+            "world_state", "ledger", "achievements", "year_log", "migrations", "save_meta",
+        )
+        private val COPY_TABLES_FOR_REPLACE = listOf(
+            "save_meta", "character", "qualities", "npcs", "npc_memory", "fired_events",
+            "cooldowns", "world_state", "ledger", "achievements", "year_log", "migrations",
+        )
         private val SCHEMA = listOf(
             "CREATE TABLE save_meta(id INTEGER PRIMARY KEY CHECK(id=1), save_id TEXT NOT NULL, schema_version INTEGER NOT NULL, content_version TEXT NOT NULL, pack_set TEXT NOT NULL, created_at INTEGER NOT NULL, app_version TEXT NOT NULL, rng_salt TEXT NOT NULL, write_counter INTEGER NOT NULL)",
             "CREATE TABLE character(id INTEGER PRIMARY KEY CHECK(id=1), name TEXT NOT NULL, sex TEXT NOT NULL, city_tier TEXT NOT NULL, family_band TEXT NOT NULL, starting_trait TEXT NOT NULL, birth_year INTEGER NOT NULL, life_index INTEGER NOT NULL, alive INTEGER NOT NULL, death_year INTEGER, death_cause TEXT, age INTEGER NOT NULL, intro_stage INTEGER NOT NULL)",

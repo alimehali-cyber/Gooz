@@ -1,6 +1,6 @@
 # Implementation map — PDF to source
 
-Status labels: **Implemented** = usable source exists; **Partial** = first vertical slice only; **Open** = still required before a store submission. The PDF's verification gates and four launch blockers remain binding.
+Status labels: **Implemented** = usable source exists; **Partial** = first vertical slice only; **Open** = still required before a store submission. The PDF's verification gates and four launch blockers remain binding. The source PDF itself is not present in this checkout or the connected Drive listing available in this session; this map preserves the scope notes carried into the repository and must be reconciled against the PDF before claiming completion.
 
 ## Product/design
 
@@ -18,7 +18,7 @@ Status labels: **Implemented** = usable source exists; **Partial** = first verti
 | Suite piece | Source | Status / notes |
 |---|---|---|
 | T01 | Gradle modules, app manifest | Implemented as six modules, Views baseline, API 24 / target 35, three flavors, pure JVM engine. No internet permission or network SDK is in the graph. APK size/startup are not yet measured on reference devices. |
-| T02 | `core/data/AnanasDatabase.kt` | Partial: twelve tables, WAL, one non-exclusive/IMMEDIATE yearly transaction, per-life logs, integer money, content-version block, local snapshot and data deletion. A production recovery screen, `.ananas` export/import, full migration fixtures and 20 invariants remain open. |
+| T02 | `core/data/AnanasDatabase.kt`, `tools/lint_database_schema.py` | Partial: twelve tables, WAL, one non-exclusive/IMMEDIATE yearly transaction, per-life logs, integer money, content-version block, local snapshot, SAF `.ananas` archive export/restore with bounded ZIP input, SQLite integrity/content checks and pre-import recovery copy, plus data deletion. The archive path is syntax-reviewed but still needs Android instrumentation/provider tests; a recovery UI, full migration fixtures and 20 invariants remain open. |
 | T03 | `core/engine/SimulationEngine.kt` | Partial deterministic tick with age-bucketed event index, named streams, integer weighted selection and keyed output. Full ten-stage schedule, outcomes/ambient events, compiled pack index, RNG goldens and p99 device proof are open. |
 | T04 | `core/content/ContentRules.kt`, `tools/lint_content.py` | Partial: JSON sample pack rather than the planned per-event YAML + deterministic binary compiler. Current linter checks keys, ages, integer effects, no emoji/Latin digits, event choices and the year budget; reachability, duplicate similarity and headless play tooling are open. |
 | T05 | — | Open: no performance spikes have been run on REF-LOW-3/LOW-1/MID-1. |

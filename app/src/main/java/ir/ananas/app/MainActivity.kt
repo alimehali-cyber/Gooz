@@ -1,22 +1,27 @@
 package ir.ananas.app
 
 import android.app.Activity
+import android.app.Dialog
 import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.StateListDrawable
-import android.widget.FrameLayout
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.text.Editable
 import android.text.InputType
 import android.text.TextWatcher
-import android.text.Editable
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewTreeObserver
+import android.view.WindowInsets
 import android.widget.EditText
+import android.widget.FrameLayout
 import android.widget.LinearLayout
+import android.widget.ProgressBar
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
@@ -44,6 +49,7 @@ class MainActivity : Activity() {
     private var contentError = false
     private var isLoading = true
     private var mismatchVersion: String? = null
+    private var backupBusy = false
     private var creationStep = 0
     private var newLife = false
     private var characterName = ""
@@ -77,6 +83,105 @@ class MainActivity : Activity() {
             }
         }
         outer.viewTreeObserver.addOnPreDrawListener(firstFrameGate)
+    }
+
+    @Deprecated("Deprecated by Android in favor of Activity Result APIs, retained for API 24 support")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (resultCode != RESULT_OK) return
+        val uri = data?.data ?: return
+        when (requestCode) {
+            REQUEST_EXPORT_BACKUP -> exportBackup(uri)
+            REQUEST_IMPORT_BACKUP -> confirmBackupImport(uri)
+        }
+    }
+
+    private fun showBackupProgress(): Dialog? {
+        if (backupBusy) return null
+        backupBusy = true
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(22), dp(18), dp(22), dp(18))
+            layoutDirection = View.LAYOUT_DIRECTION_RTL
+        }
+        row.addView(ProgressBar(this), LinearLayout.LayoutParams(dp(28), dp(28)))
+        val label = text(getString(R.string.backup_working), 14f, color(R.color.ananas_ink))
+        row.addView(label, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
+            marginStart = dp(16)
+        })
+        return android.app.AlertDialog.Builder(this).setView(row).setCancelable(false).create().also { it.show() }
+    }
+
+    private fun exportBackup(uri: Uri) {
+        val progress = showBackupProgress() ?: return
+        Thread({
+            val success = runCatching {
+                val output = contentResolver.openOutputStream(uri, "w") ?: error("Could not open destination")
+                output.use { db.exportBackup(it) }
+                true
+            }.getOrDefault(false)
+            runOnUiThread {
+                progress.dismiss()
+                backupBusy = false
+                Toast.makeText(this, getString(if (success) R.string.backup_exported else R.string.backup_export_failed), Toast.LENGTH_LONG).show()
+            }
+        }, "ananas-backup-export").start()
+    }
+
+    private fun confirmBackupImport(uri: Uri) {
+        android.app.AlertDialog.Builder(this)
+            .setTitle(R.string.backup_import_confirm_title)
+            .setMessage(R.string.backup_import_confirm_body)
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(R.string.backup_import) { _, _ -> importBackup(uri) }
+            .show()
+    }
+
+    private fun importBackup(uri: Uri) {
+        val expectedVersion = content?.version ?: return
+        val progress = showBackupProgress() ?: return
+        Thread({
+            val result = runCatching {
+                val input = contentResolver.openInputStream(uri) ?: error("Could not open backup")
+                db.importBackup(input, expectedVersion)
+            }.getOrNull()
+            runOnUiThread {
+                progress.dismiss()
+                backupBusy = false
+                when (result) {
+                    is SaveLoadResult.Ready -> {
+                        state = result.state
+                        pendingYear = null
+                        resolutionResult = null
+                        mismatchVersion = null
+                        screen = if (result.state.profile.alive) Screen.YEAR else Screen.EULOGY
+                        render()
+                        Toast.makeText(this, getString(R.string.backup_imported), Toast.LENGTH_LONG).show()
+                    }
+                    is SaveLoadResult.ContentMismatch -> Toast.makeText(this, getString(R.string.backup_incompatible), Toast.LENGTH_LONG).show()
+                    else -> Toast.makeText(this, getString(R.string.backup_import_failed), Toast.LENGTH_LONG).show()
+                }
+            }
+        }, "ananas-backup-import").start()
+    }
+
+    private fun chooseBackupExport() {
+        val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = BACKUP_MIME_TYPE
+            putExtra(Intent.EXTRA_TITLE, "ananas-save.ananas")
+        }
+        startActivityForResult(intent, REQUEST_EXPORT_BACKUP)
+    }
+
+    private fun chooseBackupImport() {
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "*/*"
+            putExtra(Intent.EXTRA_MIME_TYPES, arrayOf(BACKUP_MIME_TYPE, "application/zip", "application/octet-stream"))
+        }
+        startActivityForResult(intent, REQUEST_IMPORT_BACKUP)
     }
 
     @Suppress("DEPRECATION")
@@ -221,6 +326,14 @@ class MainActivity : Activity() {
         scroll.addView(page, ScrollView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         outer.addView(scroll, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(outer)
+        if (Build.VERSION.SDK_INT >= 35) {
+            outer.setOnApplyWindowInsetsListener { view, insets ->
+                val bars = insets.getInsets(WindowInsets.Type.systemBars())
+                view.setPadding(0, bars.top, 0, bars.bottom)
+                insets
+            }
+            outer.requestApplyInsets()
+        }
         contentBlock()
     }
 
@@ -640,20 +753,39 @@ class MainActivity : Activity() {
             }
         }
         addSpace(14)
+        card {
+            addSection(getString(R.string.backup_title))
+            showText(getString(R.string.backup_description), 14f, muted = true)
+            addSpace(12)
+            target().addView(button(getString(R.string.backup_export), primary = true) { chooseBackupExport() }, marginParams(bottom = 8, height = 52))
+            target().addView(button(getString(R.string.backup_import), primary = false) { chooseBackupImport() }, marginParams(height = 52))
+        }
+        addSpace(14)
         card { showText(getString(R.string.settings_privacy), 14f, muted = true) }
         addSpace(14)
         page.addView(button(getString(R.string.delete_data), primary = false) {
-            runCatching { db.deleteAllLocalData() }
-            preferences.edit().clear().apply()
-            familyMode = false
-            textScale = 1.0f
-            state = null
-            resolutionResult = null
-            newLife = false
-            creationStep = 0
-            screen = Screen.CREATE
-            Toast.makeText(this, getString(R.string.delete_done), Toast.LENGTH_SHORT).show()
-            render()
+            android.app.AlertDialog.Builder(this)
+                .setTitle(R.string.delete_confirm_title)
+                .setMessage(R.string.delete_confirm_body)
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.delete_data) { _, _ ->
+                    val deleted = runCatching { db.deleteAllLocalData() }.isSuccess
+                    if (deleted) {
+                        preferences.edit().clear().apply()
+                        familyMode = false
+                        textScale = 1.0f
+                        state = null
+                        resolutionResult = null
+                        newLife = false
+                        creationStep = 0
+                        screen = Screen.CREATE
+                        Toast.makeText(this, getString(R.string.delete_done), Toast.LENGTH_SHORT).show()
+                        render()
+                    } else {
+                        Toast.makeText(this, getString(R.string.delete_failed), Toast.LENGTH_LONG).show()
+                    }
+                }
+                .show()
         })
     }
 
@@ -906,5 +1038,11 @@ class MainActivity : Activity() {
                 append(hex[value ushr 4]); append(hex[value and 0x0f])
             }
         }
+    }
+
+    private companion object {
+        const val BACKUP_MIME_TYPE = "application/x-ananas-save"
+        const val REQUEST_EXPORT_BACKUP = 4101
+        const val REQUEST_IMPORT_BACKUP = 4102
     }
 }

@@ -9,6 +9,7 @@ class FaTest {
     @Test fun formatsPersianDigitsAndGrouping() {
         assertEquals("۱۴۰۵", Fa.digits(1405))
         assertEquals("۱٬۲۳۴٬۵۶۷", Fa.groupedDigits(1_234_567))
+        assertEquals("−۱٬۲۳۴٬۵۶۷", Fa.groupedDigits(-1_234_567))
         assertEquals("۱۴۰۵/۰۹/۱۶", Fa.jDate(1405, 9, 16))
     }
 
