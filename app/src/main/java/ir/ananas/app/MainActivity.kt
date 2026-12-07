@@ -323,7 +323,7 @@ class MainActivity : Activity() {
             setPadding(dp(20), dp(20), dp(20), dp(32))
             layoutDirection = View.LAYOUT_DIRECTION_RTL
         }
-        scroll.addView(page, ScrollView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        scroll.addView(page, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         outer.addView(scroll, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(outer)
         if (Build.VERSION.SDK_INT >= 35) {
@@ -652,12 +652,12 @@ class MainActivity : Activity() {
         ).forEach { (key, label) ->
             val value = current.qualities[key] ?: 0
             card {
-                val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; layoutDirection = View.LAYOUT_DIRECTION_RTL; gravity = Gravity.CENTER_VERTICAL }
+                val row = LinearLayout(this@MainActivity).apply { orientation = LinearLayout.HORIZONTAL; layoutDirection = View.LAYOUT_DIRECTION_RTL; gravity = Gravity.CENTER_VERTICAL }
                 row.addView(text(getString(label), 14f, color(R.color.ananas_ink), bold = true), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
                 row.addView(text(if (value < 0) "−${Fa.digits((-value).toLong())}" else Fa.digits(value.toLong()), 15f, color(R.color.ananas_ink), bold = true))
                 target().addView(row)
                 addSpace(8)
-                val bar = View(this).apply { background = rounded(color(R.color.ananas_soft_green), 6) }
+                val bar = View(this@MainActivity).apply { background = rounded(color(R.color.ananas_soft_green), 6) }
                 target().addView(bar, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(5)))
                 addSpace(2)
                 val ratio = if (key == Quality.FAMILY_OPINION || key == Quality.REPUTATION) ((value + 100).coerceIn(0, 200) / 2) else value.coerceIn(0, 100)
