@@ -1,0 +1,12 @@
+<resources>
+    <color name="ananas_ink">#193B31</color>
+    <color name="ananas_ink_deep">#102A23</color>
+    <color name="ananas_paper">#F5F1E8</color>
+    <color name="ananas_surface">#FFFCF6</color>
+    <color name="ananas_muted">#758078</color>
+    <color name="ananas_line">#E5DFD3</color>
+    <color name="ananas_copper">#B96D4B</color>
+    <color name="ananas_soft_green">#E4ECE6</color>
+    <color name="ananas_spatial_back">#DDE6DF</color>
+    <color name="ananas_white">#FFFFFF</color>
+</resources>

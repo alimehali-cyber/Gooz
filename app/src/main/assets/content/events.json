@@ -1,0 +1,817 @@
+[
+  {
+    "id": "edu.school.first",
+    "version": 1,
+    "pack": "core",
+    "ageFrom": 7,
+    "ageTo": 7,
+    "priority": 100,
+    "weight": 100,
+    "title": "ev.school.title",
+    "body": "ev.school.body",
+    "preview": "ev.school.preview",
+    "maturity": [],
+    "calendar": null,
+    "conditions": [],
+    "causal": [
+      "cause.family_support",
+      "cause.curiosity"
+    ],
+    "choices": [
+      {
+        "key": "study",
+        "label": "ch.school.study",
+        "band": "medium",
+        "effects": [
+          {
+            "target": "stat.education_capital",
+            "op": "ADD",
+            "value": 7
+          },
+          {
+            "target": "stat.energy",
+            "op": "SUBTRACT",
+            "value": 3
+          },
+          {
+            "target": "flag.studied_hard",
+            "op": "SET",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "key": "play",
+        "label": "ch.school.play",
+        "band": "low",
+        "effects": [
+          {
+            "target": "stat.mood",
+            "op": "ADD",
+            "value": 6
+          },
+          {
+            "target": "stat.education_capital",
+            "op": "ADD",
+            "value": 2
+          },
+          {
+            "target": "flag.played_outside",
+            "op": "SET",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "edu.middle.exam",
+    "version": 1,
+    "pack": "core",
+    "ageFrom": 12,
+    "ageTo": 12,
+    "priority": 100,
+    "weight": 100,
+    "title": "ev.middle_exam.title",
+    "body": "ev.middle_exam.body",
+    "preview": "ev.middle_exam.preview",
+    "maturity": [],
+    "calendar": "mehr",
+    "conditions": [],
+    "causal": [
+      "cause.preparation",
+      "cause.school_quality"
+    ],
+    "choices": [
+      {
+        "key": "compete",
+        "label": "ch.middle_exam.compete",
+        "band": "medium",
+        "effects": [],
+        "outcome": {
+          "chancePermille": 520,
+          "stream": "OUTCOME",
+          "successFactors": [
+            "cause.preparation",
+            "cause.school_quality"
+          ],
+          "failureFactors": [
+            "cause.school_quality",
+            "cause.luck"
+          ],
+          "successEffects": [
+            {
+              "target": "stat.education_capital",
+              "op": "ADD",
+              "value": 5
+            }
+          ],
+          "failureEffects": [
+            {
+              "target": "stat.mood",
+              "op": "SUBTRACT",
+              "value": 6
+            }
+          ]
+        }
+      },
+      {
+        "key": "ask_help",
+        "label": "ch.middle_exam.help",
+        "band": "low",
+        "effects": [
+          {
+            "target": "stat.education_capital",
+            "op": "ADD",
+            "value": 1
+          },
+          {
+            "target": "stat.mood",
+            "op": "ADD",
+            "value": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "teen.friend",
+    "version": 1,
+    "pack": "teen",
+    "ageFrom": 12,
+    "ageTo": 17,
+    "priority": 0,
+    "weight": 70,
+    "title": "ev.friend.title",
+    "body": "ev.friend.body",
+    "preview": "ev.friend.preview",
+    "maturity": [],
+    "calendar": "mehr",
+    "conditions": [],
+    "causal": [
+      "cause.trust",
+      "cause.mood"
+    ],
+    "choices": [
+      {
+        "key": "join",
+        "label": "ch.friend.join",
+        "band": "medium",
+        "effects": [
+          {
+            "target": "stat.mood",
+            "op": "ADD",
+            "value": 5
+          },
+          {
+            "target": "social.reputation",
+            "op": "ADD",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "key": "decline",
+        "label": "ch.friend.decline",
+        "band": "low",
+        "effects": [
+          {
+            "target": "stat.education_capital",
+            "op": "ADD",
+            "value": 3
+          },
+          {
+            "target": "stat.mood",
+            "op": "SUBTRACT",
+            "value": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "edu.konkur.result",
+    "version": 1,
+    "pack": "core",
+    "ageFrom": 18,
+    "ageTo": 18,
+    "priority": 120,
+    "weight": 100,
+    "title": "ev.konkur.title",
+    "body": "ev.konkur.body",
+    "preview": "ev.konkur.preview",
+    "maturity": [],
+    "calendar": "mehr",
+    "conditions": [],
+    "causal": [
+      "cause.preparation",
+      "cause.school_quality",
+      "cause.luck"
+    ],
+    "choices": [
+      {
+        "key": "continue",
+        "label": "ch.konkur.continue",
+        "band": "medium",
+        "effects": [
+          {
+            "target": "money.wa",
+            "op": "SUBTRACT",
+            "value": 20
+          }
+        ],
+        "outcome": {
+          "chancePermille": 460,
+          "stream": "KONKUR",
+          "successFactors": [
+            "cause.preparation",
+            "cause.school_quality"
+          ],
+          "failureFactors": [
+            "cause.school_quality",
+            "cause.luck"
+          ],
+          "successEffects": [
+            {
+              "target": "stat.education_capital",
+              "op": "ADD",
+              "value": 8
+            },
+            {
+              "target": "status.student",
+              "op": "SET",
+              "value": 1
+            }
+          ],
+          "failureEffects": [
+            {
+              "target": "stat.mood",
+              "op": "SUBTRACT",
+              "value": 8
+            }
+          ]
+        }
+      },
+      {
+        "key": "work",
+        "label": "ch.konkur.work",
+        "band": "low",
+        "effects": [
+          {
+            "target": "money.wa",
+            "op": "ADD",
+            "value": 30
+          },
+          {
+            "target": "stat.mood",
+            "op": "ADD",
+            "value": 2
+          },
+          {
+            "target": "status.employed",
+            "op": "SET",
+            "value": 1
+          },
+          {
+            "target": "status.student",
+            "op": "SET",
+            "value": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "draft.next",
+    "version": 1,
+    "pack": "core",
+    "ageFrom": 19,
+    "ageTo": 19,
+    "priority": 110,
+    "weight": 100,
+    "title": "ev.draft.title",
+    "body": "ev.draft.body",
+    "preview": "ev.draft.preview",
+    "maturity": [],
+    "calendar": null,
+    "conditions": [
+      {
+        "quality": "",
+        "sex": "MALE"
+      }
+    ],
+    "causal": [
+      "cause.age",
+      "cause.education",
+      "cause.luck"
+    ],
+    "choices": [
+      {
+        "key": "serve",
+        "label": "ch.draft.serve",
+        "band": "medium",
+        "effects": [
+          {
+            "target": "status.serving",
+            "op": "SET",
+            "value": 1
+          },
+          {
+            "target": "status.service_years",
+            "op": "SET",
+            "value": 2
+          },
+          {
+            "target": "status.student",
+            "op": "SET",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "key": "defer",
+        "label": "ch.draft.defer",
+        "band": "medium",
+        "effects": [
+          {
+            "target": "money.wa",
+            "op": "SUBTRACT",
+            "value": 25
+          },
+          {
+            "target": "stat.mood",
+            "op": "ADD",
+            "value": 2
+          },
+          {
+            "target": "status.student",
+            "op": "SET",
+            "value": 1
+          },
+          {
+            "target": "status.service_years",
+            "op": "SET",
+            "value": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "work.first",
+    "version": 1,
+    "pack": "core",
+    "ageFrom": 20,
+    "ageTo": 34,
+    "priority": 0,
+    "weight": 90,
+    "title": "ev.work.title",
+    "body": "ev.work.body",
+    "preview": "ev.work.preview",
+    "maturity": [],
+    "calendar": "nowruz",
+    "conditions": [],
+    "causal": [
+      "cause.education",
+      "cause.opportunity"
+    ],
+    "choices": [
+      {
+        "key": "stable",
+        "label": "ch.work.stable",
+        "band": "low",
+        "effects": [
+          {
+            "target": "money.wa",
+            "op": "ADD",
+            "value": 35
+          },
+          {
+            "target": "stat.mood",
+            "op": "SUBTRACT",
+            "value": 2
+          },
+          {
+            "target": "status.employed",
+            "op": "SET",
+            "value": 1
+          },
+          {
+            "target": "status.student",
+            "op": "SET",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "key": "learn",
+        "label": "ch.work.learn",
+        "band": "medium",
+        "effects": [
+          {
+            "target": "stat.education_capital",
+            "op": "ADD",
+            "value": 5
+          },
+          {
+            "target": "money.wa",
+            "op": "SUBTRACT",
+            "value": 8
+          },
+          {
+            "target": "status.employed",
+            "op": "SET",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "family.marriage",
+    "version": 1,
+    "pack": "family",
+    "ageFrom": 25,
+    "ageTo": 40,
+    "priority": 0,
+    "weight": 35,
+    "title": "ev.marriage.title",
+    "body": "ev.marriage.body",
+    "preview": "ev.marriage.preview",
+    "maturity": [],
+    "calendar": null,
+    "conditions": [
+      {
+        "quality": "rel.family.opinion",
+        "minimum": -10
+      }
+    ],
+    "causal": [
+      "cause.family_opinion",
+      "cause.money"
+    ],
+    "choices": [
+      {
+        "key": "consider",
+        "label": "ch.marriage.consider",
+        "band": "medium",
+        "effects": [
+          {
+            "target": "rel.family.opinion",
+            "op": "ADD",
+            "value": 3
+          },
+          {
+            "target": "money.wa",
+            "op": "SUBTRACT",
+            "value": 10
+          }
+        ]
+      },
+      {
+        "key": "decline",
+        "label": "ch.marriage.decline",
+        "band": "low",
+        "effects": [
+          {
+            "target": "stat.mood",
+            "op": "ADD",
+            "value": 2
+          },
+          {
+            "target": "rel.family.opinion",
+            "op": "SUBTRACT",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "economy.rent",
+    "version": 1,
+    "pack": "core",
+    "ageFrom": 22,
+    "ageTo": 64,
+    "priority": 0,
+    "weight": 80,
+    "title": "ev.rent.title",
+    "body": "ev.rent.body",
+    "preview": "ev.rent.preview",
+    "maturity": [
+      "hardship"
+    ],
+    "calendar": null,
+    "conditions": [],
+    "causal": [
+      "cause.cash",
+      "cause.city_cost"
+    ],
+    "choices": [
+      {
+        "key": "move",
+        "label": "ch.rent.move",
+        "band": "medium",
+        "effects": [
+          {
+            "target": "money.wa",
+            "op": "ADD",
+            "value": 12
+          },
+          {
+            "target": "stat.mood",
+            "op": "SUBTRACT",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "key": "stay",
+        "label": "ch.rent.stay",
+        "band": "high",
+        "effects": [
+          {
+            "target": "money.wa",
+            "op": "SUBTRACT",
+            "value": 18
+          },
+          {
+            "target": "stat.mood",
+            "op": "ADD",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nowruz.visit",
+    "version": 1,
+    "pack": "core",
+    "ageFrom": 0,
+    "ageTo": 100,
+    "priority": 0,
+    "weight": 45,
+    "title": "ev.nowruz.title",
+    "body": "ev.nowruz.body",
+    "preview": "ev.nowruz.preview",
+    "maturity": [],
+    "calendar": "nowruz",
+    "conditions": [],
+    "causal": [
+      "cause.family",
+      "cause.memory"
+    ],
+    "choices": [
+      {
+        "key": "visit",
+        "label": "ch.nowruz.visit",
+        "band": "low",
+        "effects": [
+          {
+            "target": "rel.family.opinion",
+            "op": "ADD",
+            "value": 4
+          },
+          {
+            "target": "money.wa",
+            "op": "SUBTRACT",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "key": "rest",
+        "label": "ch.nowruz.rest",
+        "band": "low",
+        "effects": [
+          {
+            "target": "stat.energy",
+            "op": "ADD",
+            "value": 5
+          },
+          {
+            "target": "stat.mood",
+            "op": "ADD",
+            "value": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "health.check",
+    "version": 1,
+    "pack": "core",
+    "ageFrom": 35,
+    "ageTo": 100,
+    "priority": 0,
+    "weight": 50,
+    "title": "ev.health.title",
+    "body": "ev.health.body",
+    "preview": "ev.health.preview",
+    "maturity": [],
+    "calendar": null,
+    "conditions": [
+      {
+        "quality": "stat.health",
+        "maximum": 75
+      }
+    ],
+    "causal": [
+      "cause.health",
+      "cause.money"
+    ],
+    "choices": [
+      {
+        "key": "care",
+        "label": "ch.health.care",
+        "band": "medium",
+        "effects": [
+          {
+            "target": "stat.health",
+            "op": "ADD",
+            "value": 8
+          },
+          {
+            "target": "money.wa",
+            "op": "SUBTRACT",
+            "value": 10
+          }
+        ]
+      },
+      {
+        "key": "wait",
+        "label": "ch.health.wait",
+        "band": "high",
+        "effects": [
+          {
+            "target": "money.wa",
+            "op": "ADD",
+            "value": 4
+          },
+          {
+            "target": "stat.health",
+            "op": "SUBTRACT",
+            "value": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "midlife.choice",
+    "version": 1,
+    "pack": "core",
+    "ageFrom": 40,
+    "ageTo": 64,
+    "priority": 0,
+    "weight": 65,
+    "title": "ev.midlife.title",
+    "body": "ev.midlife.body",
+    "preview": "ev.midlife.preview",
+    "maturity": [],
+    "calendar": null,
+    "conditions": [],
+    "causal": [
+      "cause.mood",
+      "cause.courage"
+    ],
+    "choices": [
+      {
+        "key": "change",
+        "label": "ch.midlife.change",
+        "band": "high",
+        "effects": [
+          {
+            "target": "stat.mood",
+            "op": "ADD",
+            "value": 7
+          },
+          {
+            "target": "money.wa",
+            "op": "SUBTRACT",
+            "value": 15
+          }
+        ]
+      },
+      {
+        "key": "keep",
+        "label": "ch.midlife.keep",
+        "band": "low",
+        "effects": [
+          {
+            "target": "money.wa",
+            "op": "ADD",
+            "value": 10
+          },
+          {
+            "target": "stat.mood",
+            "op": "ADD",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "retirement.plan",
+    "version": 1,
+    "pack": "core",
+    "ageFrom": 60,
+    "ageTo": 79,
+    "priority": 0,
+    "weight": 55,
+    "title": "ev.retirement.title",
+    "body": "ev.retirement.body",
+    "preview": "ev.retirement.preview",
+    "maturity": [],
+    "calendar": null,
+    "conditions": [],
+    "causal": [
+      "cause.health",
+      "cause.family_opinion"
+    ],
+    "choices": [
+      {
+        "key": "retire",
+        "label": "ch.retirement.retire",
+        "band": "low",
+        "effects": [
+          {
+            "target": "stat.energy",
+            "op": "ADD",
+            "value": 6
+          },
+          {
+            "target": "stat.mood",
+            "op": "ADD",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "key": "continue",
+        "label": "ch.retirement.continue",
+        "band": "medium",
+        "effects": [
+          {
+            "target": "money.wa",
+            "op": "ADD",
+            "value": 18
+          },
+          {
+            "target": "stat.energy",
+            "op": "SUBTRACT",
+            "value": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core.quiet.year",
+    "version": 1,
+    "pack": "core",
+    "ageFrom": 0,
+    "ageTo": 100,
+    "priority": 0,
+    "weight": 1,
+    "title": "ev.quiet.title",
+    "body": "ev.quiet.body",
+    "preview": "ev.quiet.preview",
+    "maturity": [],
+    "calendar": null,
+    "conditions": [],
+    "causal": [
+      "cause.time",
+      "cause.choice"
+    ],
+    "choices": [
+      {
+        "key": "keep",
+        "label": "ch.quiet.keep",
+        "band": "low",
+        "effects": [
+          {
+            "target": "stat.mood",
+            "op": "ADD",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "ch.quiet.notice",
+        "band": "low",
+        "effects": [
+          {
+            "target": "stat.health",
+            "op": "ADD",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  }
+]
