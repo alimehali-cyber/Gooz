@@ -55,7 +55,7 @@ jobs:
           build_status=${PIPESTATUS[0]}
           set -e
           if [[ "$build_status" -ne 0 ]]; then
-            diagnostics="$(grep -E '(^e: |: error:|^\* What went wrong|^\* Exception is|^Execution failed|^FAILURE:|^> Task .* FAILED)' "$RUNNER_TEMP/ananas-gradle.log" | tail -n 25 || true)"
+            diagnostics="$(grep -A 12 -E '(^e: |: error:|^\* What went wrong:|^\* Exception is:|^Execution failed for task|^FAILURE:|^> Task .* FAILED|^\* Get more help)' "$RUNNER_TEMP/ananas-gradle.log" | tail -n 60 || true)"
             if [[ -z "$diagnostics" ]]; then
               diagnostics="$(tail -n 25 "$RUNNER_TEMP/ananas-gradle.log")"
             fi
