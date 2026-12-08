@@ -1,817 +1,3303 @@
 [
-  {
-    "id": "edu.school.first",
-    "version": 1,
-    "pack": "core",
-    "ageFrom": 7,
-    "ageTo": 7,
-    "priority": 100,
-    "weight": 100,
-    "title": "ev.school.title",
-    "body": "ev.school.body",
-    "preview": "ev.school.preview",
-    "maturity": [],
-    "calendar": null,
-    "conditions": [],
-    "causal": [
-      "cause.family_support",
-      "cause.curiosity"
-    ],
-    "choices": [
-      {
-        "key": "study",
-        "label": "ch.school.study",
-        "band": "medium",
-        "effects": [
-          {
-            "target": "stat.education_capital",
-            "op": "ADD",
-            "value": 7
-          },
-          {
-            "target": "stat.energy",
-            "op": "SUBTRACT",
-            "value": 3
-          },
-          {
-            "target": "flag.studied_hard",
-            "op": "SET",
-            "value": 1
-          }
-        ]
-      },
-      {
-        "key": "play",
-        "label": "ch.school.play",
-        "band": "low",
-        "effects": [
-          {
-            "target": "stat.mood",
-            "op": "ADD",
-            "value": 6
-          },
-          {
-            "target": "stat.education_capital",
-            "op": "ADD",
-            "value": 2
-          },
-          {
-            "target": "flag.played_outside",
-            "op": "SET",
-            "value": 1
-          }
-        ]
-      }
+ {
+  "id": "edu.school.first",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 7,
+  "ageTo": 7,
+  "priority": 100,
+  "weight": 100,
+  "title": "ev.school.title",
+  "body": "ev.school.body",
+  "preview": "ev.school.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.family_support",
+   "cause.curiosity"
+  ],
+  "choices": [
+   {
+    "key": "study",
+    "label": "ch.school.study",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "stat.education_capital",
+      "op": "ADD",
+      "value": 7
+     },
+     {
+      "target": "stat.energy",
+      "op": "SUBTRACT",
+      "value": 3
+     },
+     {
+      "target": "flag.studied_hard",
+      "op": "SET",
+      "value": 1
+     }
     ]
-  },
-  {
-    "id": "edu.middle.exam",
-    "version": 1,
-    "pack": "core",
-    "ageFrom": 12,
-    "ageTo": 12,
-    "priority": 100,
-    "weight": 100,
-    "title": "ev.middle_exam.title",
-    "body": "ev.middle_exam.body",
-    "preview": "ev.middle_exam.preview",
-    "maturity": [],
-    "calendar": "mehr",
-    "conditions": [],
-    "causal": [
+   },
+   {
+    "key": "play",
+    "label": "ch.school.play",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 6
+     },
+     {
+      "target": "stat.education_capital",
+      "op": "ADD",
+      "value": 2
+     },
+     {
+      "target": "flag.played_outside",
+      "op": "SET",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "edu.middle.exam",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 12,
+  "ageTo": 12,
+  "priority": 100,
+  "weight": 100,
+  "title": "ev.middle_exam.title",
+  "body": "ev.middle_exam.body",
+  "preview": "ev.middle_exam.preview",
+  "maturity": [],
+  "calendar": "mehr",
+  "conditions": [],
+  "causal": [
+   "cause.preparation",
+   "cause.school_quality"
+  ],
+  "choices": [
+   {
+    "key": "compete",
+    "label": "ch.middle_exam.compete",
+    "band": "medium",
+    "effects": [],
+    "outcome": {
+     "chancePermille": 520,
+     "stream": "OUTCOME",
+     "successFactors": [
       "cause.preparation",
       "cause.school_quality"
-    ],
-    "choices": [
-      {
-        "key": "compete",
-        "label": "ch.middle_exam.compete",
-        "band": "medium",
-        "effects": [],
-        "outcome": {
-          "chancePermille": 520,
-          "stream": "OUTCOME",
-          "successFactors": [
-            "cause.preparation",
-            "cause.school_quality"
-          ],
-          "failureFactors": [
-            "cause.school_quality",
-            "cause.luck"
-          ],
-          "successEffects": [
-            {
-              "target": "stat.education_capital",
-              "op": "ADD",
-              "value": 5
-            }
-          ],
-          "failureEffects": [
-            {
-              "target": "stat.mood",
-              "op": "SUBTRACT",
-              "value": 6
-            }
-          ]
-        }
-      },
-      {
-        "key": "ask_help",
-        "label": "ch.middle_exam.help",
-        "band": "low",
-        "effects": [
-          {
-            "target": "stat.education_capital",
-            "op": "ADD",
-            "value": 1
-          },
-          {
-            "target": "stat.mood",
-            "op": "ADD",
-            "value": 2
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "teen.friend",
-    "version": 1,
-    "pack": "teen",
-    "ageFrom": 12,
-    "ageTo": 17,
-    "priority": 0,
-    "weight": 70,
-    "title": "ev.friend.title",
-    "body": "ev.friend.body",
-    "preview": "ev.friend.preview",
-    "maturity": [],
-    "calendar": "mehr",
-    "conditions": [],
-    "causal": [
-      "cause.trust",
-      "cause.mood"
-    ],
-    "choices": [
-      {
-        "key": "join",
-        "label": "ch.friend.join",
-        "band": "medium",
-        "effects": [
-          {
-            "target": "stat.mood",
-            "op": "ADD",
-            "value": 5
-          },
-          {
-            "target": "social.reputation",
-            "op": "ADD",
-            "value": 3
-          }
-        ]
-      },
-      {
-        "key": "decline",
-        "label": "ch.friend.decline",
-        "band": "low",
-        "effects": [
-          {
-            "target": "stat.education_capital",
-            "op": "ADD",
-            "value": 3
-          },
-          {
-            "target": "stat.mood",
-            "op": "SUBTRACT",
-            "value": 2
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "edu.konkur.result",
-    "version": 1,
-    "pack": "core",
-    "ageFrom": 18,
-    "ageTo": 18,
-    "priority": 120,
-    "weight": 100,
-    "title": "ev.konkur.title",
-    "body": "ev.konkur.body",
-    "preview": "ev.konkur.preview",
-    "maturity": [],
-    "calendar": "mehr",
-    "conditions": [],
-    "causal": [
-      "cause.preparation",
+     ],
+     "failureFactors": [
       "cause.school_quality",
       "cause.luck"
-    ],
-    "choices": [
+     ],
+     "successEffects": [
       {
-        "key": "continue",
-        "label": "ch.konkur.continue",
-        "band": "medium",
-        "effects": [
-          {
-            "target": "money.wa",
-            "op": "SUBTRACT",
-            "value": 20
-          }
-        ],
-        "outcome": {
-          "chancePermille": 460,
-          "stream": "KONKUR",
-          "successFactors": [
-            "cause.preparation",
-            "cause.school_quality"
-          ],
-          "failureFactors": [
-            "cause.school_quality",
-            "cause.luck"
-          ],
-          "successEffects": [
-            {
-              "target": "stat.education_capital",
-              "op": "ADD",
-              "value": 8
-            },
-            {
-              "target": "status.student",
-              "op": "SET",
-              "value": 1
-            }
-          ],
-          "failureEffects": [
-            {
-              "target": "stat.mood",
-              "op": "SUBTRACT",
-              "value": 8
-            }
-          ]
+       "target": "stat.education_capital",
+       "op": "ADD",
+       "value": 5
+      }
+     ],
+     "failureEffects": [
+      {
+       "target": "stat.mood",
+       "op": "SUBTRACT",
+       "value": 6
+      }
+     ]
+    }
+   },
+   {
+    "key": "ask_help",
+    "label": "ch.middle_exam.help",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.education_capital",
+      "op": "ADD",
+      "value": 1
+     },
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "teen.friend",
+  "version": 1,
+  "pack": "teen",
+  "ageFrom": 12,
+  "ageTo": 17,
+  "priority": 0,
+  "weight": 70,
+  "title": "ev.friend.title",
+  "body": "ev.friend.body",
+  "preview": "ev.friend.preview",
+  "maturity": [],
+  "calendar": "mehr",
+  "conditions": [],
+  "causal": [
+   "cause.trust",
+   "cause.mood"
+  ],
+  "choices": [
+   {
+    "key": "join",
+    "label": "ch.friend.join",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 5
+     },
+     {
+      "target": "social.reputation",
+      "op": "ADD",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "key": "decline",
+    "label": "ch.friend.decline",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.education_capital",
+      "op": "ADD",
+      "value": 3
+     },
+     {
+      "target": "stat.mood",
+      "op": "SUBTRACT",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "edu.konkur.result",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 18,
+  "ageTo": 18,
+  "priority": 120,
+  "weight": 100,
+  "title": "ev.konkur.title",
+  "body": "ev.konkur.body",
+  "preview": "ev.konkur.preview",
+  "maturity": [],
+  "calendar": "mehr",
+  "conditions": [],
+  "causal": [
+   "cause.preparation",
+   "cause.school_quality",
+   "cause.luck"
+  ],
+  "choices": [
+   {
+    "key": "continue",
+    "label": "ch.konkur.continue",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 20
+     }
+    ],
+    "outcome": {
+     "stream": "KONKUR",
+     "branches": [
+      {
+       "permille": 80,
+       "effects": [
+        {
+         "target": "edu.konkur_tier",
+         "op": "SET",
+         "value": 1
+        },
+        {
+         "target": "stat.education_capital",
+         "op": "ADD",
+         "value": 10
+        },
+        {
+         "target": "social.reputation",
+         "op": "ADD",
+         "value": 5
         }
+       ],
+       "factors": [
+        "cause.preparation",
+        "cause.school_quality",
+        "cause.luck"
+       ]
       },
       {
-        "key": "work",
-        "label": "ch.konkur.work",
-        "band": "low",
-        "effects": [
-          {
-            "target": "money.wa",
-            "op": "ADD",
-            "value": 30
-          },
-          {
-            "target": "stat.mood",
-            "op": "ADD",
-            "value": 2
-          },
-          {
-            "target": "status.employed",
-            "op": "SET",
-            "value": 1
-          },
-          {
-            "target": "status.student",
-            "op": "SET",
-            "value": 0
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "draft.next",
-    "version": 1,
-    "pack": "core",
-    "ageFrom": 19,
-    "ageTo": 19,
-    "priority": 110,
-    "weight": 100,
-    "title": "ev.draft.title",
-    "body": "ev.draft.body",
-    "preview": "ev.draft.preview",
-    "maturity": [],
-    "calendar": null,
-    "conditions": [
-      {
-        "quality": "",
-        "sex": "MALE"
-      }
-    ],
-    "causal": [
-      "cause.age",
-      "cause.education",
-      "cause.luck"
-    ],
-    "choices": [
-      {
-        "key": "serve",
-        "label": "ch.draft.serve",
-        "band": "medium",
-        "effects": [
-          {
-            "target": "status.serving",
-            "op": "SET",
-            "value": 1
-          },
-          {
-            "target": "status.service_years",
-            "op": "SET",
-            "value": 2
-          },
-          {
-            "target": "status.student",
-            "op": "SET",
-            "value": 0
-          }
-        ]
+       "permille": 250,
+       "effects": [
+        {
+         "target": "edu.konkur_tier",
+         "op": "SET",
+         "value": 2
+        },
+        {
+         "target": "stat.education_capital",
+         "op": "ADD",
+         "value": 6
+        },
+        {
+         "target": "social.reputation",
+         "op": "ADD",
+         "value": 2
+        }
+       ],
+       "factors": [
+        "cause.preparation",
+        "cause.school_quality"
+       ]
       },
       {
-        "key": "defer",
-        "label": "ch.draft.defer",
-        "band": "medium",
-        "effects": [
-          {
-            "target": "money.wa",
-            "op": "SUBTRACT",
-            "value": 25
-          },
-          {
-            "target": "stat.mood",
-            "op": "ADD",
-            "value": 2
-          },
-          {
-            "target": "status.student",
-            "op": "SET",
-            "value": 1
-          },
-          {
-            "target": "status.service_years",
-            "op": "SET",
-            "value": 0
-          }
-        ]
+       "permille": 130,
+       "effects": [
+        {
+         "target": "edu.konkur_tier",
+         "op": "SET",
+         "value": 3
+        },
+        {
+         "target": "stat.education_capital",
+         "op": "ADD",
+         "value": 3
+        }
+       ],
+       "factors": [
+        "cause.school_quality",
+        "cause.luck"
+       ]
+      },
+      {
+       "permille": 540,
+       "effects": [
+        {
+         "target": "edu.konkur_tier",
+         "op": "SET",
+         "value": 4
+        },
+        {
+         "target": "stat.mood",
+         "op": "SUBTRACT",
+         "value": 8
+        }
+       ],
+       "factors": [
+        "cause.luck",
+        "cause.opportunity",
+        "cause.preparation"
+       ]
       }
+     ]
+    }
+   },
+   {
+    "key": "work",
+    "label": "ch.konkur.work",
+    "band": "low",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "ADD",
+      "value": 30
+     },
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 2
+     },
+     {
+      "target": "status.employed",
+      "op": "SET",
+      "value": 1
+     },
+     {
+      "target": "status.student",
+      "op": "SET",
+      "value": 0
+     }
     ]
-  },
-  {
-    "id": "work.first",
-    "version": 1,
-    "pack": "core",
-    "ageFrom": 20,
-    "ageTo": 34,
-    "priority": 0,
-    "weight": 90,
-    "title": "ev.work.title",
-    "body": "ev.work.body",
-    "preview": "ev.work.preview",
-    "maturity": [],
-    "calendar": "nowruz",
-    "conditions": [],
-    "causal": [
-      "cause.education",
+   }
+  ]
+ },
+ {
+  "id": "draft.next",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 19,
+  "ageTo": 19,
+  "priority": 110,
+  "weight": 100,
+  "title": "ev.draft.title",
+  "body": "ev.draft.body",
+  "preview": "ev.draft.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [
+   {
+    "quality": "",
+    "sex": "MALE"
+   }
+  ],
+  "causal": [
+   "cause.age",
+   "cause.education",
+   "cause.luck"
+  ],
+  "choices": [
+   {
+    "key": "serve",
+    "label": "ch.draft.serve",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "status.serving",
+      "op": "SET",
+      "value": 1
+     },
+     {
+      "target": "status.service_years",
+      "op": "SET",
+      "value": 2
+     },
+     {
+      "target": "status.student",
+      "op": "SET",
+      "value": 0
+     }
+    ]
+   },
+   {
+    "key": "defer",
+    "label": "ch.draft.defer",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 25
+     },
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 2
+     },
+     {
+      "target": "status.student",
+      "op": "SET",
+      "value": 1
+     },
+     {
+      "target": "status.service_years",
+      "op": "SET",
+      "value": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "work.first",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 20,
+  "ageTo": 34,
+  "priority": 0,
+  "weight": 90,
+  "title": "ev.work.title",
+  "body": "ev.work.body",
+  "preview": "ev.work.preview",
+  "maturity": [],
+  "calendar": "nowruz",
+  "conditions": [],
+  "causal": [
+   "cause.education",
+   "cause.opportunity"
+  ],
+  "choices": [
+   {
+    "key": "stable",
+    "label": "ch.work.stable",
+    "band": "low",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "ADD",
+      "value": 35
+     },
+     {
+      "target": "stat.mood",
+      "op": "SUBTRACT",
+      "value": 2
+     },
+     {
+      "target": "status.employed",
+      "op": "SET",
+      "value": 1
+     },
+     {
+      "target": "status.student",
+      "op": "SET",
+      "value": 0
+     }
+    ]
+   },
+   {
+    "key": "learn",
+    "label": "ch.work.learn",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "stat.education_capital",
+      "op": "ADD",
+      "value": 5
+     },
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 8
+     },
+     {
+      "target": "status.employed",
+      "op": "SET",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "family.marriage",
+  "version": 1,
+  "pack": "family",
+  "ageFrom": 25,
+  "ageTo": 40,
+  "priority": 0,
+  "weight": 35,
+  "title": "ev.marriage.title",
+  "body": "ev.marriage.body",
+  "preview": "ev.marriage.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [
+   {
+    "quality": "rel.family.opinion",
+    "minimum": -10
+   }
+  ],
+  "causal": [
+   "cause.family_opinion",
+   "cause.money"
+  ],
+  "choices": [
+   {
+    "key": "consider",
+    "label": "ch.marriage.consider",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "rel.family.opinion",
+      "op": "ADD",
+      "value": 3
+     },
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 10
+     },
+     {
+      "target": "status.married",
+      "op": "SET",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "key": "decline",
+    "label": "ch.marriage.decline",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 2
+     },
+     {
+      "target": "rel.family.opinion",
+      "op": "SUBTRACT",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "economy.rent",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 22,
+  "ageTo": 64,
+  "priority": 0,
+  "weight": 80,
+  "title": "ev.rent.title",
+  "body": "ev.rent.body",
+  "preview": "ev.rent.preview",
+  "maturity": [
+   "hardship"
+  ],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.cash",
+   "cause.city_cost"
+  ],
+  "choices": [
+   {
+    "key": "move",
+    "label": "ch.rent.move",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "ADD",
+      "value": 12
+     },
+     {
+      "target": "stat.mood",
+      "op": "SUBTRACT",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "key": "stay",
+    "label": "ch.rent.stay",
+    "band": "high",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 18
+     },
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nowruz.visit",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 0,
+  "ageTo": 100,
+  "priority": 0,
+  "weight": 45,
+  "title": "ev.nowruz.title",
+  "body": "ev.nowruz.body",
+  "preview": "ev.nowruz.preview",
+  "maturity": [],
+  "calendar": "nowruz",
+  "conditions": [],
+  "causal": [
+   "cause.family",
+   "cause.memory"
+  ],
+  "choices": [
+   {
+    "key": "visit",
+    "label": "ch.nowruz.visit",
+    "band": "low",
+    "effects": [
+     {
+      "target": "rel.family.opinion",
+      "op": "ADD",
+      "value": 4
+     },
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "key": "rest",
+    "label": "ch.nowruz.rest",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.energy",
+      "op": "ADD",
+      "value": 5
+     },
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "health.check",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 35,
+  "ageTo": 100,
+  "priority": 0,
+  "weight": 50,
+  "title": "ev.health.title",
+  "body": "ev.health.body",
+  "preview": "ev.health.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [
+   {
+    "quality": "stat.health",
+    "maximum": 75
+   }
+  ],
+  "causal": [
+   "cause.health",
+   "cause.money"
+  ],
+  "choices": [
+   {
+    "key": "care",
+    "label": "ch.health.care",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "stat.health",
+      "op": "ADD",
+      "value": 8
+     },
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 10
+     }
+    ]
+   },
+   {
+    "key": "wait",
+    "label": "ch.health.wait",
+    "band": "high",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "ADD",
+      "value": 4
+     },
+     {
+      "target": "stat.health",
+      "op": "SUBTRACT",
+      "value": 4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "midlife.choice",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 40,
+  "ageTo": 64,
+  "priority": 0,
+  "weight": 65,
+  "title": "ev.midlife.title",
+  "body": "ev.midlife.body",
+  "preview": "ev.midlife.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.mood",
+   "cause.courage"
+  ],
+  "choices": [
+   {
+    "key": "change",
+    "label": "ch.midlife.change",
+    "band": "high",
+    "effects": [
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 7
+     },
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 15
+     }
+    ]
+   },
+   {
+    "key": "keep",
+    "label": "ch.midlife.keep",
+    "band": "low",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "ADD",
+      "value": 10
+     },
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "retirement.plan",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 60,
+  "ageTo": 79,
+  "priority": 0,
+  "weight": 55,
+  "title": "ev.retirement.title",
+  "body": "ev.retirement.body",
+  "preview": "ev.retirement.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.health",
+   "cause.family_opinion"
+  ],
+  "choices": [
+   {
+    "key": "retire",
+    "label": "ch.retirement.retire",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.energy",
+      "op": "ADD",
+      "value": 6
+     },
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "key": "continue",
+    "label": "ch.retirement.continue",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "ADD",
+      "value": 18
+     },
+     {
+      "target": "stat.energy",
+      "op": "SUBTRACT",
+      "value": 5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "core.quiet.year",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 0,
+  "ageTo": 100,
+  "priority": 0,
+  "weight": 1,
+  "title": "ev.quiet.title",
+  "body": "ev.quiet.body",
+  "preview": "ev.quiet.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.time",
+   "cause.choice"
+  ],
+  "choices": [
+   {
+    "key": "keep",
+    "label": "ch.quiet.keep",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "key": "notice",
+    "label": "ch.quiet.notice",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.health",
+      "op": "ADD",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "child.kindergarten",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 5,
+  "ageTo": 6,
+  "priority": 40,
+  "weight": 60,
+  "title": "ev.child.kindergarten.title",
+  "body": "ev.child.kindergarten.body",
+  "preview": "ev.child.kindergarten.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.money",
+   "cause.curiosity"
+  ],
+  "choices": [
+   {
+    "key": "go",
+    "label": "ch.child.kindergarten.go",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 6
+     },
+     {
+      "target": "stat.energy",
+      "op": "SUBTRACT",
+      "value": 2
+     },
+     {
+      "target": "stat.intelligence",
+      "op": "ADD",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "key": "stay",
+    "label": "ch.child.kindergarten.stay",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "child.fever",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 2,
+  "ageTo": 7,
+  "priority": 0,
+  "weight": 55,
+  "title": "ev.child.fever.title",
+  "body": "ev.child.fever.body",
+  "preview": "ev.child.fever.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.money",
+   "cause.health"
+  ],
+  "choices": [
+   {
+    "key": "doctor",
+    "label": "ch.child.fever.doctor",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 4
+     },
+     {
+      "target": "stat.health",
+      "op": "ADD",
+      "value": 6
+     }
+    ]
+   },
+   {
+    "key": "grandma",
+    "label": "ch.child.fever.grandma",
+    "band": "low",
+    "effects": [
+     {
+      "target": "rel.family.opinion",
+      "op": "ADD",
+      "value": 4
+     },
+     {
+      "target": "stat.health",
+      "op": "ADD",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "child.sibling",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 3,
+  "ageTo": 7,
+  "priority": 0,
+  "weight": 45,
+  "title": "ev.child.sibling.title",
+  "body": "ev.child.sibling.body",
+  "preview": "ev.child.sibling.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.mood",
+   "cause.family"
+  ],
+  "choices": [
+   {
+    "key": "help",
+    "label": "ch.child.sibling.help",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "rel.family.opinion",
+      "op": "ADD",
+      "value": 6
+     },
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "key": "notice",
+    "label": "ch.child.sibling.notice",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.intelligence",
+      "op": "ADD",
+      "value": 3
+     },
+     {
+      "target": "stat.mood",
+      "op": "SUBTRACT",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "child.hafteh",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 5,
+  "ageTo": 7,
+  "priority": 0,
+  "weight": 50,
+  "title": "ev.child.hafteh.title",
+  "body": "ev.child.hafteh.body",
+  "preview": "ev.child.hafteh.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.family",
+   "cause.mood"
+  ],
+  "choices": [
+   {
+    "key": "play",
+    "label": "ch.child.hafteh.play",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 4
+     },
+     {
+      "target": "stat.energy",
+      "op": "SUBTRACT",
+      "value": 2
+     },
+     {
+      "target": "flag.played_outside",
+      "op": "SET",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "key": "draw",
+    "label": "ch.child.hafteh.draw",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.intelligence",
+      "op": "ADD",
+      "value": 2
+     },
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "edu.sciencecamp",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 9,
+  "ageTo": 13,
+  "priority": 0,
+  "weight": 55,
+  "title": "ev.edu.sciencecamp.title",
+  "body": "ev.edu.sciencecamp.body",
+  "preview": "ev.edu.sciencecamp.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.money",
+   "cause.curiosity"
+  ],
+  "choices": [
+   {
+    "key": "camp",
+    "label": "ch.edu.sciencecamp.camp",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 5
+     },
+     {
+      "target": "stat.education_capital",
+      "op": "ADD",
+      "value": 4
+     },
+     {
+      "target": "stat.intelligence",
+      "op": "ADD",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "key": "skip",
+    "label": "ch.edu.sciencecamp.skip",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.energy",
+      "op": "ADD",
+      "value": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "edu.book",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 7,
+  "ageTo": 13,
+  "priority": 0,
+  "weight": 50,
+  "title": "ev.edu.book.title",
+  "body": "ev.edu.book.body",
+  "preview": "ev.edu.book.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.curiosity",
+   "cause.school_quality"
+  ],
+  "choices": [
+   {
+    "key": "science",
+    "label": "ch.edu.book.science",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.education_capital",
+      "op": "ADD",
+      "value": 3
+     },
+     {
+      "target": "stat.intelligence",
+      "op": "ADD",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "key": "comic",
+    "label": "ch.edu.book.comic",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "edu.sports",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 8,
+  "ageTo": 13,
+  "priority": 0,
+  "weight": 55,
+  "title": "ev.edu.sports.title",
+  "body": "ev.edu.sports.body",
+  "preview": "ev.edu.sports.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.money",
+   "cause.health"
+  ],
+  "choices": [
+   {
+    "key": "join",
+    "label": "ch.edu.sports.join",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 8
+     },
+     {
+      "target": "stat.health",
+      "op": "ADD",
+      "value": 5
+     },
+     {
+      "target": "stat.energy",
+      "op": "ADD",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "key": "games",
+    "label": "ch.edu.sports.games",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 3
+     },
+     {
+      "target": "stat.energy",
+      "op": "SUBTRACT",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "edu.bully",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 9,
+  "ageTo": 13,
+  "priority": 0,
+  "weight": 45,
+  "title": "ev.edu.bully.title",
+  "body": "ev.edu.bully.body",
+  "preview": "ev.edu.bully.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.mood",
+   "cause.family_support"
+  ],
+  "choices": [
+   {
+    "key": "report",
+    "label": "ch.edu.bully.report",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "rel.family.opinion",
+      "op": "ADD",
+      "value": 2
+     },
+     {
+      "target": "stat.mood",
+      "op": "SUBTRACT",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "key": "stand",
+    "label": "ch.edu.bully.stand",
+    "band": "high",
+    "effects": [
+     {
+      "target": "stat.mood",
+      "op": "SUBTRACT",
+      "value": 4
+     },
+     {
+      "target": "social.reputation",
+      "op": "ADD",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "key": "ignore",
+    "label": "ch.edu.bully.ignore",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.mood",
+      "op": "SUBTRACT",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "teen.phone",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 13,
+  "ageTo": 17,
+  "priority": 0,
+  "weight": 55,
+  "title": "ev.teen.phone.title",
+  "body": "ev.teen.phone.body",
+  "preview": "ev.teen.phone.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.money",
+   "cause.family"
+  ],
+  "choices": [
+   {
+    "key": "save",
+    "label": "ch.teen.phone.save",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "ADD",
+      "value": 8
+     },
+     {
+      "target": "stat.energy",
+      "op": "SUBTRACT",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "key": "family",
+    "label": "ch.teen.phone.family",
+    "band": "low",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 10
+     },
+     {
+      "target": "rel.family.opinion",
+      "op": "ADD",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "teen.crush",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 15,
+  "ageTo": 19,
+  "priority": 0,
+  "weight": 40,
+  "title": "ev.teen.crush.title",
+  "body": "ev.teen.crush.body",
+  "preview": "ev.teen.crush.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.mood",
+   "cause.age"
+  ],
+  "choices": [
+   {
+    "key": "talk",
+    "label": "ch.teen.crush.talk",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 4
+     },
+     {
+      "target": "stat.education_capital",
+      "op": "SUBTRACT",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "key": "focus",
+    "label": "ch.teen.crush.focus",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.education_capital",
+      "op": "ADD",
+      "value": 3
+     },
+     {
+      "target": "stat.mood",
+      "op": "SUBTRACT",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "teen.konkurfee",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 16,
+  "ageTo": 18,
+  "priority": 0,
+  "weight": 60,
+  "title": "ev.teen.konkurfee.title",
+  "body": "ev.teen.konkurfee.body",
+  "preview": "ev.teen.konkurfee.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.money",
+   "cause.preparation"
+  ],
+  "choices": [
+   {
+    "key": "register",
+    "label": "ch.teen.konkurfee.register",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 5
+     },
+     {
+      "target": "stat.education_capital",
+      "op": "ADD",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "key": "skip",
+    "label": "ch.teen.konkurfee.skip",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.mood",
+      "op": "SUBTRACT",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "teen.summerjob",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 15,
+  "ageTo": 18,
+  "priority": 0,
+  "weight": 60,
+  "title": "ev.teen.summerjob.title",
+  "body": "ev.teen.summerjob.body",
+  "preview": "ev.teen.summerjob.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.money",
+   "cause.opportunity"
+  ],
+  "choices": [
+   {
+    "key": "work",
+    "label": "ch.teen.summerjob.work",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "ADD",
+      "value": 12
+     },
+     {
+      "target": "stat.energy",
+      "op": "SUBTRACT",
+      "value": 3
+     },
+     {
+      "target": "stat.education_capital",
+      "op": "SUBTRACT",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "key": "course",
+    "label": "ch.teen.summerjob.course",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 6
+     },
+     {
+      "target": "stat.education_capital",
+      "op": "ADD",
+      "value": 4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "work.firstsalary",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 18,
+  "ageTo": 30,
+  "priority": 0,
+  "weight": 55,
+  "title": "ev.work.firstsalary.title",
+  "body": "ev.work.firstsalary.body",
+  "preview": "ev.work.firstsalary.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.money",
+   "cause.family"
+  ],
+  "choices": [
+   {
+    "key": "save",
+    "label": "ch.work.firstsalary.save",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "ADD",
+      "value": 15
+     }
+    ]
+   },
+   {
+    "key": "share",
+    "label": "ch.work.firstsalary.share",
+    "band": "low",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "ADD",
+      "value": 7
+     },
+     {
+      "target": "rel.family.opinion",
+      "op": "ADD",
+      "value": 5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "living.alone",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 18,
+  "ageTo": 28,
+  "priority": 0,
+  "weight": 45,
+  "title": "ev.living.alone.title",
+  "body": "ev.living.alone.body",
+  "preview": "ev.living.alone.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.money",
+   "cause.family"
+  ],
+  "choices": [
+   {
+    "key": "rent",
+    "label": "ch.living.alone.rent",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 40
+     },
+     {
+      "target": "stat.energy",
+      "op": "ADD",
+      "value": 2
+     },
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "key": "home",
+    "label": "ch.living.alone.home",
+    "band": "low",
+    "effects": [
+     {
+      "target": "rel.family.opinion",
+      "op": "ADD",
+      "value": 3
+     },
+     {
+      "target": "money.wa",
+      "op": "ADD",
+      "value": 5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "travel.local",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 17,
+  "ageTo": 30,
+  "priority": 0,
+  "weight": 40,
+  "title": "ev.travel.local.title",
+  "body": "ev.travel.local.body",
+  "preview": "ev.travel.local.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.money",
+   "cause.mood"
+  ],
+  "choices": [
+   {
+    "key": "go",
+    "label": "ch.travel.local.go",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 15
+     },
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 5
+     }
+    ]
+   },
+   {
+    "key": "skip",
+    "label": "ch.travel.local.skip",
+    "band": "low",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "ADD",
+      "value": 5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "health.sport",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 18,
+  "ageTo": 35,
+  "priority": 0,
+  "weight": 50,
+  "title": "ev.health.sport.title",
+  "body": "ev.health.sport.body",
+  "preview": "ev.health.sport.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.money",
+   "cause.health"
+  ],
+  "choices": [
+   {
+    "key": "join",
+    "label": "ch.health.sport.join",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 8
+     },
+     {
+      "target": "stat.health",
+      "op": "ADD",
+      "value": 5
+     }
+    ]
+   },
+   {
+    "key": "home",
+    "label": "ch.health.sport.home",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.energy",
+      "op": "ADD",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "risk.qalyan",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 18,
+  "ageTo": 30,
+  "priority": 0,
+  "weight": 35,
+  "title": "ev.risk.qalyan.title",
+  "body": "ev.risk.qalyan.body",
+  "preview": "ev.risk.qalyan.preview",
+  "maturity": [
+   "addiction"
+  ],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.mood",
+   "cause.age"
+  ],
+  "choices": [
+   {
+    "key": "try",
+    "label": "ch.risk.qalyan.try",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 2
+     },
+     {
+      "target": "stat.energy",
+      "op": "SUBTRACT",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "key": "refuse",
+    "label": "ch.risk.qalyan.refuse",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 1
+     },
+     {
+      "target": "social.reputation",
+      "op": "ADD",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "family.child",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 25,
+  "ageTo": 40,
+  "priority": 0,
+  "weight": 45,
+  "title": "ev.family.child.title",
+  "body": "ev.family.child.body",
+  "preview": "ev.family.child.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [
+   {
+    "quality": "status.married",
+    "minimum": 1
+   }
+  ],
+  "causal": [
+   "cause.family",
+   "cause.money"
+  ],
+  "choices": [
+   {
+    "key": "welcome",
+    "label": "ch.family.child.welcome",
+    "band": "high",
+    "effects": [
+     {
+      "target": "status.parent",
+      "op": "SET",
+      "value": 1
+     },
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 15
+     },
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 6
+     }
+    ]
+   },
+   {
+    "key": "delay",
+    "label": "ch.family.child.delay",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.mood",
+      "op": "SUBTRACT",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "work.promotion",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 22,
+  "ageTo": 40,
+  "priority": 0,
+  "weight": 50,
+  "title": "ev.work.promotion.title",
+  "body": "ev.work.promotion.body",
+  "preview": "ev.work.promotion.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.opportunity",
+   "cause.money"
+  ],
+  "choices": [
+   {
+    "key": "accept",
+    "label": "ch.work.promotion.accept",
+    "band": "high",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "ADD",
+      "value": 12
+     },
+     {
+      "target": "stat.energy",
+      "op": "SUBTRACT",
+      "value": 4
+     }
+    ]
+   },
+   {
+    "key": "decline",
+    "label": "ch.work.promotion.decline",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 2
+     },
+     {
+      "target": "stat.energy",
+      "op": "ADD",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "economy.business",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 25,
+  "ageTo": 45,
+  "priority": 0,
+  "weight": 30,
+  "title": "ev.economy.business.title",
+  "body": "ev.economy.business.body",
+  "preview": "ev.economy.business.preview",
+  "maturity": [
+   "hardship"
+  ],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.money",
+   "cause.opportunity"
+  ],
+  "choices": [
+   {
+    "key": "invest",
+    "label": "ch.economy.business.invest",
+    "band": "high",
+    "outcome": {
+     "stream": "JOB",
+     "chancePermille": 400,
+     "successEffects": [
+      {
+       "target": "money.wa",
+       "op": "ADD",
+       "value": 120
+      }
+     ],
+     "failureEffects": [
+      {
+       "target": "money.wa",
+       "op": "SUBTRACT",
+       "value": 60
+      }
+     ],
+     "successFactors": [
+      "cause.opportunity",
+      "cause.money"
+     ],
+     "failureFactors": [
+      "cause.luck",
       "cause.opportunity"
-    ],
-    "choices": [
-      {
-        "key": "stable",
-        "label": "ch.work.stable",
-        "band": "low",
-        "effects": [
-          {
-            "target": "money.wa",
-            "op": "ADD",
-            "value": 35
-          },
-          {
-            "target": "stat.mood",
-            "op": "SUBTRACT",
-            "value": 2
-          },
-          {
-            "target": "status.employed",
-            "op": "SET",
-            "value": 1
-          },
-          {
-            "target": "status.student",
-            "op": "SET",
-            "value": 0
-          }
-        ]
-      },
-      {
-        "key": "learn",
-        "label": "ch.work.learn",
-        "band": "medium",
-        "effects": [
-          {
-            "target": "stat.education_capital",
-            "op": "ADD",
-            "value": 5
-          },
-          {
-            "target": "money.wa",
-            "op": "SUBTRACT",
-            "value": 8
-          },
-          {
-            "target": "status.employed",
-            "op": "SET",
-            "value": 1
-          }
-        ]
-      }
+     ]
+    }
+   },
+   {
+    "key": "decline",
+    "label": "ch.economy.business.decline",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.mood",
+      "op": "SUBTRACT",
+      "value": 1
+     }
     ]
-  },
-  {
-    "id": "family.marriage",
-    "version": 1,
-    "pack": "family",
-    "ageFrom": 25,
-    "ageTo": 40,
-    "priority": 0,
-    "weight": 35,
-    "title": "ev.marriage.title",
-    "body": "ev.marriage.body",
-    "preview": "ev.marriage.preview",
-    "maturity": [],
-    "calendar": null,
-    "conditions": [
-      {
-        "quality": "rel.family.opinion",
-        "minimum": -10
-      }
-    ],
-    "causal": [
-      "cause.family_opinion",
-      "cause.money"
-    ],
-    "choices": [
-      {
-        "key": "consider",
-        "label": "ch.marriage.consider",
-        "band": "medium",
-        "effects": [
-          {
-            "target": "rel.family.opinion",
-            "op": "ADD",
-            "value": 3
-          },
-          {
-            "target": "money.wa",
-            "op": "SUBTRACT",
-            "value": 10
-          }
-        ]
-      },
-      {
-        "key": "decline",
-        "label": "ch.marriage.decline",
-        "band": "low",
-        "effects": [
-          {
-            "target": "stat.mood",
-            "op": "ADD",
-            "value": 2
-          },
-          {
-            "target": "rel.family.opinion",
-            "op": "SUBTRACT",
-            "value": 1
-          }
-        ]
-      }
+   }
+  ]
+ },
+ {
+  "id": "economy.gold",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 25,
+  "ageTo": 50,
+  "priority": 0,
+  "weight": 35,
+  "title": "ev.economy.gold.title",
+  "body": "ev.economy.gold.body",
+  "preview": "ev.economy.gold.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.money",
+   "cause.cash"
+  ],
+  "choices": [
+   {
+    "key": "gold",
+    "label": "ch.economy.gold.gold",
+    "band": "high",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 25
+     },
+     {
+      "target": "asset.gold.wa",
+      "op": "ADD",
+      "value": 25
+     }
     ]
-  },
-  {
-    "id": "economy.rent",
-    "version": 1,
-    "pack": "core",
-    "ageFrom": 22,
-    "ageTo": 64,
-    "priority": 0,
-    "weight": 80,
-    "title": "ev.rent.title",
-    "body": "ev.rent.body",
-    "preview": "ev.rent.preview",
-    "maturity": [
-      "hardship"
-    ],
-    "calendar": null,
-    "conditions": [],
-    "causal": [
-      "cause.cash",
-      "cause.city_cost"
-    ],
-    "choices": [
-      {
-        "key": "move",
-        "label": "ch.rent.move",
-        "band": "medium",
-        "effects": [
-          {
-            "target": "money.wa",
-            "op": "ADD",
-            "value": 12
-          },
-          {
-            "target": "stat.mood",
-            "op": "SUBTRACT",
-            "value": 3
-          }
-        ]
-      },
-      {
-        "key": "stay",
-        "label": "ch.rent.stay",
-        "band": "high",
-        "effects": [
-          {
-            "target": "money.wa",
-            "op": "SUBTRACT",
-            "value": 18
-          },
-          {
-            "target": "stat.mood",
-            "op": "ADD",
-            "value": 1
-          }
-        ]
-      }
+   },
+   {
+    "key": "bank",
+    "label": "ch.economy.gold.bank",
+    "band": "low",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "ADD",
+      "value": 2
+     }
     ]
-  },
-  {
-    "id": "nowruz.visit",
-    "version": 1,
-    "pack": "core",
-    "ageFrom": 0,
-    "ageTo": 100,
-    "priority": 0,
-    "weight": 45,
-    "title": "ev.nowruz.title",
-    "body": "ev.nowruz.body",
-    "preview": "ev.nowruz.preview",
-    "maturity": [],
-    "calendar": "nowruz",
-    "conditions": [],
-    "causal": [
-      "cause.family",
-      "cause.memory"
-    ],
-    "choices": [
-      {
-        "key": "visit",
-        "label": "ch.nowruz.visit",
-        "band": "low",
-        "effects": [
-          {
-            "target": "rel.family.opinion",
-            "op": "ADD",
-            "value": 4
-          },
-          {
-            "target": "money.wa",
-            "op": "SUBTRACT",
-            "value": 3
-          }
-        ]
-      },
-      {
-        "key": "rest",
-        "label": "ch.nowruz.rest",
-        "band": "low",
-        "effects": [
-          {
-            "target": "stat.energy",
-            "op": "ADD",
-            "value": 5
-          },
-          {
-            "target": "stat.mood",
-            "op": "ADD",
-            "value": 2
-          }
-        ]
-      }
+   }
+  ]
+ },
+ {
+  "id": "career.burnout",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 25,
+  "ageTo": 45,
+  "priority": 0,
+  "weight": 40,
+  "title": "ev.career.burnout.title",
+  "body": "ev.career.burnout.body",
+  "preview": "ev.career.burnout.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.health",
+   "cause.mood"
+  ],
+  "choices": [
+   {
+    "key": "rest",
+    "label": "ch.career.burnout.rest",
+    "band": "high",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 20
+     },
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 8
+     },
+     {
+      "target": "stat.energy",
+      "op": "ADD",
+      "value": 5
+     }
     ]
-  },
-  {
-    "id": "health.check",
-    "version": 1,
-    "pack": "core",
-    "ageFrom": 35,
-    "ageTo": 100,
-    "priority": 0,
-    "weight": 50,
-    "title": "ev.health.title",
-    "body": "ev.health.body",
-    "preview": "ev.health.preview",
-    "maturity": [],
-    "calendar": null,
-    "conditions": [
-      {
-        "quality": "stat.health",
-        "maximum": 75
-      }
-    ],
-    "causal": [
-      "cause.health",
-      "cause.money"
-    ],
-    "choices": [
-      {
-        "key": "care",
-        "label": "ch.health.care",
-        "band": "medium",
-        "effects": [
-          {
-            "target": "stat.health",
-            "op": "ADD",
-            "value": 8
-          },
-          {
-            "target": "money.wa",
-            "op": "SUBTRACT",
-            "value": 10
-          }
-        ]
-      },
-      {
-        "key": "wait",
-        "label": "ch.health.wait",
-        "band": "high",
-        "effects": [
-          {
-            "target": "money.wa",
-            "op": "ADD",
-            "value": 4
-          },
-          {
-            "target": "stat.health",
-            "op": "SUBTRACT",
-            "value": 4
-          }
-        ]
-      }
+   },
+   {
+    "key": "push",
+    "label": "ch.career.burnout.push",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.energy",
+      "op": "SUBTRACT",
+      "value": 5
+     },
+     {
+      "target": "stat.mood",
+      "op": "SUBTRACT",
+      "value": 3
+     }
     ]
-  },
-  {
-    "id": "midlife.choice",
-    "version": 1,
-    "pack": "core",
-    "ageFrom": 40,
-    "ageTo": 64,
-    "priority": 0,
-    "weight": 65,
-    "title": "ev.midlife.title",
-    "body": "ev.midlife.body",
-    "preview": "ev.midlife.preview",
-    "maturity": [],
-    "calendar": null,
-    "conditions": [],
-    "causal": [
-      "cause.mood",
-      "cause.courage"
-    ],
-    "choices": [
-      {
-        "key": "change",
-        "label": "ch.midlife.change",
-        "band": "high",
-        "effects": [
-          {
-            "target": "stat.mood",
-            "op": "ADD",
-            "value": 7
-          },
-          {
-            "target": "money.wa",
-            "op": "SUBTRACT",
-            "value": 15
-          }
-        ]
-      },
-      {
-        "key": "keep",
-        "label": "ch.midlife.keep",
-        "band": "low",
-        "effects": [
-          {
-            "target": "money.wa",
-            "op": "ADD",
-            "value": 10
-          },
-          {
-            "target": "stat.mood",
-            "op": "ADD",
-            "value": 1
-          }
-        ]
-      }
+   }
+  ]
+ },
+ {
+  "id": "health.teeth",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 20,
+  "ageTo": 60,
+  "priority": 0,
+  "weight": 45,
+  "title": "ev.health.teeth.title",
+  "body": "ev.health.teeth.body",
+  "preview": "ev.health.teeth.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.money",
+   "cause.health"
+  ],
+  "choices": [
+   {
+    "key": "dentist",
+    "label": "ch.health.teeth.dentist",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 18
+     },
+     {
+      "target": "stat.health",
+      "op": "ADD",
+      "value": 4
+     }
     ]
-  },
-  {
-    "id": "retirement.plan",
-    "version": 1,
-    "pack": "core",
-    "ageFrom": 60,
-    "ageTo": 79,
-    "priority": 0,
-    "weight": 55,
-    "title": "ev.retirement.title",
-    "body": "ev.retirement.body",
-    "preview": "ev.retirement.preview",
-    "maturity": [],
-    "calendar": null,
-    "conditions": [],
-    "causal": [
-      "cause.health",
-      "cause.family_opinion"
-    ],
-    "choices": [
-      {
-        "key": "retire",
-        "label": "ch.retirement.retire",
-        "band": "low",
-        "effects": [
-          {
-            "target": "stat.energy",
-            "op": "ADD",
-            "value": 6
-          },
-          {
-            "target": "stat.mood",
-            "op": "ADD",
-            "value": 3
-          }
-        ]
-      },
-      {
-        "key": "continue",
-        "label": "ch.retirement.continue",
-        "band": "medium",
-        "effects": [
-          {
-            "target": "money.wa",
-            "op": "ADD",
-            "value": 18
-          },
-          {
-            "target": "stat.energy",
-            "op": "SUBTRACT",
-            "value": 5
-          }
-        ]
-      }
+   },
+   {
+    "key": "pill",
+    "label": "ch.health.teeth.pill",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.health",
+      "op": "SUBTRACT",
+      "value": 1
+     },
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 1
+     }
     ]
-  },
-  {
-    "id": "core.quiet.year",
-    "version": 1,
-    "pack": "core",
-    "ageFrom": 0,
-    "ageTo": 100,
-    "priority": 0,
-    "weight": 1,
-    "title": "ev.quiet.title",
-    "body": "ev.quiet.body",
-    "preview": "ev.quiet.preview",
-    "maturity": [],
-    "calendar": null,
-    "conditions": [],
-    "causal": [
-      "cause.time",
-      "cause.choice"
-    ],
-    "choices": [
-      {
-        "key": "keep",
-        "label": "ch.quiet.keep",
-        "band": "low",
-        "effects": [
-          {
-            "target": "stat.mood",
-            "op": "ADD",
-            "value": 1
-          }
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "ch.quiet.notice",
-        "band": "low",
-        "effects": [
-          {
-            "target": "stat.health",
-            "op": "ADD",
-            "value": 1
-          }
-        ]
-      }
+   }
+  ]
+ },
+ {
+  "id": "work.fired",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 25,
+  "ageTo": 55,
+  "priority": 0,
+  "weight": 18,
+  "title": "ev.work.fired.title",
+  "body": "ev.work.fired.body",
+  "preview": "ev.work.fired.preview",
+  "maturity": [
+   "hardship"
+  ],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.opportunity",
+   "cause.age"
+  ],
+  "choices": [
+   {
+    "key": "negotiate",
+    "label": "ch.work.fired.negotiate",
+    "band": "high",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "ADD",
+      "value": 10
+     },
+     {
+      "target": "stat.mood",
+      "op": "SUBTRACT",
+      "value": 5
+     }
     ]
-  }
+   },
+   {
+    "key": "move_on",
+    "label": "ch.work.fired.move_on",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "stat.energy",
+      "op": "SUBTRACT",
+      "value": 5
+     },
+     {
+      "target": "money.wa",
+      "op": "ADD",
+      "value": 5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "parent.death",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 35,
+  "ageTo": 65,
+  "priority": 0,
+  "weight": 12,
+  "title": "ev.parent.death.title",
+  "body": "ev.parent.death.body",
+  "preview": "ev.parent.death.preview",
+  "maturity": [
+   "death",
+   "hardship"
+  ],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.age",
+   "cause.family"
+  ],
+  "choices": [
+   {
+    "key": "ceremony",
+    "label": "ch.parent.death.ceremony",
+    "band": "high",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 12
+     },
+     {
+      "target": "stat.mood",
+      "op": "SUBTRACT",
+      "value": 8
+     },
+     {
+      "target": "rel.family.opinion",
+      "op": "ADD",
+      "value": 4
+     }
+    ]
+   },
+   {
+    "key": "simple",
+    "label": "ch.parent.death.simple",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 4
+     },
+     {
+      "target": "stat.mood",
+      "op": "SUBTRACT",
+      "value": 9
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "family.divorce",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 30,
+  "ageTo": 55,
+  "priority": 0,
+  "weight": 8,
+  "title": "ev.family.divorce.title",
+  "body": "ev.family.divorce.body",
+  "preview": "ev.family.divorce.preview",
+  "maturity": [
+   "divorce",
+   "hardship"
+  ],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.mood",
+   "cause.family_opinion"
+  ],
+  "choices": [
+   {
+    "key": "counsel",
+    "label": "ch.family.divorce.counsel",
+    "band": "high",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 15
+     },
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 4
+     },
+     {
+      "target": "rel.family.opinion",
+      "op": "ADD",
+      "value": 5
+     }
+    ]
+   },
+   {
+    "key": "separate",
+    "label": "ch.family.divorce.separate",
+    "band": "high",
+    "effects": [
+     {
+      "target": "stat.mood",
+      "op": "SUBTRACT",
+      "value": 12
+     },
+     {
+      "target": "rel.family.opinion",
+      "op": "SUBTRACT",
+      "value": 15
+     },
+     {
+      "target": "status.married",
+      "op": "SET",
+      "value": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pension.plan",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 30,
+  "ageTo": 55,
+  "priority": 0,
+  "weight": 30,
+  "title": "ev.pension.plan.title",
+  "body": "ev.pension.plan.body",
+  "preview": "ev.pension.plan.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.money",
+   "cause.health"
+  ],
+  "choices": [
+   {
+    "key": "buy",
+    "label": "ch.pension.plan.buy",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 6
+     },
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "key": "skip",
+    "label": "ch.pension.plan.skip",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.mood",
+      "op": "SUBTRACT",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "house.renovation",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 35,
+  "ageTo": 60,
+  "priority": 0,
+  "weight": 35,
+  "title": "ev.house.renovation.title",
+  "body": "ev.house.renovation.body",
+  "preview": "ev.house.renovation.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.money",
+   "cause.cash"
+  ],
+  "choices": [
+   {
+    "key": "full",
+    "label": "ch.house.renovation.full",
+    "band": "high",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 35
+     },
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 5
+     }
+    ]
+   },
+   {
+    "key": "paint",
+    "label": "ch.house.renovation.paint",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 12
+     },
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "health.chronic",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 55,
+  "ageTo": 90,
+  "priority": 0,
+  "weight": 55,
+  "title": "ev.health.chronic.title",
+  "body": "ev.health.chronic.body",
+  "preview": "ev.health.chronic.preview",
+  "maturity": [
+   "hardship"
+  ],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.health",
+   "cause.age"
+  ],
+  "choices": [
+   {
+    "key": "medicate",
+    "label": "ch.health.chronic.medicate",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 4
+     },
+     {
+      "target": "stat.health",
+      "op": "ADD",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "key": "ignore",
+    "label": "ch.health.chronic.ignore",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.health",
+      "op": "SUBTRACT",
+      "value": 5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "work.consult",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 58,
+  "ageTo": 75,
+  "priority": 0,
+  "weight": 30,
+  "title": "ev.work.consult.title",
+  "body": "ev.work.consult.body",
+  "preview": "ev.work.consult.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.time",
+   "cause.opportunity"
+  ],
+  "choices": [
+   {
+    "key": "advise",
+    "label": "ch.work.consult.advise",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "ADD",
+      "value": 6
+     },
+     {
+      "target": "stat.energy",
+      "op": "SUBTRACT",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "key": "rest",
+    "label": "ch.work.consult.rest",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "legacy.letter",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 60,
+  "ageTo": 95,
+  "priority": 0,
+  "weight": 25,
+  "title": "ev.legacy.letter.title",
+  "body": "ev.legacy.letter.body",
+  "preview": "ev.legacy.letter.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.time",
+   "cause.family"
+  ],
+  "choices": [
+   {
+    "key": "write",
+    "label": "ch.legacy.letter.write",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "rel.family.opinion",
+      "op": "ADD",
+      "value": 5
+     },
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "key": "skip",
+    "label": "ch.legacy.letter.skip",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ambient.nowruz",
+  "version": 1,
+  "pack": "ambient",
+  "ageFrom": 0,
+  "ageTo": 100,
+  "priority": 0,
+  "weight": 30,
+  "title": "ev.ambient.nowruz.title",
+  "body": "ev.ambient.nowruz.body",
+  "preview": "",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [],
+  "choices": [],
+  "audience": "ambient",
+  "ambientEffects": [
+   {
+    "target": "stat.mood",
+    "op": "ADD",
+    "value": 1
+   }
+  ]
+ },
+ {
+  "id": "ambient.yalda",
+  "version": 1,
+  "pack": "ambient",
+  "ageFrom": 0,
+  "ageTo": 100,
+  "priority": 0,
+  "weight": 18,
+  "title": "ev.ambient.yalda.title",
+  "body": "ev.ambient.yalda.body",
+  "preview": "",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [],
+  "choices": [],
+  "audience": "ambient",
+  "ambientEffects": [
+   {
+    "target": "stat.mood",
+    "op": "ADD",
+    "value": 1
+   }
+  ]
+ },
+ {
+  "id": "ambient.mehr",
+  "version": 1,
+  "pack": "ambient",
+  "ageFrom": 7,
+  "ageTo": 18,
+  "priority": 0,
+  "weight": 22,
+  "title": "ev.ambient.mehr.title",
+  "body": "ev.ambient.mehr.body",
+  "preview": "",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [],
+  "choices": [],
+  "audience": "ambient",
+  "ambientEffects": [
+   {
+    "target": "stat.education_capital",
+    "op": "ADD",
+    "value": 1
+   }
+  ]
+ },
+ {
+  "id": "ambient.rain",
+  "version": 1,
+  "pack": "ambient",
+  "ageFrom": 0,
+  "ageTo": 100,
+  "priority": 0,
+  "weight": 20,
+  "title": "ev.ambient.rain.title",
+  "body": "ev.ambient.rain.body",
+  "preview": "",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [],
+  "choices": [],
+  "audience": "ambient",
+  "ambientEffects": [
+   {
+    "target": "stat.mood",
+    "op": "ADD",
+    "value": 2
+   }
+  ]
+ },
+ {
+  "id": "ambient.inversion",
+  "version": 1,
+  "pack": "ambient",
+  "ageFrom": 0,
+  "ageTo": 100,
+  "priority": 0,
+  "weight": 16,
+  "title": "ev.ambient.inversion.title",
+  "body": "ev.ambient.inversion.body",
+  "preview": "",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [],
+  "choices": [],
+  "audience": "ambient",
+  "ambientEffects": [
+   {
+    "target": "stat.mood",
+    "op": "SUBTRACT",
+    "value": 1
+   },
+   {
+    "target": "stat.health",
+    "op": "SUBTRACT",
+    "value": 1
+   }
+  ]
+ },
+ {
+  "id": "ambient.blackout",
+  "version": 1,
+  "pack": "ambient",
+  "ageFrom": 0,
+  "ageTo": 100,
+  "priority": 0,
+  "weight": 14,
+  "title": "ev.ambient.blackout.title",
+  "body": "ev.ambient.blackout.body",
+  "preview": "",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [],
+  "choices": [],
+  "audience": "ambient",
+  "ambientEffects": [
+   {
+    "target": "stat.mood",
+    "op": "SUBTRACT",
+    "value": 1
+   }
+  ]
+ },
+ {
+  "id": "ambient.prices",
+  "version": 1,
+  "pack": "ambient",
+  "ageFrom": 18,
+  "ageTo": 100,
+  "priority": 0,
+  "weight": 22,
+  "title": "ev.ambient.prices.title",
+  "body": "ev.ambient.prices.body",
+  "preview": "",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [],
+  "choices": [],
+  "audience": "ambient",
+  "ambientEffects": [
+   {
+    "target": "stat.mood",
+    "op": "SUBTRACT",
+    "value": 1
+   }
+  ]
+ },
+ {
+  "id": "ambient.traffic",
+  "version": 1,
+  "pack": "ambient",
+  "ageFrom": 18,
+  "ageTo": 100,
+  "priority": 0,
+  "weight": 18,
+  "title": "ev.ambient.traffic.title",
+  "body": "ev.ambient.traffic.body",
+  "preview": "",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [],
+  "choices": [],
+  "audience": "ambient",
+  "ambientEffects": [
+   {
+    "target": "stat.mood",
+    "op": "SUBTRACT",
+    "value": 1
+   }
+  ]
+ },
+ {
+  "id": "ambient.exercise",
+  "version": 1,
+  "pack": "ambient",
+  "ageFrom": 18,
+  "ageTo": 100,
+  "priority": 0,
+  "weight": 12,
+  "title": "ev.ambient.exercise.title",
+  "body": "ev.ambient.exercise.body",
+  "preview": "",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [],
+  "choices": [],
+  "audience": "ambient",
+  "ambientEffects": [
+   {
+    "target": "stat.energy",
+    "op": "ADD",
+    "value": 1
+   }
+  ]
+ },
+ {
+  "id": "ambient.library",
+  "version": 1,
+  "pack": "ambient",
+  "ageFrom": 7,
+  "ageTo": 30,
+  "priority": 0,
+  "weight": 12,
+  "title": "ev.ambient.library.title",
+  "body": "ev.ambient.library.body",
+  "preview": "",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [],
+  "choices": [],
+  "audience": "ambient",
+  "ambientEffects": [
+   {
+    "target": "stat.intelligence",
+    "op": "ADD",
+    "value": 1
+   }
+  ]
+ },
+ {
+  "id": "edu.report_card",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 8,
+  "ageTo": 13,
+  "priority": 0,
+  "weight": 50,
+  "title": "ev.edu.report_card.title",
+  "body": "ev.edu.report_card.body",
+  "preview": "ev.edu.report_card.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.school_quality",
+   "cause.preparation"
+  ],
+  "choices": [
+   {
+    "key": "weak",
+    "label": "ch.edu.report_card.weak",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "stat.education_capital",
+      "op": "ADD",
+      "value": 3
+     },
+     {
+      "target": "stat.mood",
+      "op": "SUBTRACT",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "key": "strong",
+    "label": "ch.edu.report_card.strong",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.education_capital",
+      "op": "ADD",
+      "value": 2
+     },
+     {
+      "target": "stat.intelligence",
+      "op": "ADD",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "social.feed",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 12,
+  "ageTo": 22,
+  "priority": 0,
+  "weight": 50,
+  "title": "ev.social.feed.title",
+  "body": "ev.social.feed.body",
+  "preview": "ev.social.feed.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.mood",
+   "cause.age"
+  ],
+  "choices": [
+   {
+    "key": "limit",
+    "label": "ch.social.feed.limit",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "stat.education_capital",
+      "op": "ADD",
+      "value": 2
+     },
+     {
+      "target": "stat.mood",
+      "op": "SUBTRACT",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "key": "join",
+    "label": "ch.social.feed.join",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 3
+     },
+     {
+      "target": "stat.energy",
+      "op": "SUBTRACT",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "career.civil_service",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 20,
+  "ageTo": 34,
+  "priority": 0,
+  "weight": 30,
+  "title": "ev.career.civil_service.title",
+  "body": "ev.career.civil_service.body",
+  "preview": "ev.career.civil_service.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.preparation",
+   "cause.opportunity"
+  ],
+  "choices": [
+   {
+    "key": "prepare",
+    "label": "ch.career.civil_service.prepare",
+    "band": "high",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 5
+     },
+     {
+      "target": "stat.education_capital",
+      "op": "ADD",
+      "value": 4
+     }
+    ]
+   },
+   {
+    "key": "private",
+    "label": "ch.career.civil_service.private",
+    "band": "medium",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "ADD",
+      "value": 4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "relationship.proposal",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 22,
+  "ageTo": 35,
+  "priority": 0,
+  "weight": 25,
+  "title": "ev.relationship.proposal.title",
+  "body": "ev.relationship.proposal.body",
+  "preview": "ev.relationship.proposal.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [
+   {
+    "quality": "rel.family.opinion",
+    "minimum": -10
+   },
+   {
+    "quality": "status.married",
+    "maximum": 0
+   }
+  ],
+  "causal": [
+   "cause.family_opinion",
+   "cause.family"
+  ],
+  "choices": [
+   {
+    "key": "accept",
+    "label": "ch.relationship.proposal.accept",
+    "band": "high",
+    "effects": [
+     {
+      "target": "status.married",
+      "op": "SET",
+      "value": 1
+     },
+     {
+      "target": "rel.family.opinion",
+      "op": "ADD",
+      "value": 6
+     },
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "key": "decline",
+    "label": "ch.relationship.proposal.decline",
+    "band": "low",
+    "effects": [
+     {
+      "target": "rel.family.opinion",
+      "op": "SUBTRACT",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "health.walk",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 50,
+  "ageTo": 70,
+  "priority": 0,
+  "weight": 30,
+  "title": "ev.health.walk.title",
+  "body": "ev.health.walk.body",
+  "preview": "ev.health.walk.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.health",
+   "cause.time"
+  ],
+  "choices": [
+   {
+    "key": "walk",
+    "label": "ch.health.walk.walk",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.health",
+      "op": "ADD",
+      "value": 3
+     },
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "key": "rest",
+    "label": "ch.health.walk.rest",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.energy",
+      "op": "ADD",
+      "value": 1
+     },
+     {
+      "target": "stat.health",
+      "op": "SUBTRACT",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "family.mother_food",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 0,
+  "ageTo": 90,
+  "priority": 0,
+  "weight": 20,
+  "title": "ev.family.mother_food.title",
+  "body": "ev.family.mother_food.body",
+  "preview": "ev.family.mother_food.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.family",
+   "cause.memory"
+  ],
+  "choices": [
+   {
+    "key": "visit",
+    "label": "ch.family.mother_food.visit",
+    "band": "low",
+    "effects": [
+     {
+      "target": "rel.family.opinion",
+      "op": "ADD",
+      "value": 4
+     },
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "key": "home",
+    "label": "ch.family.mother_food.home",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "retirement.garden",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 60,
+  "ageTo": 85,
+  "priority": 0,
+  "weight": 28,
+  "title": "ev.retirement.garden.title",
+  "body": "ev.retirement.garden.body",
+  "preview": "ev.retirement.garden.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.time",
+   "cause.age"
+  ],
+  "choices": [
+   {
+    "key": "plant",
+    "label": "ch.retirement.garden.plant",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.mood",
+      "op": "ADD",
+      "value": 3
+     },
+     {
+      "target": "stat.energy",
+      "op": "ADD",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "key": "skip",
+    "label": "ch.retirement.garden.skip",
+    "band": "low",
+    "effects": [
+     {
+      "target": "stat.mood",
+      "op": "SUBTRACT",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "money.saving",
+  "version": 1,
+  "pack": "core",
+  "ageFrom": 18,
+  "ageTo": 55,
+  "priority": 0,
+  "weight": 40,
+  "title": "ev.money.saving.title",
+  "body": "ev.money.saving.body",
+  "preview": "ev.money.saving.preview",
+  "maturity": [],
+  "calendar": null,
+  "conditions": [],
+  "causal": [
+   "cause.money",
+   "cause.cash"
+  ],
+  "choices": [
+   {
+    "key": "track",
+    "label": "ch.money.saving.track",
+    "band": "low",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "ADD",
+      "value": 6
+     },
+     {
+      "target": "stat.mood",
+      "op": "SUBTRACT",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "key": "ignore",
+    "label": "ch.money.saving.ignore",
+    "band": "low",
+    "effects": [
+     {
+      "target": "money.wa",
+      "op": "SUBTRACT",
+      "value": 3
+     }
+    ]
+   }
+  ]
+ }
 ]
