@@ -1,6 +1,7 @@
 package ir.ananas.engine
 
 import ir.ananas.model.*
+import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
@@ -124,6 +125,46 @@ class SimulationEngineTest {
             if (result.traceFactorKeys.firstOrNull() == "preparation") successful++
         }
         assertTrue(successful in 190..270, "expected seeded admission share near 46%, got $successful/500")
+    }
+
+    private fun authoredKonkurBranchPermille(): List<OutcomeBranch> {
+        // Gradle runs JVM tests from the module directory; keep a root fallback for IDE runners.
+        val root = File(System.getProperty("user.dir")).let { dir -> if (File(dir, "settings.gradle.kts").exists()) dir else dir.parentFile.parentFile }
+        val events = root.resolve("app/src/main/assets/content/events.json").readText()
+        val start = events.indexOf("\"id\": \"edu.konkur.result\"").takeIf { it >= 0 } ?: error("edu.konkur.result missing from the authored pack")
+        val end = Regex("\"id\":").find(events, start + 1)?.range?.first ?: events.length
+        val block = events.substring(start, end)
+        val permille = Regex("\"permille\":\s*(\d+),").findAll(block).map { it.groupValues[1].toInt() }.toList()
+        require(permille.size == 4) { "edu.konkur.result must have four authored branches" }
+        return permille.mapIndexed { index, permille ->
+            OutcomeBranch(permille, listOf(Effect(Quality.KONKUR_TIER, EffectOp.SET, index + 1)), listOf("authored", "content"))
+        }
+    }
+
+    @Test fun konkurAuthoredBranchesProduceAtLeastFortyThreePercentAdmissionAcross1000Lives() {
+        val branched = school.copy(
+            id = "edu.konkur.result", ageFrom = 18, ageTo = 18,
+            choices = listOf(
+                GameChoice(
+                    "continue", "continue", emptyList(),
+                    outcome = OutcomeTable(
+                        chancePermille = 0, successEffects = emptyList(), failureEffects = emptyList(),
+                        successFactorKeys = emptyList(), failureFactorKeys = emptyList(),
+                        stream = RngStream.KONKUR, branches = authoredKonkurBranchPermille(),
+                    ),
+                ),
+                GameChoice("work", "work", emptyList()),
+            ),
+        )
+        val engine = SimulationEngine(listOf(quiet, branched))
+        val template = state().copy(age = 18, currentYear = 1416)
+        var admitted = 0
+        repeat(1_000) { seed ->
+            val current = template.copy(rngSalt = "konkur-authored-$seed")
+            val (after, _) = engine.resolveChoice(current, engine.beginYear(current), "continue")
+            if ((after.qualities[Quality.KONKUR_TIER] ?: 4) in 1..3) admitted++
+        }
+        assertTrue(admitted in 430..490, "authored Konkur distribution must admit 43-49% across 1000 salts, got $admitted/1000")
     }
 
     @Test fun passYearAdvancesTheCalendarWithoutConsumingCooldown() {
