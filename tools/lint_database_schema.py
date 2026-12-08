@@ -33,7 +33,7 @@ def seed_save(connection: sqlite3.Connection, save_id: str, name: str) -> None:
         (save_id, "01" * 32),
     )
     connection.execute(
-        "INSERT INTO character VALUES(1, ?, 'FEMALE', 'TEHRAN', 'MIDDLE', 'CURIOUS', 1398, 1, 1, NULL, NULL, 7, 3)",
+        "INSERT INTO character VALUES(1, ?, 'FEMALE', 'TEHRAN', 'MIDDLE', 'CURIOUS', 1398, 1, 1, NULL, NULL, 7, 3, 'پسوند')",
         (name,),
     )
     connection.execute("INSERT INTO qualities VALUES('stat.health', 80, 'stat')")
@@ -85,7 +85,7 @@ def main() -> int:
             "SELECT year, era_id, inflation, unemployment, rent_pressure, school_quality, "
             "health_access, family_norms, road_risk, opportunity FROM world_state WHERE id=1"
         ).fetchone()
-        if world != (1404, "e5", 0, 0, 0, 50, 50, 50, 10, 50):
+        if world != (1405, "e5", 0, 0, 0, 50, 50, 50, 10, 50):
             raise SystemExit(f"Unexpected initial world state: {world}")
         if live.execute("PRAGMA quick_check").fetchone() != ("ok",):
             raise SystemExit("SQLite integrity check failed")
