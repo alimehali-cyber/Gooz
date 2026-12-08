@@ -44,7 +44,7 @@ python3 tools/lint_database_schema.py
 
 Other local build variants are `assembleBazaarDebug` and `assembleMyketDebug`. They currently use the same SDK-free implementation and do **not** contain Poolakey, Myket IAB, Tapsell, or Adivery.
 
-A GitHub Actions workflow (`.github/workflows/ananas-android-apk.yml`) runs the offline gates, JVM tests, and `assembleFossDebug` on pushes to `arena/c8d27ea0-gooz` and via manual dispatch, and uploads the debug APK as an artifact. It has **not yet run for this revision**, so its result is unverified.
+A GitHub Actions workflow (`.github/workflows/ananas-android-apk.yml`) runs the offline gates, JVM tests, and `assembleFossDebug` on pushes to `arena/c8d27ea0-gooz` and via manual dispatch, and uploads the debug APK as an artifact. CI run `48026968303` (commit `389ae33`, 2026-12-07) passed those steps and produced `ananas-foss-debug-apk` (1,210,130 bytes, SHA-256 `8f8cd86f3057242c8355a6de98a156b863ac2128116e9780b858b35292cb6232`). This validates only the FOSS debug build; it is not a release, device, or store verification.
 
 ### Release builds
 

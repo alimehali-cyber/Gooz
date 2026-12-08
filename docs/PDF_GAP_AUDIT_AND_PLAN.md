@@ -12,7 +12,7 @@ This document is an audit, not a completion claim. It supersedes nothing in `doc
 
 ## 0. Executive summary
 
-**The repository is a credible, honest vertical slice of the suite — not an implementation of it.** Rough content scale: 62 of 820 targeted events (7.6%), 301 of an estimated 6,000+ required Persian strings, a deterministic engine and linters that genuinely pass, a persistence layer close to the spec, and zero release engineering. Nothing has ever been compiled in this working tree; the single CI workflow has never run; no APK has been produced; the four pre-launch blockers named by the suite (store policy, licensing scope, life-table calibration, a second writer) are all open.
+**The repository is a credible, honest vertical slice of the suite — not an implementation of it.** Rough content scale: 62 of 820 targeted events (7.6%), 301 of an estimated 6,000+ required Persian strings, a deterministic engine and linters that genuinely pass, a persistence layer close to the spec, and zero release engineering. At the audit snapshot it had never compiled and CI had never run; Phase 0 later observed CI run `48026968303` green and produced a FOSS debug APK artifact. The four pre-launch blockers named by the suite (store policy, licensing scope, life-table calibration, a second writer) remain open.
 
 What is genuinely good: the six-module layout, the pure-JVM deterministic engine, named RNG streams, authored causal factors with multi-branch Konkur outcomes, the ambient calendar pass, the hand-written SQLite/WAL layer with a twelve-table layout mirroring T02, the backup/restore path with integrity checks, the family-mode switch enforced at load time, linters that enforce the 480-character year budget and Persian-digit/zero-emoji rules, and the repo's habit of labelling estimates instead of fabricating numbers. The suite's hardest constraints (L1, L2, L5, L6) are structurally honoured in the code that exists.
 
@@ -20,8 +20,8 @@ What is missing, in size order:
 
 1. **Content volume and quality machinery (C01/C02/T04).** 62 events vs 700 primary + 120 ambient launch scope; ambient events carry no `calendar_tag`; no reachability solver, no duplicate-similarity gate, no silent-year measurement; no independent Persian proofread; no writer pipeline (YAML/binary or a formally accepted JSON deviation).
 2. **Release engineering (T09/S04/V05).** No SDKs, no store listings, no ESRA filing, no signing, no rollout plan, no legal read. Flavors are identical placeholders.
-3. **Verification infrastructure (T10/T05/D10).** ~16 test methods vs the suite's ~400 unit tests + 200 golden seeds + device matrix + 12 manual charters + failure injection. All five performance spikes unrun. No device has ever been attached to this code.
-4. **Simulation conformance (D02/D03/D05/D06/D10).** Economy subtracts no expenses at all; the rent ratchet and unemployment dial are write-only; era dials e1–e4 do not exist; the Konkur table in the authored pack sums to 38% admission, not the calibrated 46%; trait modifiers, ±12/year stat caps, once-per-life events and per-event cooldowns are absent; marriage/divorce/fertility mechanics (R04) and children-as-persistent-NPCs (DEC-R04-04) do not exist; achievements table is never written.
+3. **Verification infrastructure (T10/T05/D10).** ~18 JVM test methods vs the suite's ~400 unit tests + 200 golden seeds + device matrix + 12 manual charters + failure injection. All five performance spikes unrun. No device has ever been attached to this code.
+4. **Simulation conformance (D02/D03/D05/D06/D10).** Economy subtracts no expenses at all; the rent ratchet and unemployment dial are write-only; era dials e1–e4 do not exist; the Konkur authored branch now encodes 46.0% admission, but the broader simulation conformance work remains open; trait modifiers, ±12/year stat caps, once-per-life events and per-event cooldowns are absent; marriage/divorce/fertility mechanics (R04) and children-as-persistent-NPCs (DEC-R04-04) do not exist; achievements table is never written.
 5. **Onboarding and telemetry closure (D08/T07/V04).** No age gate (S04-B3), no session-two opt-in sheet, no local event store, six of nine whitelisted telemetry events are never emitted and `record()` discards everything.
 
 The plan in §4 walks from a truthful baseline to a shippable build across nine phases, then a post-launch phase. Every gap found in the audit (G-001…G-090, §2–§3) is assigned to exactly one phase. Phase 0 can start immediately; content production (Phase 5) is the schedule's critical path and should be staffed in parallel from week 1; the release phase cannot finish before the four V05 launch blockers close.
@@ -35,7 +35,7 @@ Read-this-first caveat: **no number in this document or in the repo is "done" un
 1. Read all 166 PDF pages, including front matter (L1–L6, V05's four blockers), strategy (S01–S04), research (R01–R05), design (D01–D10), technical (T01–T10), content (C01–C02), verification records (V01–V05) and the appendix (suite plan + project memory).
 2. Read the repository exhaustively: build files, CI workflow, all five core modules, the app module (`MainActivity.kt` ~1,150 lines, `GameContent.kt`, `OfflinePorts.kt`, `SquircleDrawable.kt`), assets (`events.json`, `strings-fa.json`, `names-fa.json`), persistence, linters, tests, docs.
 3. Cross-checked the suite's own verification pieces (V03: 5 corrections; V04: 6 corrections incl. the INTERNET-permission conflict and the rewarded-reroll reward; V05: readiness verdict) — these remain binding and are carried into the plan.
-4. Counted what exists: 62 events (52 primary + 10 ambient), 301 Persian strings, 72 name-table entries (24/24/24), 177 UI strings, ~16 JVM test methods across 2 test files, 0 compiled artifacts, 1 CI run (never executed), 0 devices measured.
+4. Counted what exists: 62 events (52 primary + 10 ambient), 301 Persian strings, 72 name-table entries (24/24/24), 177 UI strings, ~18 JVM test methods across 2 test files at the Phase 0 checkpoint, an observed green FOSS-debug CI run and APK artifact at `389ae33`, and 0 devices measured.
 
 ---
 
@@ -115,8 +115,8 @@ Binding outputs: reference device matrix (T05), store order Bazaar→Myket (T09)
 
 | Requirement | Reality | Status |
 |---|---|---|
-| 1405: 1,070,241 applicants; ~46% admitted; 60/40 record/exam; tier split 8/25/67→mass | `edu.konkur.result` implements 4-branch outcomes on a dedicated `KONKUR` stream ✓, school-record/exam effects ✓ — **but authored permille are 80/170/130/620 = 38.0% admission**, violating D10's 43–49% gate and the ±3-point CI rule. The known fix (170→250, 620→540) was identified and never applied. | **Broken** → G-009 |
-| IMPORTATION_MAP claims "≈46% verified at 239/500" | The 239/500 refers to a **synthetic test fixture** (`chancePermille = 460` in a unit test), not the authored pack — the claim is misleading and must be corrected | **Broken docs** → G-080 |
+| 1405: 1,070,241 applicants; ~46% admitted; 60/40 record/exam; tier split 8/25/67→mass | `edu.konkur.result` implements 4-branch outcomes on a dedicated `KONKUR` stream ✓, school-record/exam effects ✓. Phase 0 changed the authored permille to 80/250/130/540 (46.0% admission) and added the content gate plus an authored-pack 1,000-salt engine test. | **Fixed (authored distribution + gates); simulation calibration remains open** → G-009, G-065 |
+| IMPORTATION_MAP claims "≈46% verified at 239/500" | The 239/500 refers to a **synthetic test fixture** (`chancePermille = 460` in a unit test), not the authored pack. Phase 0 corrected the claim and added an authored-pack 1,000-salt gate | **Fixed docs** → G-080 |
 | Capacity mix Payam Noor 34 / day 30 / nonprofit 24 | Not represented (design input for tier-3 mass behaviour; low priority, note only) | Noted → Phase 5 content |
 
 ### 2.8 R04 — Family, marriage, relationship norms
@@ -286,7 +286,7 @@ Binding outputs: reference device matrix (T05), store order Bazaar→Myket (T09)
 | Requirement | Reality | Status |
 |---|---|---|
 | Ten ordered stages with published budgets (~93 ms); engine returns keys+ints, never strings | Stage order loosely followed; **no instrumentation, no budgets, no `tick_ms` anywhere** (`tick_ms_bucket` hardcoded 0 in telemetry) | **Partial** → G-013, Phase 1 |
-| RNG: SplitMix64 over (salt, life, year, domain, event); **every draw names a stream; unstreamed draw doesn't compile**; integer-only maths | `DeterministicRng` = FNV-1a(salt) ⊕ mix(life,year,stream,eventId) with custom mixer — **not SplitMix64**; streams enforced by constructor discipline, not by type system (no compile-time ban on ad-hoc `Random`); integers only ✓ | **Partial (algorithm differs from contract)** → G-011/Phase 1 decision (adopt SplitMix64-compatible or formally amend T03/V05 claims) |
+| RNG: SplitMix64 over (salt, life, year, domain, event); **every draw names a stream; unstreamed draw doesn't compile**; integer-only maths | Phase 0 rewrote the generator to a SplitMix64-family core (FNV-1a string hashing + SplitMix64 mixing), kept named streams and integer-only maths, and pinned a reference vector; type-level enforcement of unstreamed draws is still open | **Core algorithm fixed; type system remains open** → G-011 residual, Phase 1/8 |
 | Bucketed index by age×sex×calendar; alias or cumulative pick; priority pass (school, Konkur, draft, marriage eligibility, NPC-death reaction, retirement); ≤1 priority; ambient pass ≤2 from separate stream | Age bucket ✓; sex/calendar ✗; priority: max-priority event wins ✓ (gate-ish) but no ordered gate list; ambient ≤1 (PDF wants up to 2 — OQ-T03-02); no pack multiplier; no age curve | **Partial** → G-006, G-012 |
 | NPC lazy catch-up capped at 5 iterations | Absent (non-closest NPCs never update — a silent inconsistency: their health would freeze forever) | **Missing** → G-027 |
 | Economy tick: income×modifiers; expenses; cash×(1−inflation) integer | Cash decay ✓; expense subtraction ✗; modifiers ✗ | **Missing** → G-018 |
@@ -305,7 +305,7 @@ Binding outputs: reference device matrix (T05), store order Bazaar→Myket (T09)
 | Duplicate detection: trigram Jaccard; 0.82 warn / 0.92 error unless whitelisted | Absent | **Missing** → G-064 |
 | Dead-weight report; silent-year report <2% | Absent | **Missing** → G-064 |
 | Headless `ananas simulate` / `ananas play --seed N` on JVM | Absent (engine is JVM-clean → feasible in Phase 5) | **Missing** → Phase 5 |
-| CI green = lint + compiler determinism double-run + reachability + similarity + 1,000-life golden + D10 balance report | Green = 2 python lints only | **Missing** → Phase 8 |
+| CI green = lint + compiler determinism double-run + reachability + similarity + 1,000-life golden + D10 balance report | Current CI = the 2 python gates, JVM tests and FOSS debug assemble; it is not the expanded Phase 8 gate set | **Partial; expanded gates missing** → Phase 8 |
 
 ### 2.24 T05 — Performance spikes
 
@@ -352,7 +352,7 @@ All of it is open: no Poolakey/Myket IAB behind a `BillingPort`; no Tapsell/Adiv
 
 ### 2.29 T10 — QA and test plan
 
-~16 test methods vs pyramid target ~400 unit; determinism 200 golden seeds (JVM + device) — absent; 60 integration tests — absent (Room-less manual DB layer untestable off-device without Robolectric; instrumented tests absent); 25 on-device tests — absent; 12 manual charters — absent; device matrix (REF-LOW-3 API 24/30, REF-LOW-1 API 13/14, REF-MID-1, API-24 emulator, 800 dp tablet) — absent; failure injection suite — absent; release gates 1–8 — unmet (nothing on this list is close). **Missing → G-061, G-062, G-067, G-068, Phase 8.**
+~18 test methods vs pyramid target ~400 unit; determinism 200 golden seeds (JVM + device) — absent; 60 integration tests — absent (Room-less manual DB layer untestable off-device without Robolectric; instrumented tests absent); 25 on-device tests — absent; 12 manual charters — absent; device matrix (REF-LOW-3 API 24/30, REF-LOW-1 API 13/14, REF-MID-1, API-24 emulator, 800 dp tablet) — absent; failure injection suite — absent; release gates 1–8 — unmet (nothing on this list is close). **Missing → G-061, G-062, G-067, G-068, Phase 8.**
 
 ### 2.30 C01 — Content production plan
 
@@ -382,11 +382,11 @@ Standing protocol R-1…R-14 (checklist → search log → facts register with c
 | G-004 | No glossary file; ten writers would produce ten texts | Phase 5 (start with the S03/D09 seed list; reviewer owns it) |
 | G-005 | Event distribution skewed to ages 0–19; ≈12 primary events cover ages 30–90; C02 split unmet; singleness path (R04-B4) broken | Phase 5 |
 | G-006 | Ambient events carry no `calendar_tag`; engine ignores calendar entirely; no Mehr/Nowruz/Yalda gating; ambient weight firing not calendar-aware; max 1 ambient (PDF: ≤2) | Phase 1 (mechanics) + Phase 5 (content) |
-| G-007 | Five orphan `middle_exam` strings in `strings-fa.json` with no matching event | Phase 0 |
+| G-007 | The five `middle_exam` strings are not orphans: live `edu.middle.exam` uses them. Phase 0 restored them after a false-positive delete; audit note corrected | **Fixed (false positive)** → Phase 0 |
 | G-008 | No Persian proofread by a second native writer (T10-H/C01-F) | Phase 8 |
-| G-009 | **Konkur miscalibration: authored permille 80/170/130/620 = 38.0% admission; D10/R03 require 46% (43–49% tolerance). Fix identified: 170→250, 620→540** | Phase 0 |
+| G-009 | **Fixed in Phase 0**: authored permille are 80/250/130/540 = 46.0% admission; `tools/lint_content.py` enforces 430–490 permille, and a 1,000-salt engine test reads the shipped pack | **Fixed** → Phase 0 |
 | G-010 | No per-event `cooldown_years`; no `once_per_life` flag; engine hardcodes 5-year cooldown | Phase 1 |
-| G-011 | Weights are flat integers; no age curves / state multipliers / pack multipliers; causal factor `kind` untyped; no compile-time RNG-stream enforcement (SplitMix64 contract unimplemented — FNV+mix custom PRNG instead) | Phase 1 (formula + types) — and a docs decision: adopt SplitMix64-compatible rewrite **or** formally amend T03/V05 claims (recommended: rewrite to a SplitMix64-equivalent core in Phase 1; the name/contract matters for the 200-golden-seed guarantee) |
+| G-011 | Weight formula and factor typing remain open; the SplitMix64 contract mismatch was **fixed in Phase 0** (FNV-1a string hashing + SplitMix64 mixing is in the engine and reference-tested). Compile-time enforcement of named streams remains open | Phase 1 (formula + types); SplitMix64-compatible rewrite completed in Phase 0 |
 | G-012 | Selection bucketed by age only (no sex/calendar buckets); no compiled pack index; priority gate list not ordered per T03-C; ambient ≤1 | Phase 1 |
 | G-013 | `core.quiet.year` single fallback (PDF: ~40 generic-year pool); silent-year rate never measured (<2% CI gate absent) | Phase 1 + Phase 5 |
 | G-014 | No stat decay curves (health −0.5/yr after 30, −1.5/yr after 50; education −2/yr idle; mood drift-to-50; intelligence/education soft caps) and no +12/year growth cap, no ≤3 stats per choice | Phase 1 |
@@ -437,8 +437,8 @@ Standing protocol R-1…R-14 (checklist → search log → facts register with c
 | G-059 | Size unverified: ≤25 MB universal APK, ≤60 MB footprint, no asset >2 MB; fonts not subsetted (likely 3–4 MB savings available) | Phase 7 (T05-S4) |
 | G-060 | INTERNET permission: SDKs may force it; if so, amend T06 claim honestly in README/listing («no network use by the game itself; permission exists solely for ads/billing SDKs; play identical with it revoked») | Phase 7 |
 | G-061 | No golden-master suite: 200 seeds, SHA-256 of concatenated YearResult payloads, run JVM + on-device per release | Phase 8 |
-| G-062 | ~16 test methods vs ~400 target; missing purchase/ad_shown/error telemetry events; missing first_choice_made/session_end/app_open emissions | Phase 6 (add instrumentation) + Phase 8 (test count via new modules in Phases 1–3) |
-| G-063 | **Nothing compiled; CI never run; APK unverified** — the single most important honesty gap in the repo | Phase 0 |
+| G-062 | ~18 test methods vs ~400 target; missing purchase/ad_shown/error telemetry events; missing first_choice_made/session_end/app_open emissions | Phase 6 (add instrumentation) + Phase 8 (test count via new modules in Phases 1–3) |
+| G-063 | **Fixed in Phase 0**: CI run `48026968303` green for `389ae33`; FOSS debug APK artifact produced. Release build, physical devices and stores remain unverified | Phase 0 evidence; later verification → Phases 7–8 |
 | G-064 | Reachability solver; trigram-Jaccard similarity (0.82 warn / 0.92 error); silent-year <2% report; dead-weight report | Phase 5 |
 | G-065 | 10,000-life balance report in CI: median death age 68–74; Konkur 43–49%; married-by-35 ≈60–70%; median education 12–14; fail on >2-point drift from R01–R03 aggregates | Phases 1/5/8 |
 | G-066 | Five T05 spikes unrun; REF-LOW-3 class, REF-LOW-1 class, REF-MID-1; 70%-full storage condition; reports committed to `perf/` | Phase 8 (needs physical devices — external) |
@@ -455,9 +455,9 @@ Standing protocol R-1…R-14 (checklist → search log → facts register with c
 | G-077 | Release gate 7 unmet: second native Persian writer proofread per release | Phase 8 |
 | G-078 | Crash-free sessions ≥99.5% over a 500-install internal test; ≤3 S2 bugs with workarounds; zero S1 | Phase 8/9 |
 | G-079 | `distributionSha256Sum` unpinned; `gradle/verification-metadata.xml` absent; Gradle dist unverifiable from this sandbox (only allowlisted hosts reachable; services.gradle.org unreachable) | Phase 0 (document; pin when a verified hash is supplied) |
-| G-080 | IMPLEMENTATION_MAP's "239/500 Konkur" claim cites a synthetic unit-test fixture, not the authored pack — misleading | Phase 0 |
-| G-081 | 24 uncommitted files on the branch; `names-fa.json` untracked | Phase 0 (user decides commit cadence) |
-| G-082 | Known issue tail from prior audit: #14 duplicated flavor configs; #17 no distributional outcome tests; #22 per-year row rewrite in `writeState` deletes/reinserts all NPC/quality rows every year (O(n²) and WAL churn); #25 family-mode suppression needs a full sweep test | Phase 0 (#14, #22) + Phase 8 (#17, #25) |
+| G-080 | **Fixed in Phase 0**: the synthetic fixture is labelled as such, the authored pack now carries 46.0% admission, and a 1,000-salt test reads the shipped `edu.konkur.result` permille | Phase 0 |
+| G-081 | **Fixed in Phase 0**: the content/data/engine/docs work is committed and pushed in user-authorized phase commits | Phase 0 |
+| G-082 | Phase 0 fixed #14 (shared flavor declaration) and added distributional Konkur coverage; #22 remains assigned to Phase 2; #25 remains a Phase 8 sweep | Phase 0 partial → Phase 2 / Phase 8 |
 | G-083 | `.ananas` import device path untested with SAF; `ImportFailed` surfaced? (UI toast exists — verify) | Phase 8 |
 | G-084 | Cash-decay tuned flat (35%) instead of era-dialled 30–50% (R02-E, D05-E) | Phase 1 |
 | G-085 | No ESRA 15+/birth-year confirm at first launch (see G-047); creation Screen rendered before any consent/age question | Phase 4 |
@@ -500,6 +500,8 @@ Tasks:
 8. Cheap hygiene (G-082): deduplicate the three flavor configs (#14) unless insertion points differ; record the `writeState` full-rewrite issue (#22) in the Phase 2 scope.
 
 **Exit gate:** CI green on `arena/c8d27ea0-gooz` with the APK artifact; Konkur content test green; numbers in README/IMPLEMENTATION_MAP/docs match the code exactly. Nothing in Phase 0 may add features.
+
+**Phase 0 status (2026-12-07): code and CI gates are green; producer-side week-1 tracks remain owner-side.** CI run `48026968303` passed on `389ae33`. The authored Konkur gate passed together with the debug build and artifact upload. No feature work for Phase 1 has started.
 
 **Effort:** 3–5 days engineering + the week-1 producer/researcher tracks.
 
@@ -658,7 +660,7 @@ Tasks:
 Tasks:
 1. **CI grows gates** (T10-C): lint clean; pack compiler determinism (two runs, byte-identical hash) or documented JSON-deviation equivalent; reachability = 0 unreachable; similarity = 0 pairs >0.92 non-whitelisted; silent-year <2% across 10,000 simulated years; balance report within ±3 points of R01–R03 aggregates (Konkur 43–49%; married-by-35 ≈60–70%; median death age 68–74; median education 12–14); ZWNJ clean; every mature-tagged event has a family-mode path; every string key resolves.
 2. **Golden masters**: 200 seeds × fixed 90-year life with a scripted choice policy → SHA-256 of concatenated YearResult payloads; run on JVM in CI **and** on one physical device per release (platform-dependent drift would only appear on-device — V05); hash changes require PR-level justification; the scripted policy is versioned and changing it invalidates goldens intentionally.
-3. **Test pyramid to T10-A scale**: engine/model/Fa unit tests grow from ~16 to as many as the new modules bring (Phases 1–3 add ~80; the ~400 target is aspirational for the full release — record the real number, never round it up); ~60 integration tests via instrumented or Robolectric-free seams where possible; ~25 instrumented tests on-device; note honestly that plain-JVM DB testing without Robolectric requires the DB layer to depend on `androidx.sqlite` — // keep as candidate refactor if measured coverage demands it.
+3. **Test pyramid to T10-A scale**: engine/model/Fa unit tests grow from ~18 to as many as the new modules bring (Phases 1–3 add ~80; the ~400 target is aspirational for the full release — record the real number, never round it up); ~60 integration tests via instrumented or Robolectric-free seams where possible; ~25 instrumented tests on-device; note honestly that plain-JVM DB testing without Robolectric requires the DB layer to depend on `androidx.sqlite` — // keep as candidate refactor if measured coverage demands it.
 4. **Device matrix** (needs physical devices — external blocker): REF-LOW-3-class (API 24 + 30), REF-LOW-1-class (API 13/14 — current target), REF-MID-1 (Android 15), one tablet 800 dp (API 33, sanity), one API-24 emulator (labelled proxy only — S01/T10-D). Five T05 spikes executed with the spec'd commands; reports committed under `perf/` (S1 framework, S2 start ≤1.35 s / fullyDrawn ≤2.5 s, S3 tick p99 ≤100 ms REF-LOW-1 / ≤250 ms REF-LOW-3, S4 size ≤25 MB / ≤60 MB / no asset >2 MB, S5 PSS ≤150 MB, no >5 MB growth/30 min). **If a spike fails: the number is recorded as-is; the owning piece is amended; the budget changes only with an explicit S01/DEC-S01-02 revisit.** If REF-LOW-3 cannot be served, ship a documented device floor + store-listing note + PARAM-S01-013 update (T05-D).
 5. **Failure injection** (T10-G): kill mid-tick → previous-year save, replay reproduces; corrupt DB header → autosave restore + message; missing pack → events suppressed, flags preserved, notice; billing SDK throws → no phantom entitlement; ads hang → year screen unaffected; clock moved → no effect (no wall-clock logic — assert by test); locale → en-US → Persian UI unchanged; storage full mid-year → rollback + D07 message.
 6. **12 manual charters** executed and signed; mandatory four: #1 first session (timed vs 60 s), #7 family mode (crime/addiction absent, nothing dangles), #10 broken storage, #11 airplane-mode SDK-free FOSS. Also #2 full life, #3 Konkur fairness, #4 draft, #5 marriage→divorce→remarriage, #6 poverty run, #8 five-life ancestry, #9 ad cap + restore purchase, #12 non-gamer observation.
@@ -724,7 +726,7 @@ If the schedule slips: the C02-G cut order binds (80+ → 0–5 → ambient-in-5
 2. **`:ui` and `:platform` folded** into `:app`; offline ports in `app/OfflinePorts.kt` rather than `:platform-offline`. Functionally equivalent; keeps the graph minimal; revisit if a second consumer of the ports appears.
 3. **Annual clock; no months.** R01/R05 Shahrivar seasonality and any month-scoped calendar gating are unmodelled (G-023); calendar tags gate ambient events by *age/weight* only. If playtesting shows the absence is felt, a «month» counter is a Phase-1-compatible addition (not a schema break) — but the 90-second turn budget argues against it.
 4. **Money internally `Int` (32-bit) centi-WA** instead of "64-bit integer" (D02-B). Headroom ≈ 21.4M WA (≈ 340 centuries of the e5 minimum wage); document, do not migrate blindly.
-5. **RNG = FNV-1a-seeded SplitMix64-equivalent custom mixer** pending Phase 0/1 decision (G-011). If the rewrite lands, T03's contract text becomes literally true; if not, the claim is amended in writing.
+5. **RNG = FNV-1a-seeded SplitMix64-equivalent** (implemented in Phase 0). It satisfies the algorithm half of T03's contract; compile-time rejection of unstreamed draws remains open.
 6. **First-life death floor** keyed on `lifeIndex == 1` only — matches D08's «a character's first life». Later lives may die young (by design).
 7. **No Gregorian anywhere; internal years are Jalali integers** — already compliant; only export filenames/manifest timestamps (T02-H) will need the Phase-3 converter.
 8. **README overclaims** are being unwound Phase-0 by Phase-0 (G-009/G-080): every "verified" in docs must trace to a green CI job or a named device measurement.
@@ -753,7 +755,7 @@ If the schedule slips: the C02-G cut order binds (80+ → 0–5 → ambient-in-5
 
 1. **Commit cadence & scope of commits** — the branch carries 23 modified + 1 untracked file and has never been compiled. Approve committing Phase 0 outputs as one or more commits (recommended: docs+lints, engine+model, content), or tell me to leave everything uncommitted.
 2. **G-070 compiler decision** (Phase 5): formally accept the JSON-pack deviation (recommended, zero content rewrite) or fund the YAML+binary compiler project.
-3. **G-011 RNG decision** (Phase 0/1): rewrite to SplitMix64-equivalent (recommended) or amend the T03 wording in writing.
+3. **G-011 RNG decision — done in Phase 0**: SplitMix64-equivalent rewrite landed; no paid-for PRNG ambiguity is left for Phase 1.
 4. **Physical devices** for Phase 8 spikes (REF-LOW-3 class, REF-LOW-1 class, REF-MID-1, tablet, API-24 emulator is a proxy) — required to close the launch; procurement lead time is real.
 5. **ESRA/store account ownership** — who is the producer-of-record filing OQ-S04-01 and the week-1 ESRA track (V05 day-one action)? This is the single highest-leverage action in week 1.
 6. **Second Persian writer** (OQ-C01-01) — approval to start hiring; without this, M3 cannot hold (C01-G).
