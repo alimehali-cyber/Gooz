@@ -35,7 +35,7 @@ def check_effects(errors, event_id, effects, context, strings_ok):
         target = effect.get("target", "")
         if not any(target.startswith(prefix) for prefix in KNOWN_PREFIXES):
             errors.append(f"{event_id}/{context}: unknown quality {target}")
-        if effect.get("op") not in {"ADD", "SUBTRACT", "SET", "CLAMP"}:
+        if effect.get("op") not in {"ADD", "SUBTRACT", "SET", "CLAMP", "GAIN_TRAIT", "LOSE_TRAIT"}:
             errors.append(f"{event_id}/{context}: unknown effect operation")
         if not isinstance(effect.get("value"), int):
             errors.append(f"{event_id}/{context}: effect value must be integer")

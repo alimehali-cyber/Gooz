@@ -8,7 +8,10 @@ object ContentRules {
     /** Known maturity vocabulary. Family mode suppresses every event carrying one of these tags. */
     val KNOWN_MATURITY_TAGS = setOf("crime", "addiction", "death", "divorce", "hardship")
     private val FAMILY_MODE_BLOCKED = setOf("crime", "addiction", "death", "divorce")
-    private val KNOWN_PREFIXES = listOf("stat.", "social.", "rel.", "money.", "status.", "flag.", "edu.", "asset.")
+    private val KNOWN_PREFIXES = listOf("stat.", "social.", "rel.", "money.", "status.", "flag.", "edu.", "asset.", "trait.")
+    /** D10-A/D02: the five gauges the annual stat model owns; a choice may move at most three. */
+    private val STAT_GAUGE_PREFIX = "stat."
+    private const val MAX_STAT_GAUGES_PER_CHOICE = 3
 
     private fun knownTarget(target: String): Boolean = KNOWN_PREFIXES.any(target::startsWith)
 
@@ -48,6 +51,10 @@ object ContentRules {
                 event.choices.flatMap { it.outcome?.branches?.flatMap { branch -> branch.effects } ?: emptyList() }
             allEffects.forEach { effect ->
                 if (!knownTarget(effect.target)) add("${event.id}: unknown effect target ${effect.target}")
+                if (effect.op == ir.ananas.model.EffectOp.GAIN_TRAIT || effect.op == ir.ananas.model.EffectOp.LOSE_TRAIT) {
+                    if (!effect.target.startsWith("trait.")) add("${event.id}: trait op ${effect.op} must target a trait.* id, got ${effect.target}")
+                    if (effect.value != 1) add("${event.id}: trait op ${effect.op} expects value 1, got ${effect.value}")
+                }
             }
             var total = (body?.let(Fa::measure) ?: 0) + 60 // authored trace allowance
             event.choices.forEach { choice ->
@@ -59,6 +66,18 @@ object ContentRules {
                     total += count
                 }
                 if (choice.effects.isEmpty() && choice.outcome == null) add("${event.id}/${choice.key}: choice needs an effect or outcome")
+                // D10-A: at most three D10 stat gauges (stat.*) across every effect path of the choice.
+                val gaugeTargets = buildList {
+                    choice.effects.forEach { add(it.target) }
+                    choice.outcome?.let { outcome ->
+                        outcome.successEffects.forEach { add(it.target) }
+                        outcome.failureEffects.forEach { add(it.target) }
+                        outcome.branches.forEach { branch -> branch.effects.forEach { add(it.target) } }
+                    }
+                }.filter { it.startsWith(STAT_GAUGE_PREFIX) }.toSet()
+                if (gaugeTargets.size > MAX_STAT_GAUGES_PER_CHOICE) {
+                    add("${event.id}/${choice.key}: moves more than $MAX_STAT_GAUGES_PER_CHOICE stat gauges (${gaugeTargets.joinToString(", ")})")
+                }
                 choice.outcome?.let { outcome ->
                     if (outcome.branches.isNotEmpty()) {
                         val sum = outcome.branches.sumOf { it.permille }

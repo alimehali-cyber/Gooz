@@ -175,5 +175,7 @@
     <string name="section_ambient">این سال، در تقویم</string>
     <string name="recall_family_positive">این سال، رابطه‌تان با خانواده نزدیک‌تر شد.</string>
     <string name="recall_family_negative">این سال، میان شما و خانواده فاصله افتاد.</string>
+    <string name="recall_spouse_positive">این سال، میان شما و همسرتان صمیمیت بیشتر شد.</string>
+    <string name="recall_spouse_negative">این سال، میان شما و همسرتان فاصله افتاد.</string>
     <string name="label_lineage">خاندان</string>
 </resources>

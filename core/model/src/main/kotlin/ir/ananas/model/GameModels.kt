@@ -4,9 +4,9 @@ package ir.ananas.model
 enum class Sex { FEMALE, MALE }
 enum class CityTier { TEHRAN, LARGE_CITY, SMALL_CITY, RURAL }
 enum class FamilyBand { LOW, MIDDLE, HIGH }
-enum class Trait { HARD_WORKING, BOLD, SHY, CURIOUS, PATIENT }
-enum class EffectOp { ADD, SUBTRACT, SET, CLAMP }
-enum class RngStream { SELECT, OUTCOME, NPC, DEATH, KONKUR, JOB, MARRIAGE, RECALL, AMBIENT }
+enum class Trait { HARD_WORKING, BOLD, SHY, CURIOUS, PATIENT, LUCKY }
+enum class EffectOp { ADD, SUBTRACT, SET, CLAMP, GAIN_TRAIT, LOSE_TRAIT }
+enum class RngStream { SELECT, OUTCOME, NPC, DEATH, KONKUR, JOB, MARRIAGE, RECALL, AMBIENT, DRAFT, FERTILITY, DISSOLUTION }
 
 data class Effect(
     val target: String,
@@ -82,6 +82,8 @@ data class GameEvent(
     val audience: String = "primary",
     /** Effects an ambient event applies with no choice attached. Ignored for primary events. */
     val ambientEffects: List<Effect> = emptyList(),
+    /** Internal simulation tags such as education, risk, caution, discovery and marriage; not shown in UI. */
+    val pathTags: Set<String> = emptySet(),
 )
 
 data class NpcMemory(val year: Int, val eventId: String, val valence: Int)
@@ -166,6 +168,8 @@ data class YearResult(
     val ambient: List<AmbientResult> = emptyList(),
     /** "recall.family.positive" / "recall.family.negative" when a persistent relationship moved this year (D06). */
     val recallKey: String? = null,
+    /** Wall time for the result calculation; used for engineering telemetry and never replayed in outcomes. */
+    val tickMs: Long = 0,
 )
 
 data class GameState(
@@ -207,6 +211,19 @@ object Quality {
     const val MARRIED = "status.married"
     const val PARENT = "status.parent"
     const val KONKUR_TIER = "edu.konkur_tier" // 0 unset, 1 tier1 top, 2 tier2, 3 mass tier, 4 no admission
+    const val SERVICE_MONTHS = "status.service_months"
+    const val DRAFT_PENDING = "status.draft_pending"
+    const val DRAFT_DELAY_YEARS = "status.draft_delay_years"
+    const val DRAFT_DONE = "status.draft_done"
+    const val MARRIED_SINCE = "status.married_since"
+    const val FIRST_CHILD_YEAR = "status.first_child_year"
+    const val CHILDREN = "status.children"
+    const val OWN_HOUSEHOLD = "flag.own_household"
+    const val DOWER = "money.dower.wa"
+    const val ALIMONY_MONTHS = "status.alimony_months"
+    const val ALIMONY_MONTHLY = "money.alimony.wa"
+    const val DIVORCED = "status.divorced"
+    const val REMARRIAGE_READY_YEAR = "status.remarriage_ready_year"
     const val ASSET_GOLD = "asset.gold.wa"
     const val ASSET_PROPERTY = "asset.property.wa"
 }
@@ -217,6 +234,7 @@ object TraitIds {
     const val SHY = "trait.shy"
     const val CURIOUS = "trait.curious"
     const val PATIENT = "trait.patient"
+    const val LUCKY = "trait.lucky"
 }
 
 fun Trait.qualityId(): String = when (this) {
@@ -225,4 +243,5 @@ fun Trait.qualityId(): String = when (this) {
     Trait.SHY -> TraitIds.SHY
     Trait.CURIOUS -> TraitIds.CURIOUS
     Trait.PATIENT -> TraitIds.PATIENT
+    Trait.LUCKY -> TraitIds.LUCKY
 }

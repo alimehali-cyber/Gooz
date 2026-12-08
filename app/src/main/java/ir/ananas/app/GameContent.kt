@@ -7,6 +7,9 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.security.MessageDigest
 
+/** G-049: raised when the authored pack cannot be loaded; the app shows a controlled Persian error screen. */
+class ContentLoadException(message: String) : Exception(message)
+
 internal class GameContent private constructor(
     val events: List<GameEvent>,
     private val strings: Map<String, String>,
@@ -20,8 +23,12 @@ internal class GameContent private constructor(
 
     companion object {
         fun load(context: Context): GameContent {
-            val stringsBytes = context.assets.open("content/strings-fa.json").use { it.readBytes() }
-            val eventBytes = context.assets.open("content/events.json").use { it.readBytes() }
+            val assets = runCatching {
+                val stringsBytes = context.assets.open("content/strings-fa.json").use { it.readBytes() }
+                val eventBytes = context.assets.open("content/events.json").use { it.readBytes() }
+                stringsBytes to eventBytes
+            }.getOrElse { throw ContentLoadException("missing or unreadable content assets: ${it.message}") }
+            val (stringsBytes, eventBytes) = assets
             val namesBytes = runCatching { context.assets.open("content/names-fa.json").use { it.readBytes() } }.getOrNull()
             val nameTables = namesBytes?.let { bytes ->
                 runCatching {
@@ -31,11 +38,24 @@ internal class GameContent private constructor(
                     }
                 }.getOrNull()
             }.orEmpty()
-            val stringsJson = JSONObject(stringsBytes.toString(Charsets.UTF_8))
-            val strings = stringsJson.keys().asSequence().associateWith { key -> stringsJson.getString(key) }
-            val eventsJson = JSONArray(eventBytes.toString(Charsets.UTF_8))
-            val events = (0 until eventsJson.length()).map { index -> parseEvent(eventsJson.getJSONObject(index)) }
-            ContentRules.requireValid(events, strings)
+            val strings = runCatching {
+                val stringsJson = JSONObject(stringsBytes.toString(Charsets.UTF_8))
+                stringsJson.keys().asSequence().associateWith { key -> stringsJson.getString(key) }
+            }.getOrElse { throw ContentLoadException("strings-fa.json is not valid JSON: ${it.message}") }
+            val eventsJson = runCatching { JSONArray(eventBytes.toString(Charsets.UTF_8)) }
+                .getOrElse { throw ContentLoadException("events.json is not valid JSON: ${it.message}") }
+            val errors = mutableListOf<String>()
+            val events = (0 until eventsJson.length()).mapNotNull { index ->
+                runCatching { parseEvent(eventsJson.getJSONObject(index)) }
+                    .getOrElse { throwable ->
+                        val id = runCatching { eventsJson.getJSONObject(index).optString("id", "<unknown>") }.getOrDefault("<unknown>")
+                        errors += "event #$index ($id): ${throwable.message}"
+                        null
+                    }
+            }
+            // Lint failures are reported the same way as parse failures: one typed exception, all findings.
+            errors += ContentRules.validate(events, strings)
+            if (errors.isNotEmpty()) throw ContentLoadException(errors.joinToString(separator = "\n"))
             val digest = MessageDigest.getInstance("SHA-256").apply {
                 update(eventBytes)
                 update(0.toByte())

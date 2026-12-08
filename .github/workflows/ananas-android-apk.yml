@@ -86,6 +86,10 @@ jobs:
             exit "$build_status"
           fi
 
+      - name: D10 harness (records the report; never fails the build)
+        continue-on-error: true
+        run: ./gradlew --no-daemon :core:engine:d10Harness
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:

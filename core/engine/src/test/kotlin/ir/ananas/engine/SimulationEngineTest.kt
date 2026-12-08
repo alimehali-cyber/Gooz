@@ -28,7 +28,7 @@ class SimulationEngineTest {
             familyBand = FamilyBand.MIDDLE, startingTrait = Trait.CURIOUS, birthYear = 1398,
         ),
         age = 7, introStage = 3, currentYear = 1405,
-        qualities = mapOf(Quality.HEALTH to 80, Quality.EDUCATION to 40, Quality.MOOD to 50, Quality.MONEY to 100),
+        qualities = mapOf(Quality.HEALTH to 80, Quality.EDUCATION to 40, Quality.MOOD to 50, Quality.MONEY to 100, Quality.STUDENT to 1),
         world = WorldState(1405),
     )
 
@@ -222,7 +222,8 @@ class SimulationEngineTest {
         assertEquals(1, result.ambient.size)
         assertEquals("ambient.test", result.ambient.single().eventId)
         assertTrue(result.ambient.single().deltas.any { it.quality == Quality.MOOD })
-        assertEquals(52, after.qualities[Quality.MOOD]) // 50 base + 2 ambient (study path adds nothing to mood)
+        // 50 base + 2 ambient, then annual mean-reversion pulls mood one point back toward 50
+        assertEquals(51, after.qualities[Quality.MOOD])
     }
 
     @Test fun familyModeSuppressesMatureEvents() {
