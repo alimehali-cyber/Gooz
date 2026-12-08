@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 import unicodedata
 from pathlib import Path
@@ -13,6 +14,12 @@ STRINGS_PATH = ROOT / "app/src/main/assets/content/strings-fa.json"
 NAMES_PATH = ROOT / "app/src/main/assets/content/names-fa.json"
 # Mirrors Quality.kt in :core:model. Anything else is an authoring error.
 KNOWN_PREFIXES = ("stat.", "social.", "rel.", "money.", "status.", "flag.", "edu.", "asset.")
+# G-049: enums that ContentRules / the engine resolve by name; an unknown value would abort
+# pack load at runtime, so the lint rejects it here with a line number.
+KNOWN_STREAMS = {"SELECT", "OUTCOME", "NPC", "DEATH", "KONKUR", "JOB", "MARRIAGE", "RECALL", "AMBIENT", "DRAFT", "FERTILITY", "DISSOLUTION"}
+KNOWN_MATURITY_TAGS = {"crime", "addiction", "death", "divorce", "hardship"}
+KNOWN_SEXES = {"MALE", "FEMALE"}
+KNOWN_BANDS = {"low", "medium", "high"}
 
 def graphemes(text: str) -> int:
     # Matches Java BreakIterator extended grapheme clusters for Persian plain text:
@@ -67,9 +74,23 @@ def main() -> int:
     if not any(event.get("id") == "core.quiet.year" for event in events):
         errors.append("missing generic-year fallback")
 
+    raw_lines = EVENTS_PATH.read_text(encoding="utf-8").splitlines()
+    event_line: dict[str, int] = {}
+    for lineno, line in enumerate(raw_lines, start=1):
+        match = re.match(r'^\s*"id":\s*"([^"]+)"', line)
+        if match and match.group(1) not in event_line:
+            event_line[match.group(1)] = lineno
+
     for event in events:
         event_id = event.get("id", "<missing id>")
         audience = event.get("audience", "primary")
+        for tag in event.get("maturity", []):
+            if tag not in KNOWN_MATURITY_TAGS:
+                errors.append(f"{event_id}: unknown maturity tag {tag}")
+        for condition in event.get("conditions", []):
+            sex = condition.get("sex")
+            if sex is not None and sex not in KNOWN_SEXES:
+                errors.append(f"{event_id}: unknown condition sex {sex}")
         if audience not in ("primary", "ambient"):
             errors.append(f"{event_id}: audience must be primary or ambient")
         if event_id in ids:
@@ -114,6 +135,9 @@ def main() -> int:
 
         budget = graphemes(body) + 60 if audience == "primary" else 0
         for choice in choices:
+            band = choice.get("band")
+            if band is not None and band not in KNOWN_BANDS:
+                errors.append(f"{event_id}/{choice.get('key')}: unknown consequence band {band}")
             label = strings.get(choice.get("label", ""))
             if label is None:
                 errors.append(f"{event_id}: unresolved choice key {choice.get('label')}")
@@ -127,6 +151,9 @@ def main() -> int:
                 errors.append(f"{event_id}/{choice.get('key')}: no effect or outcome")
             check_effects(errors, event_id, effects, choice.get("key"), strings)
             if outcome:
+                stream = outcome.get("stream")
+                if stream is not None and stream not in KNOWN_STREAMS:
+                    errors.append(f"{event_id}/{choice.get('key')}: unknown outcome stream {stream}")
                 branches = outcome.get("branches")
                 if branches:
                     total = sum(branch.get("permille", 0) for branch in branches)
@@ -181,7 +208,9 @@ def main() -> int:
     if errors:
         print("Content lint failed:")
         for error in errors:
-            print(f" - {error}")
+            event_id = error.split("/", 1)[0].split(":", 1)[0]
+            line = event_line.get(event_id)
+            print(f" - {error}" + (f" (events.json:{line})" if line else ""))
         return 1
     prim = sum(1 for e in events if e.get("audience", "primary") == "primary")
     amb = len(events) - prim

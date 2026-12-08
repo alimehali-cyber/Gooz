@@ -136,6 +136,7 @@
     <string name="back_to_year">بازگشت به سال جاری</string>
     <string name="offline_badge">کاملاً آفلاین</string>
     <string name="error_content">محتوای بازی کامل بارگذاری نشد. ذخیره دست‌نخورده مانده است.</string>
+    <string name="error_retry">تلاش دوباره</string>
     <string name="empty_save_title">روایتت را ادامه بده</string>
     <string name="screen_about_subtitle">زندگی تو، با ریتم خودت.</string>
     <string name="trait_hardworking_short">پرتلاش</string>

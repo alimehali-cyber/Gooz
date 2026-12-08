@@ -90,7 +90,8 @@ jobs:
       - name: D10 harness (records the report; never fails the build)
         continue-on-error: true
         run: |
-          ./gradlew --no-daemon :core:engine:d10Harness 2>&1 | tee d10-harness.log
+          set +e
+          ./gradlew --no-daemon :core:engine:d10Harness 2>&1 | tee d10-harness.log | grep -E 'D10-HARNESS' | while IFS= read -r line; do echo "::notice title=D10-HARNESS::$line"; done
           exit 0
 
       - name: Upload D10 harness report

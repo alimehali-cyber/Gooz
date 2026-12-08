@@ -118,9 +118,4 @@ object ContentRules {
     private fun containsPictograph(text: String): Boolean = text.codePoints().toArray().any { codePoint ->
         codePoint in 0x1F000..0x1FAFF || codePoint in 0x2600..0x27FF || codePoint in 0x2B00..0x2BFF
     }
-
-    fun requireValid(events: List<GameEvent>, strings: Map<String, String>) {
-        val errors = validate(events, strings)
-        check(errors.isEmpty()) { errors.joinToString(separator = "\n", prefix = "Invalid content pack:\n") }
-    }
 }

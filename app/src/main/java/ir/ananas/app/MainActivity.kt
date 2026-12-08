@@ -214,7 +214,8 @@ class MainActivity : Activity() {
                     is SaveLoadResult.ContentMismatch -> mismatchVersion = loaded.savedVersion
                     SaveLoadResult.ImportFailed -> contentError = true
                 }
-            } catch (_: Exception) {
+            } catch (error: Exception) {
+                android.util.Log.e("Ananas", "content bootstrap failed; save untouched", error)
                 contentError = true
             }
             isLoading = false
@@ -249,7 +250,19 @@ class MainActivity : Activity() {
 
     private fun render() {
         if (isLoading) { renderLoadingSkeleton(); return }
-        if (contentError) { renderShell(R.string.error_title) { showText(getString(R.string.error_content), 16f, muted = true) }; return }
+        if (contentError) {
+            renderShell(R.string.error_title, showAction = false) {
+                showText(getString(R.string.error_content), 16f, muted = true)
+                addSpace(16)
+                addBody(getString(R.string.error_retry), primary = true) {
+                    contentError = false
+                    isLoading = true
+                    render()
+                    startBootstrap()
+                }
+            }
+            return
+        }
         if (mismatchVersion != null) { renderShell(R.string.content_mismatch_title) { renderMismatch() }; return }
         if (state == null) { screen = Screen.CREATE; renderShell(R.string.app_name, showAction = false) { renderCreation() }; return }
         if (state?.profile?.alive == false && resolutionResult?.died != true && screen != Screen.LEDGER && screen != Screen.ABOUT && screen != Screen.SETTINGS && screen != Screen.CREATE && screen != Screen.EULOGY) {
