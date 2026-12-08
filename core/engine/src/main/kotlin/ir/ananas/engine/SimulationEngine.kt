@@ -99,8 +99,10 @@ class SimulationEngine(
         val createdNpcs = mutableListOf<Npc>()
         applyHouseholdTransitions(state, updated, createdNpcs)
         val ambient = applyAmbient(state, updated, familyMode)
-        applyDraftTick(state, updated)
+        // Economy runs before the draft tick so a pending->serving conversion never gets its
+        // first service year decremented inside the same annual beat.
         applyAnnualEconomy(state, updated)
+        applyDraftTick(state, updated)
         applyAnnualStatModel(state, updated)
         applyPositiveStatCap(state, updated)
         val deltas = updated.mapNotNull { (quality, after) ->

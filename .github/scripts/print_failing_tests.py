@@ -7,7 +7,7 @@ for f in glob.glob("**/build/test-results/test/*.xml", recursive=True):
     except OSError:
         continue
     for m in re.finditer(
-        r'<testcase[^>]*name="([^"]+)"[^>]*>\s*<(?:failure|error)[^>]*message="([^"]{0,300})',
+        r'<testcase[^>]*?\sname="([^"]+)"[^>]*>\s*<(?:failure|error)[^>]*message="([^"]{0,300})',
         data,
     ):
         msg = m.group(2)[:200].replace("\n", " ").replace("<", "[").replace(">", "]")

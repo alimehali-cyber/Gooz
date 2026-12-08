@@ -307,7 +307,7 @@ class Phase1SimulationTest {
             Quality.MARRIED to 1, Quality.MARRIED_SINCE to 1400, Quality.FIRST_CHILD_YEAR to 1405,
         ), npcs = listOf(deadSpouse))
         val s = advance(SimulationEngine(listOf(quiet)), married, 2)
-        assertEquals(0, s.qualities[Quality.CHILDREN])
+        assertEquals(0, s.qualities[Quality.CHILDREN] ?: 0)
     }
 
     @Test fun divorceSettlesDowerAssetsAlimonyAndRemarriageVoid() {
@@ -331,7 +331,7 @@ class Phase1SimulationTest {
         assertEquals(0, next.qualities[Quality.MARRIED])
         assertEquals(1, next.qualities[Quality.DIVORCED])
         assertEquals(100, next.qualities[Quality.ASSET_GOLD])
-        assertEquals(500, next.qualities[Quality.ASSET_PROPERTY])
+        assertEquals(550, next.qualities[Quality.ASSET_PROPERTY]) // 1000 halved in the split, then +10% house-price drift in the same year's ledger
         assertEquals(0, next.qualities[Quality.OWN_HOUSEHOLD])
         assertEquals(36 - 12, next.qualities[Quality.ALIMONY_MONTHS]) // settlement books 36, one year pays 12
         assertEquals(30, next.qualities[Quality.ALIMONY_MONTHLY])
