@@ -249,7 +249,7 @@ class MainActivity : Activity() {
     private fun render() {
         if (isLoading) { renderLoadingSkeleton(); return }
         if (contentError) { renderShell(R.string.error_title) { showText(getString(R.string.error_content), 16f, muted = true) }; return }
-        if (mismatchVersion != null) { renderShell(R.string.content_mismatch_title) { showText(getString(R.string.content_mismatch_body), 16f, muted = true) }; return }
+        if (mismatchVersion != null) { renderShell(R.string.content_mismatch_title) { renderMismatch() }; return }
         if (state == null) { screen = Screen.CREATE; renderShell(R.string.app_name, showAction = false) { renderCreation() }; return }
         if (state?.profile?.alive == false && resolutionResult?.died != true && screen != Screen.LEDGER && screen != Screen.ABOUT && screen != Screen.SETTINGS && screen != Screen.CREATE && screen != Screen.EULOGY) {
             screen = Screen.EULOGY
@@ -278,6 +278,47 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun renderMismatch() {
+        showText(getString(R.string.content_mismatch_body), 16f, muted = true)
+        addSpace(8)
+        mismatchVersion?.let { showText(it, 13f, muted = true) }
+        addSpace(8)
+        showText(getString(R.string.mismatch_hint), 13f, muted = true)
+        addSpace(16)
+        addBody(getString(R.string.mismatch_export), primary = true) { chooseBackupExport() }
+        addBody(getString(R.string.mismatch_restore), primary = false) { chooseBackupImport() }
+        addSpace(6)
+        addBody(getString(R.string.mismatch_reset), primary = false) { confirmDeleteData() }
+    }
+
+    private fun confirmDeleteData() {
+        android.app.AlertDialog.Builder(this)
+            .setTitle(R.string.delete_confirm_title)
+            .setMessage(R.string.delete_confirm_body)
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(R.string.delete_data) { _, _ -> deleteAllLocalData() }
+            .show()
+    }
+
+    private fun deleteAllLocalData() {
+        val deleted = runCatching { db.deleteAllLocalData() }.isSuccess
+        if (deleted) {
+            preferences.edit().clear().apply()
+            familyMode = false
+            textScale = 1.0f
+            state = null
+            resolutionResult = null
+            newLife = false
+            creationStep = 0
+            mismatchVersion = null
+            screen = Screen.CREATE
+            Toast.makeText(this, getString(R.string.delete_done), Toast.LENGTH_SHORT).show()
+            render()
+        } else {
+            Toast.makeText(this, getString(R.string.delete_failed), Toast.LENGTH_LONG).show()
+        }
+    }
+
     private fun renderShell(titleId: Int, showAction: Boolean = true, contentBlock: () -> Unit) {
         outer = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -296,10 +337,8 @@ class MainActivity : Activity() {
         val headerTitle = if (screen == Screen.YEAR && current != null)
             getString(R.string.year_age, Fa.digits(current.currentYear.toLong()), Fa.age(current.age))
         else getString(titleId)
-        val title = text(headerTitle, 18f, color(R.color.ananas_ink), bold = true).apply { maxLines = 1 }
-        val subtitle = text(getString(R.string.brand_line), 11f, color(R.color.ananas_muted))
+        val title = text(headerTitle, 17f, color(R.color.ananas_ink), bold = true).apply { maxLines = 1 }
         titleColumn.addView(title)
-        titleColumn.addView(subtitle)
         header.addView(titleColumn)
         if (showAction && state != null && resolutionResult == null && screen != Screen.EULOGY && screen != Screen.CREATE) {
             val label = if (screen == Screen.YEAR) getString(R.string.nav_life) else getString(R.string.back_to_year)
@@ -309,7 +348,7 @@ class MainActivity : Activity() {
                 render()
             })
         }
-        outer.addView(header, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(58)))
+        outer.addView(header, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(44)))
         val separator = View(this).apply { setBackgroundColor(color(R.color.ananas_line)) }
         outer.addView(separator, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1)))
         val scroll = ScrollView(this).apply {
@@ -408,9 +447,18 @@ class MainActivity : Activity() {
     private fun createCharacter() {
         val oldLife = state
         val name = characterName.trim().ifBlank { getString(R.string.default_character_name) }.take(30)
+        // The lineage shares one surname; life one derives it from the family, later lives inherit it.
+        // The lineage shares one surname; life one draws one from the table, later lives inherit it.
+        val gameContent = content
+        val surnames = gameContent?.nameTable("surnames").orEmpty()
+        val inheritedSurname = if (newLife) oldLife?.profile?.familySurname?.takeUnless { it.isBlank() } else null
+        val familySurname = inheritedSurname
+            ?: surnames.getOrNull(SecureRandom().nextInt(surnames.size.coerceAtLeast(1)))
+            ?: ""
         val profile = CharacterProfile(
             name = name, sex = selectedSex, cityTier = selectedCity, familyBand = selectedFamily,
-            startingTrait = selectedTrait, birthYear = 1398, lifeIndex = if (newLife) (oldLife?.profile?.lifeIndex ?: 0) + 1 else 1,
+            startingTrait = selectedTrait, birthYear = 1405, lifeIndex = if (newLife) (oldLife?.profile?.lifeIndex ?: 0) + 1 else 1,
+            familySurname = familySurname,
         )
         val cash = when (selectedFamily) { FamilyBand.LOW -> 250; FamilyBand.MIDDLE -> 800; FamilyBand.HIGH -> 1_500 }
         val education = when (selectedFamily) { FamilyBand.LOW -> 35; FamilyBand.MIDDLE -> 48; FamilyBand.HIGH -> 62 }
@@ -428,14 +476,20 @@ class MainActivity : Activity() {
             Trait.CURIOUS -> qualities[Quality.INTELLIGENCE] = 56
             else -> Unit
         }
-        val world = WorldState(year = 1398, eraId = "pre-e5", schoolQuality = citySchool, roadRisk = if (selectedCity == CityTier.RURAL) 13 else 10)
+        val world = WorldState(year = 1405, eraId = "e5", schoolQuality = citySchool, roadRisk = if (selectedCity == CityTier.RURAL) 13 else 10)
+        // PDF D06: parents are persistent, named NPCs — unique per life, not «مادر»/«پدر».
+        val motherNames = gameContent?.nameTable("female").orEmpty()
+        val fatherNames = gameContent?.nameTable("male").orEmpty()
+        val pick = SecureRandom()
+        val motherName = motherNames.getOrNull(pick.nextInt(motherNames.size.coerceAtLeast(1)))?.let { "$it $familySurname".trim() } ?: getString(R.string.npc_mother)
+        val fatherName = fatherNames.getOrNull(pick.nextInt(fatherNames.size.coerceAtLeast(1)))?.let { "$it $familySurname".trim() } ?: getString(R.string.npc_father)
         val parents = listOf(
-            Npc(id = 1, role = "mother", name = getString(R.string.npc_mother), sex = Sex.FEMALE, birthYear = 1373, opinion = 10, health = 82, city = selectedCity, incomeBand = selectedFamily, lastUpdatedYear = 1398),
-            Npc(id = 2, role = "father", name = getString(R.string.npc_father), sex = Sex.MALE, birthYear = 1371, opinion = 12, health = 80, city = selectedCity, incomeBand = selectedFamily, lastUpdatedYear = 1398),
+            Npc(id = 1, role = "mother", name = motherName, sex = Sex.FEMALE, birthYear = 1373, opinion = 10, health = 82, city = selectedCity, incomeBand = selectedFamily, lastUpdatedYear = 1405),
+            Npc(id = 2, role = "father", name = fatherName, sex = Sex.MALE, birthYear = 1371, opinion = 12, health = 80, city = selectedCity, incomeBand = selectedFamily, lastUpdatedYear = 1405),
         )
         val created = GameState(
             saveId = UUID.randomUUID().toString(), rngSalt = randomSalt(), profile = profile, age = 0, introStage = 0,
-            currentYear = 1398, qualities = qualities, npcs = parents, world = world,
+            currentYear = 1405, qualities = qualities, npcs = parents, world = world,
             contentVersion = content?.version ?: "unavailable",
         )
         try {
@@ -443,7 +497,7 @@ class MainActivity : Activity() {
             state = created
             newLife = false
             screen = Screen.YEAR
-            LocalOnlyTelemetry.record("life_created", mapOf("era_start" to 1405))
+            LocalOnlyTelemetry.record("life_created", mapOf("era_start" to created.world.year))
             render()
         } catch (_: Exception) {
             Toast.makeText(this, getString(R.string.error_content), Toast.LENGTH_LONG).show()
@@ -483,6 +537,9 @@ class MainActivity : Activity() {
         addSection(getString(R.string.section_event))
         addTitle(pack.text(pending.event.titleKey), 24f)
         card(spatial = true) { showText(pack.text(pending.event.bodyKey), 16f, color(R.color.ananas_ink)) }
+        addSpace(6)
+        // PDF S1: the authored «سال بعد: …» line belongs on the year screen, before the choice.
+        showText(pack.text(pending.event.previewKey), 13f, muted = true)
         addSpace(12)
         addSection(getString(R.string.section_choose))
         if (current.introStage == 3) {
@@ -495,6 +552,12 @@ class MainActivity : Activity() {
             val accessible = getString(R.string.choice_accessibility, label, band)
             page.addView(button(label, primary = false, accessibleLabel = accessible) { selectChoice(choice.key) }, marginParams(bottom = 10, height = 58))
         }
+        addSpace(6)
+        // The age-up affordance (PDF S1): the year may pass without an authored decision.
+        page.addView(
+            button(getString(R.string.pass_year_button), primary = false, accessibleLabel = getString(R.string.pass_year_description)) { passYear() },
+            marginParams(bottom = 10, height = 52),
+        )
         addSpace(18)
         addFooter(getString(R.string.offline_badge))
     }
@@ -555,7 +618,7 @@ class MainActivity : Activity() {
         val introChoice = if (playedOutside) "played_outside" else "read_book"
         val updated = current.copy(
             age = age, introStage = 3, currentYear = year, qualities = updatedQualities,
-            world = current.world.copy(year = year, eraId = "e5"),
+            world = current.world.copy(year = year, eraId = if (year >= 1404) "e5" else "pre-e5"),
             choiceLog = current.choiceLog + ChoiceRecord(current.currentYear, "onboarding.age5", introChoice, 1),
         )
         saveProgress(updated)
@@ -578,18 +641,36 @@ class MainActivity : Activity() {
         val gameContent = content ?: return
         try {
             val (next, result) = SimulationEngine(gameContent.events).resolveChoice(current, pending, choiceKey)
-            val finalState = next.copy(introStage = 4)
-            db.commitYear(finalState, result)
-            state = finalState
-            resolutionResult = result
-            if (result.died) screen = Screen.EULOGY
-            LocalOnlyTelemetry.record("year_advanced", mapOf("age" to result.age, "tick_ms_bucket" to 0))
-            if (result.died) LocalOnlyTelemetry.record("life_ended", mapOf("age" to result.age))
-            render()
+            commitYearFlow(next, result)
         } catch (_: Exception) {
             Toast.makeText(this, getString(R.string.error_content), Toast.LENGTH_LONG).show()
             render()
         }
+    }
+
+    private fun passYear() {
+        val current = state ?: return
+        val gameContent = content ?: return
+        try {
+            // Explicit "age up": the year passes with no authored decision. A "pass" choice
+            // record keeps the replay log complete; no cooldown is consumed.
+            val (next, result) = SimulationEngine(gameContent.events).passYear(current, familyMode)
+            commitYearFlow(next, result)
+        } catch (_: Exception) {
+            Toast.makeText(this, getString(R.string.error_content), Toast.LENGTH_LONG).show()
+            render()
+        }
+    }
+
+    private fun commitYearFlow(next: GameState, result: YearResult) {
+        val finalState = next.copy(introStage = 4)
+        db.commitYear(finalState, result)
+        state = finalState
+        resolutionResult = result
+        if (result.died) screen = Screen.EULOGY
+        LocalOnlyTelemetry.record("year_advanced", mapOf("age" to result.age, "tick_ms_bucket" to 0))
+        if (result.died) LocalOnlyTelemetry.record("life_ended", mapOf("age" to result.age))
+        render()
     }
 
     private fun renderResolution(result: YearResult) {
@@ -598,6 +679,19 @@ class MainActivity : Activity() {
         val event = gameContent.event(result.eventId)
         addTitle(event?.let { gameContent.text(it.titleKey) } ?: getString(R.string.section_event), 24f)
         card(spatial = true) { showText(gameContent.text(result.bodyKey), 15f, muted = true) }
+        if (result.ambient.isNotEmpty() || result.recallKey != null) {
+            addSpace(14)
+            addSection(getString(R.string.section_ambient))
+            result.ambient.forEach { ambient ->
+                card { showText(gameContent.text(ambient.bodyKey), 14f, color(R.color.ananas_ink)) }
+                addSpace(7)
+                ambient.deltas.forEach { delta -> addDelta(delta) }
+            }
+            result.recallKey?.let { key ->
+                showText(getString(if (key == "recall.family.positive") R.string.recall_family_positive else R.string.recall_family_negative), 13f, muted = true)
+                addSpace(7)
+            }
+        }
         addSpace(18)
         addSection(getString(R.string.section_reason))
         val factors = result.traceFactorKeys.map(gameContent::text).take(3)
@@ -621,8 +715,12 @@ class MainActivity : Activity() {
     }
 
     private fun addDelta(delta: Delta) {
-        val label = statLabel(delta.quality)
-        val amount = if (delta.quality == Quality.MONEY) Fa.wa(delta.amount.toLong()) else Fa.digits(delta.amount.toLong())
+        // Never leak a raw quality key; never print a doubled sign.
+        val label = statLabel(delta.quality) ?: return
+        val absAmount = kotlin.math.abs(delta.amount)
+        val amount = if (delta.quality == Quality.MONEY || delta.quality == Quality.DEBT ||
+            delta.quality == Quality.ASSET_GOLD || delta.quality == Quality.ASSET_PROPERTY
+        ) Fa.wa(absAmount.toLong()) else Fa.digits(absAmount.toLong())
         val sign = if (delta.amount > 0) "+" else if (delta.amount < 0) "−" else ""
         card { showText("$label  $sign$amount", 15f, color(R.color.ananas_ink), bold = true, heavy = true) }
         addSpace(7)
@@ -639,6 +737,7 @@ class MainActivity : Activity() {
             statRow(getString(R.string.label_city), cityLabel(current.profile.cityTier))
             statRow(getString(R.string.label_trait), traitLabel(current.profile.startingTrait))
             statRow(getString(R.string.label_family_band), familyBandLabel(current.profile.familyBand))
+            if (current.profile.familySurname.isNotBlank()) statRow(getString(R.string.label_lineage), current.profile.familySurname)
             statRow(getString(R.string.stat_money), Fa.money((current.qualities[Quality.MONEY] ?: 0).toLong(), current.currentYear))
             val debt = current.qualities[Quality.DEBT] ?: 0
             if (debt > 0) statRow(getString(R.string.stat_debt), Fa.money(debt.toLong(), current.currentYear))
@@ -716,7 +815,7 @@ class MainActivity : Activity() {
                 card {
                     addSection(getString(R.string.ledger_life, Fa.digits(entry.lifeIndex.toLong()), Fa.digits(entry.birthYear.toLong()), entry.deathYear?.let { Fa.digits(it.toLong()) } ?: "—"))
                     showText(traitLabel(runCatching { Trait.valueOf(entry.inheritedTrait) }.getOrDefault(Trait.HARD_WORKING)), 14f, muted = true)
-                    val cause = when (entry.cause) { "traffic" -> getString(R.string.death_traffic); "illness" -> getString(R.string.death_illness); else -> getString(R.string.death_unknown) }
+                    val cause = when (entry.cause) { "traffic" -> getString(R.string.death_traffic); "illness" -> getString(R.string.death_illness); "drug" -> getString(R.string.death_drug); "other" -> getString(R.string.death_other); else -> getString(R.string.death_unknown) }
                     showText(cause, 14f, color(R.color.ananas_ink))
                 }
                 addSpace(10)
@@ -763,30 +862,7 @@ class MainActivity : Activity() {
         addSpace(14)
         card { showText(getString(R.string.settings_privacy), 14f, muted = true) }
         addSpace(14)
-        page.addView(button(getString(R.string.delete_data), primary = false) {
-            android.app.AlertDialog.Builder(this)
-                .setTitle(R.string.delete_confirm_title)
-                .setMessage(R.string.delete_confirm_body)
-                .setNegativeButton(R.string.cancel, null)
-                .setPositiveButton(R.string.delete_data) { _, _ ->
-                    val deleted = runCatching { db.deleteAllLocalData() }.isSuccess
-                    if (deleted) {
-                        preferences.edit().clear().apply()
-                        familyMode = false
-                        textScale = 1.0f
-                        state = null
-                        resolutionResult = null
-                        newLife = false
-                        creationStep = 0
-                        screen = Screen.CREATE
-                        Toast.makeText(this, getString(R.string.delete_done), Toast.LENGTH_SHORT).show()
-                        render()
-                    } else {
-                        Toast.makeText(this, getString(R.string.delete_failed), Toast.LENGTH_LONG).show()
-                    }
-                }
-                .show()
-        })
+        page.addView(button(getString(R.string.delete_data), primary = false) { confirmDeleteData() })
     }
 
     private fun renderAbout() {
@@ -808,7 +884,7 @@ class MainActivity : Activity() {
         addEyebrow(getString(R.string.offline_badge))
         addTitle(getString(R.string.eulogy_title), 30f)
         addSpace(8)
-        val cause = when (current.profile.deathCause) { "traffic" -> getString(R.string.death_traffic); "illness" -> getString(R.string.death_illness); else -> getString(R.string.death_unknown) }
+        val cause = when (current.profile.deathCause) { "traffic" -> getString(R.string.death_traffic); "illness" -> getString(R.string.death_illness); "drug" -> getString(R.string.death_drug); "other" -> getString(R.string.death_other); else -> getString(R.string.death_unknown) }
         card {
             showText(getString(R.string.eulogy_body, current.profile.name, Fa.ageWords((current.profile.deathYear ?: current.currentYear) - current.profile.birthYear)), 18f, color(R.color.ananas_ink))
             addSpace(12)
@@ -823,14 +899,31 @@ class MainActivity : Activity() {
         addSpace(8)
         bodyButton(R.string.nav_ledger, primary = false) { goTo(Screen.LEDGER) }
         addSpace(8)
-        bodyButton(R.string.new_life, primary = true) {
-            db.snapshotToAutosave()
-            newLife = true
-            creationStep = 0
-            characterName = ""
-            screen = Screen.CREATE
-            render()
+        bodyButton(R.string.new_life, primary = true) { confirmNewLife() }
+    }
+
+    /** The last life is the player's only copy; never silently drop its recovery snapshot. */
+    private fun confirmNewLife() {
+        val snapshotOk = runCatching { db.snapshotToAutosave() }.getOrDefault(false)
+        val hadSave = runCatching { db.hasSave() }.getOrDefault(false)
+        if (snapshotOk || !hadSave) {
+            startNewLife()
+            return
         }
+        android.app.AlertDialog.Builder(this)
+            .setTitle(R.string.new_life_snapshot_title)
+            .setMessage(R.string.new_life_snapshot_body)
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(R.string.new_life_snapshot_confirm) { _, _ -> startNewLife() }
+            .show()
+    }
+
+    private fun startNewLife() {
+        newLife = true
+        creationStep = 0
+        characterName = ""
+        screen = Screen.CREATE
+        render()
     }
 
     private fun navigationCard(titleId: Int, descriptionId: Int, destination: Screen) {
@@ -1015,7 +1108,7 @@ class MainActivity : Activity() {
         Trait.PATIENT -> getString(R.string.trait_patient_short)
     }
 
-    private fun statLabel(key: String): String = when (key) {
+    private fun statLabel(key: String): String? = when (key) {
         Quality.HEALTH -> getString(R.string.stat_health)
         Quality.ENERGY -> getString(R.string.stat_energy)
         Quality.MOOD -> getString(R.string.stat_mood)
@@ -1025,7 +1118,20 @@ class MainActivity : Activity() {
         Quality.DEBT -> getString(R.string.stat_debt)
         Quality.REPUTATION -> getString(R.string.stat_reputation)
         Quality.FAMILY_OPINION -> getString(R.string.stat_family)
-        else -> key
+        Quality.STUDENT -> getString(R.string.stat_student)
+        Quality.EMPLOYED -> getString(R.string.stat_employed)
+        Quality.SERVING -> getString(R.string.stat_serving)
+        Quality.SERVICE_YEARS -> getString(R.string.stat_service_years)
+        Quality.ADDICTED -> getString(R.string.stat_addicted)
+        Quality.IMPRISONED -> getString(R.string.stat_imprisoned)
+        Quality.MARRIED -> getString(R.string.stat_married)
+        Quality.PARENT -> getString(R.string.stat_parent)
+        Quality.KONKUR_TIER -> getString(R.string.stat_konkur_tier)
+        Quality.ASSET_GOLD -> getString(R.string.stat_gold)
+        Quality.ASSET_PROPERTY -> getString(R.string.stat_property)
+        Quality.FLAG_STUDIED -> getString(R.string.flag_studied_hard)
+        Quality.FLAG_PLAYED_OUTSIDE -> getString(R.string.flag_played_outside)
+        else -> null
     }
 
     private fun randomSalt(): String {

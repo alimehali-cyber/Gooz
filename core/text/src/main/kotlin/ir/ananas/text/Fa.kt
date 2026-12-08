@@ -35,8 +35,8 @@ object Fa {
     fun money(centiWa: Long, year: Int? = null): String {
         val amount = wa(centiWa)
         val tomanRate = year?.let(verifiedTomanRows::get) ?: return "$amount واحد"
-        val toman = (centiWa * tomanRate) / 100
-        return "$amount واحد، ${magnitude(toman)} تومان"
+        val toman = (centiWa / 100L) * tomanRate + (centiWa % 100L) * tomanRate / 100L
+        return "$amount واحد، ${groupedDigits(toman)} تومان"
     }
 
     fun wa(centiWa: Long): String {
@@ -79,7 +79,10 @@ object Fa {
         iterator.setText(text)
         var count = 0
         var boundary = iterator.first()
-        while (iterator.next().also { boundary = it } != BreakIterator.DONE) count++
+        while (boundary != BreakIterator.DONE) {
+            boundary = iterator.next()
+            if (boundary != BreakIterator.DONE) count++
+        }
         return count
     }
 
@@ -93,17 +96,12 @@ object Fa {
         .replace("نمی ", "نمی\u200C")
         .trim()
 
-    fun hasPersianDigitsOnly(text: String): Boolean = text.none { it in '0'..'9' || it in '\u0660'..'\u0669' }
+    /** True when text contains no ASCII ('0'..'9') and no Arabic-Indic (U+0660..U+0669) digits. Persian digits U+06F0..U+06F9 are allowed. */
+    fun hasNoNonPersianDigits(text: String): Boolean = text.none { it in '0'..'9' || it in '\u0660'..'\u0669' }
 
-    private fun magnitude(value: Long): String {
-        val abs = if (value < 0) -value else value
-        return when {
-            abs >= 1_000_000_000 -> "${wa((value / 10_000_000L))} میلیارد"
-            abs >= 1_000_000 -> "${wa(value / 10_000L)} میلیون"
-            abs >= 1_000 -> "${groupedDigits(value)}"
-            else -> groupedDigits(value)
-        }
-    }
+    /** @deprecated Misnomer (it rejected Persian digits as well). Use [hasNoNonPersianDigits]. */
+    fun hasPersianDigitsOnly(text: String): Boolean = hasNoNonPersianDigits(text)
+
 
     private fun numberToWords(n: Long): String {
         if (n == 0L) return "صفر"

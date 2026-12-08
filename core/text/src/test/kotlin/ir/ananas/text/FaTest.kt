@@ -24,6 +24,19 @@ class FaTest {
         assertFalse(Fa.hasPersianDigitsOnly("year 1405"))
     }
 
+    @Test fun zwnjIsExactlyOneGrapheme() {
+        // UAX #29: ZWNJ (U+200C, Grapheme_Cluster_Break=Control) is its own cluster; ASCII letters one each.
+        assertEquals(6, Fa.measure("می\u200Cروم"))
+        assertEquals(8, Fa.measure("ستارهوار")) // س ت ا ر ه و ا ر
+    }
+
+    @Test fun rejectsLatinAndArabicIndicDigitsButNotPersianDigits() {
+        assertTrue(Fa.hasNoNonPersianDigits("سال ۱۴۰۵"))
+        assertFalse(Fa.hasNoNonPersianDigits("year 1405"))
+        assertFalse(Fa.hasNoNonPersianDigits("سال ١٤٠٥"))
+        assertTrue(Fa.hasNoNonPersianDigits("بدون هیچ رقمی"))
+    }
+
     @Test fun numberWordsContainNoDigits() {
         assertEquals("هفت سالگی", Fa.ageWords(7))
         val words = Fa.countWords(1_245, CountUnit.PEOPLE)

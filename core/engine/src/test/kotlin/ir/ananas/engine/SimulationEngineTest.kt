@@ -86,6 +86,14 @@ class SimulationEngineTest {
         assertEquals(first, second)
     }
 
+    @Test fun deterministicRngMatchesSplitMix64ReferenceVector() {
+        // Reference outputs computed from the T03 contract formula (SplitMix64, FNV-1a string mix);
+        // pinning them keeps the replay contract stable across refactors and JVMs.
+        val rng = DeterministicRng("golden-seed", 1, 1405, RngStream.KONKUR, "edu.konkur.result:continue")
+        assertEquals(371_982L, rng.nextBounded(1_000_000))
+        assertEquals(995_012L, rng.nextBounded(1_000_000))
+    }
+
     @Test fun konkurGateIsSeededAndNearTheAuthoredAdmissionBand() {
         val konkur = school.copy(
             id = "edu.konkur.result", ageFrom = 18, ageTo = 18,
@@ -113,6 +121,73 @@ class SimulationEngineTest {
             if (result.traceFactorKeys.firstOrNull() == "preparation") successful++
         }
         assertTrue(successful in 190..270, "expected seeded admission share near 46%, got $successful/500")
+    }
+
+    @Test fun passYearAdvancesTheCalendarWithoutConsumingCooldown() {
+        val engine = SimulationEngine(listOf(quiet, school))
+        val before = state()
+        val (after, result) = engine.passYear(before)
+        assertEquals(before.age + 1, after.age)
+        assertEquals(before.currentYear + 1, after.currentYear)
+        assertEquals(SimulationEngine.PASS_KEY, after.choiceLog.last().choiceKey)
+        assertEquals(SimulationEngine.FALLBACK_EVENT_ID, after.choiceLog.last().eventId)
+        assertEquals(emptyMap(), after.firedEvents) // passing never marks the fallback as fired
+        assertEquals("core.quiet.year", result.eventId)
+        assertTrue(after.profile.alive)
+    }
+
+    @Test fun outcomeBranchesResolveDeterministicallyFromSalt() {
+        val branched = school.copy(
+            id = "test.branch", ageFrom = 7, ageTo = 7,
+            choices = listOf(
+                GameChoice(
+                    "draw", "draw", listOf(Effect(Quality.MOOD, EffectOp.ADD, 1)),
+                    outcome = OutcomeTable(
+                        chancePermille = 0,
+                        successEffects = emptyList(),
+                        failureEffects = emptyList(),
+                        successFactorKeys = emptyList(),
+                        failureFactorKeys = emptyList(),
+                        stream = RngStream.KONKUR,
+                        branches = listOf(
+                            OutcomeBranch(1000, listOf(Effect(Quality.EDUCATION, EffectOp.ADD, 9)), listOf("a", "b")),
+                        ),
+                    ),
+                ),
+                GameChoice("work", "work", listOf(Effect(Quality.MOOD, EffectOp.ADD, 1))),
+            ),
+        )
+        val engine = SimulationEngine(listOf(quiet, branched))
+        val before = state(salt = "branch-seed")
+        val first = engine.resolveChoice(before, engine.beginYear(before), "draw")
+        val second = engine.resolveChoice(before.copy(qualities = before.qualities.toMap()), engine.beginYear(before), "draw")
+        assertEquals(first.first.qualities[Quality.EDUCATION], second.first.qualities[Quality.EDUCATION])
+        assertEquals(49, first.first.qualities[Quality.EDUCATION])
+    }
+
+    @Test fun ambientLineFiresAlongsideThePrimaryEventWithoutChoice() {
+        val ambient = GameEvent(
+            id = "ambient.test", version = 1, pack = "ambient", ageFrom = 7, ageTo = 7,
+            priority = 0, weight = 100, titleKey = "t", bodyKey = "b",
+            choices = emptyList(), causalFactorKeys = emptyList(), previewKey = "",
+            audience = "ambient",
+            ambientEffects = listOf(Effect(Quality.MOOD, EffectOp.ADD, 2)),
+        )
+        val engine = SimulationEngine(listOf(quiet, school, ambient))
+        val (after, result) = engine.resolveChoice(state(), engine.beginYear(state()), "study")
+        assertEquals(1, result.ambient.size)
+        assertEquals("ambient.test", result.ambient.single().eventId)
+        assertTrue(result.ambient.single().deltas.any { it.quality == Quality.MOOD })
+        assertEquals(52, after.qualities[Quality.MOOD]) // 50 base + 2 ambient (study path adds nothing to mood)
+    }
+
+    @Test fun familyModeSuppressesMatureEvents() {
+        val crimeScene = school.copy(id = "test.crime", priority = 99, ageFrom = 7, ageTo = 7, maturityTags = setOf("crime"))
+        val engine = SimulationEngine(listOf(quiet, crimeScene))
+        val suppressed = engine.beginYear(state(), familyMode = true)
+        assertEquals(SimulationEngine.FALLBACK_EVENT_ID, suppressed.event.id)
+        val allowed = engine.beginYear(state(), familyMode = false)
+        assertEquals("test.crime", allowed.event.id)
     }
 
     @Test fun differentSaltCanChangeWeightedCandidate() {

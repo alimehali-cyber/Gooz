@@ -6,7 +6,7 @@ enum class CityTier { TEHRAN, LARGE_CITY, SMALL_CITY, RURAL }
 enum class FamilyBand { LOW, MIDDLE, HIGH }
 enum class Trait { HARD_WORKING, BOLD, SHY, CURIOUS, PATIENT }
 enum class EffectOp { ADD, SUBTRACT, SET, CLAMP }
-enum class RngStream { SELECT, OUTCOME, NPC, DEATH, KONKUR, JOB, MARRIAGE, RECALL }
+enum class RngStream { SELECT, OUTCOME, NPC, DEATH, KONKUR, JOB, MARRIAGE, RECALL, AMBIENT }
 
 data class Effect(
     val target: String,
@@ -16,6 +16,13 @@ data class Effect(
     val max: Int = Int.MAX_VALUE,
 )
 
+/** One branch of a multi-way probabilistic outcome (e.g. the Konkur tiers in D10). */
+data class OutcomeBranch(
+    val permille: Int,
+    val effects: List<Effect>,
+    val factorKeys: List<String>,
+)
+
 data class OutcomeTable(
     val chancePermille: Int,
     val successEffects: List<Effect>,
@@ -23,6 +30,12 @@ data class OutcomeTable(
     val successFactorKeys: List<String>,
     val failureFactorKeys: List<String>,
     val stream: RngStream = RngStream.OUTCOME,
+    /**
+     * Optional multi-branch outcome. When non-empty, [chancePermille], success/failure
+     * lists are ignored and exactly one branch is drawn from a single stream draw.
+     * Branch permille values must add up to exactly 1_000 (enforced at content import).
+     */
+    val branches: List<OutcomeBranch> = emptyList(),
 )
 
 data class GameChoice(
@@ -34,13 +47,15 @@ data class GameChoice(
 )
 
 data class Condition(
-    val quality: String,
+    /** Null or blank means "no quality gate" — used for sex-only conditions such as the draft. */
+    val quality: String? = null,
     val minimum: Int? = null,
     val maximum: Int? = null,
     val sex: Sex? = null,
 ) {
     fun matches(qualities: Map<String, Int>, actualSex: Sex): Boolean {
-        val value = qualities[quality] ?: 0
+        val key = quality?.takeIf { it.isNotBlank() } ?: return sex == null || sex == actualSex
+        val value = qualities[key] ?: 0
         return (minimum == null || value >= minimum) && (maximum == null || value <= maximum) &&
             (sex == null || sex == actualSex)
     }
@@ -63,6 +78,10 @@ data class GameEvent(
     /** Keys are authored; the engine never invents an explanation. */
     val causalFactorKeys: List<String>,
     val previewKey: String,
+    /** "primary" = yearly decision event (2–3 choices); "ambient" = calendar flavour line applied automatically (≤120 chars, no choice). */
+    val audience: String = "primary",
+    /** Effects an ambient event applies with no choice attached. Ignored for primary events. */
+    val ambientEffects: List<Effect> = emptyList(),
 )
 
 data class NpcMemory(val year: Int, val eventId: String, val valence: Int)
@@ -87,6 +106,8 @@ data class Npc(
 data class CharacterProfile(
     val name: String,
     val sex: Sex,
+    /** Shared surname across a family ledger (D04). Empty for the first life of a line. */
+    val familySurname: String = "",
     val cityTier: CityTier,
     val familyBand: FamilyBand,
     val startingTrait: Trait,
@@ -122,6 +143,13 @@ data class PendingYear(
 
 data class ChoiceRecord(val year: Int, val eventId: String, val choiceKey: String, val eventVersion: Int)
 
+/** An ambient calendar line (Nowruz, Mehr opening, …) that fired alongside the primary event. */
+data class AmbientResult(
+    val eventId: String,
+    val bodyKey: String,
+    val deltas: List<Delta>,
+)
+
 data class YearResult(
     val year: Int,
     val age: Int,
@@ -134,6 +162,10 @@ data class YearResult(
     val died: Boolean = false,
     val deathCauseClass: String? = null,
     val eventVersion: Int = 1,
+    /** Ambient calendar events that fired this year (usually 0–1). Never carry a choice. */
+    val ambient: List<AmbientResult> = emptyList(),
+    /** "recall.family.positive" / "recall.family.negative" when a persistent relationship moved this year (D06). */
+    val recallKey: String? = null,
 )
 
 data class GameState(
@@ -170,6 +202,13 @@ object Quality {
     const val EMPLOYED = "status.employed"
     const val SERVING = "status.serving"
     const val SERVICE_YEARS = "status.service_years"
+    const val ADDICTED = "status.addicted"
+    const val IMPRISONED = "status.imprisoned"
+    const val MARRIED = "status.married"
+    const val PARENT = "status.parent"
+    const val KONKUR_TIER = "edu.konkur_tier" // 0 unset, 1 tier1 top, 2 tier2, 3 mass tier, 4 no admission
+    const val ASSET_GOLD = "asset.gold.wa"
+    const val ASSET_PROPERTY = "asset.property.wa"
 }
 
 object TraitIds {

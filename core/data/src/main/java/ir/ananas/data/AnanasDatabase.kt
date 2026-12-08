@@ -25,6 +25,8 @@ sealed interface SaveLoadResult {
     data object Missing : SaveLoadResult
     data class Ready(val state: GameState) : SaveLoadResult
     data class ContentMismatch(val savedVersion: String) : SaveLoadResult
+    /** The archive committed but could not be reopened by this app build. The pre-import snapshot remains at filesDir/autosave.db. */
+    data object ImportFailed : SaveLoadResult
 }
 
 /** Hand-written SQLite persistence. One committed year is one IMMEDIATE transaction. */
@@ -40,7 +42,7 @@ class AnanasDatabase(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
 
     override fun onCreate(db: SQLiteDatabase) {
         SCHEMA.forEach { statement -> db.execSQL(statement) }
-        db.execSQL("INSERT INTO world_state(id, year, era_id, inflation, unemployment, rent_pressure, school_quality, health_access, family_norms, road_risk, opportunity) VALUES(1, 1404, 'e5', 0, 0, 0, 50, 50, 50, 10, 50)")
+        db.execSQL("INSERT INTO world_state(id, year, era_id, inflation, unemployment, rent_pressure, school_quality, health_access, family_norms, road_risk, opportunity) VALUES(1, 1405, 'e5', 0, 0, 0, 50, 50, 50, 10, 50)")
         db.execSQL("INSERT INTO save_meta(id, save_id, schema_version, content_version, pack_set, created_at, app_version, rng_salt, write_counter) VALUES(1, '', 1, '', 'core', 0, '0.1.0', '', 0)")
         db.execSQL("INSERT INTO migrations(version, applied_at, checksum) VALUES(1, ${System.currentTimeMillis()}, 'schema-v1')")
     }
@@ -100,13 +102,13 @@ class AnanasDatabase(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
             Meta(cursor.getString(0), cursor.getInt(1), cursor.getString(2), cursor.getString(3))
         }
         if (meta.contentVersion != expectedContentVersion) return SaveLoadResult.ContentMismatch(meta.contentVersion)
-        val profile = db.rawQuery("SELECT name, sex, city_tier, family_band, starting_trait, birth_year, life_index, alive, death_year, death_cause, age, intro_stage FROM character WHERE id=1", null).use { c ->
+        val profile = db.rawQuery("SELECT name, sex, city_tier, family_band, starting_trait, birth_year, life_index, alive, death_year, death_cause, age, intro_stage, family_surname FROM character WHERE id=1", null).use { c ->
             if (!c.moveToFirst()) return SaveLoadResult.Missing
             CharacterProfile(
                 name = c.getString(0), sex = Sex.valueOf(c.getString(1)), cityTier = CityTier.valueOf(c.getString(2)),
                 familyBand = FamilyBand.valueOf(c.getString(3)), startingTrait = Trait.valueOf(c.getString(4)),
                 birthYear = c.getInt(5), lifeIndex = c.getInt(6), alive = c.getInt(7) == 1,
-                deathYear = c.nullableInt(8), deathCause = c.getString(9),
+                deathYear = c.nullableInt(8), deathCause = c.getString(9), familySurname = c.getString(12) ?: "",
             ) to (c.getInt(10) to c.getInt(11))
         }
         val qualities = mutableMapOf<String, Int>()
@@ -132,7 +134,7 @@ class AnanasDatabase(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
         val fired = mutableMapOf<String, Int>()
         db.rawQuery("SELECT event_id, year_fired FROM fired_events", null).use { c -> while (c.moveToNext()) fired[c.getString(0)] = c.getInt(1) }
         val world = db.rawQuery("SELECT year, era_id, inflation, unemployment, rent_pressure, school_quality, health_access, family_norms, road_risk, opportunity FROM world_state WHERE id=1", null).use { c ->
-            if (c.moveToFirst()) WorldState(c.getInt(0), c.getString(1), c.getInt(2), c.getInt(3), c.getInt(4), c.getInt(5), c.getInt(6), c.getInt(7), c.getInt(8), c.getInt(9)) else WorldState(1404)
+            if (c.moveToFirst()) WorldState(c.getInt(0), c.getString(1), c.getInt(2), c.getInt(3), c.getInt(4), c.getInt(5), c.getInt(6), c.getInt(7), c.getInt(8), c.getInt(9)) else WorldState(1405)
         }
         val (loadedProfile, progression) = profile
         val choices = mutableListOf<ChoiceRecord>()
@@ -251,7 +253,7 @@ class AnanasDatabase(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
             val importedVersion = validateBackupDatabase(stagedDatabase)
             if (importedVersion != expectedContentVersion) return SaveLoadResult.ContentMismatch(importedVersion)
 
-            check(snapshotToAutosave()) { "Could not create a recovery snapshot" }
+            if (hasSave() && !snapshotToAutosave()) throw IllegalStateException("Could not create a recovery snapshot")
             val incoming = SQLiteDatabase.openDatabase(stagedDatabase.absolutePath, null, SQLiteDatabase.OPEN_READONLY)
             try {
                 val liveDb = writableDatabase
@@ -266,9 +268,14 @@ class AnanasDatabase(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
             } finally {
                 incoming.close()
             }
-            return when (val loaded = load(expectedContentVersion)) {
-                is SaveLoadResult.Ready -> loaded
-                else -> throw IllegalStateException("Imported save could not be reopened")
+            return try {
+                when (val loaded = load(expectedContentVersion)) {
+                    is SaveLoadResult.Ready -> loaded
+                    is SaveLoadResult.ContentMismatch -> loaded
+                    else -> SaveLoadResult.ImportFailed
+                }
+            } catch (_: Exception) {
+                SaveLoadResult.ImportFailed
             }
         } finally {
             deleteDatabaseFiles(stagedDatabase)
@@ -342,6 +349,13 @@ class AnanasDatabase(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
         return output.toByteArray()
     }
 
+    /** True when a playable save (non-blank save_id) exists. */
+    fun hasSave(): Boolean = runCatching {
+        readableDatabase.rawQuery("SELECT save_id FROM save_meta WHERE id=1", null).use { c ->
+            c.moveToFirst() && !c.getString(0).isNullOrBlank()
+        }
+    }.getOrDefault(false)
+
     /** Preserve the previous known-good save before destructive reset. */
     fun snapshotToAutosave(): Boolean {
         val source = appContext.getDatabasePath(DATABASE_NAME)
@@ -364,14 +378,15 @@ class AnanasDatabase(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
         if (!keepFamilyHistory) perLifeTables += listOf("ledger", "achievements", "year_log")
         perLifeTables.forEach { db.delete(it, null, null) }
         db.execSQL("UPDATE save_meta SET save_id='', rng_salt='', content_version='', write_counter=0 WHERE id=1")
-        db.execSQL("UPDATE world_state SET year=1404, era_id='e5', inflation=0, unemployment=0, rent_pressure=0, school_quality=50, health_access=50, family_norms=50, road_risk=10, opportunity=50 WHERE id=1")
+        db.execSQL("UPDATE world_state SET year=1405, era_id='e5', inflation=0, unemployment=0, rent_pressure=0, school_quality=50, health_access=50, family_norms=50, road_risk=10, opportunity=50 WHERE id=1")
     }
 
     private fun writeState(db: SQLiteDatabase, state: GameState, latest: YearResult?) {
         val hadNoSave = db.rawQuery("SELECT save_id FROM save_meta WHERE id=1", null).use { c -> !c.moveToFirst() || c.getString(0).isNullOrBlank() }
         val meta = ContentValues().apply {
             put("save_id", state.saveId); put("schema_version", state.schemaVersion); put("content_version", state.contentVersion)
-            put("pack_set", "core,teen,family"); put("rng_salt", state.rngSalt); put("write_counter", state.choiceLog.size)
+            // Only packs that actually ship in this artifact; today that is the single core pack.
+            put("pack_set", "core"); put("rng_salt", state.rngSalt); put("write_counter", state.choiceLog.size)
             if (hadNoSave) put("created_at", System.currentTimeMillis())
         }
         db.update("save_meta", meta, "id=1", null)
@@ -381,6 +396,7 @@ class AnanasDatabase(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
             put("family_band", p.familyBand.name); put("starting_trait", p.startingTrait.name); put("birth_year", p.birthYear)
             put("life_index", p.lifeIndex); put("alive", if (p.alive) 1 else 0); putNullable("death_year", p.deathYear)
             put("death_cause", p.deathCause); put("age", state.age); put("intro_stage", state.introStage)
+            put("family_surname", p.familySurname)
         }
         db.insertWithOnConflict("character", null, character, SQLiteDatabase.CONFLICT_REPLACE)
         db.delete("npc_memory", null, null)
@@ -442,7 +458,8 @@ class AnanasDatabase(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
             }, SQLiteDatabase.CONFLICT_REPLACE)
             if (latest.died) {
                 db.insertWithOnConflict("ledger", null, ContentValues().apply {
-                    put("life_index", p.lifeIndex); put("surname", p.name.substringAfterLast(' ').takeIf { it != p.name })
+                    val surname = p.familySurname.ifBlank { p.name.substringAfterLast(' ').takeIf { it != p.name } }
+                    put("life_index", p.lifeIndex); put("surname", surname)
                     put("born", p.birthYear); putNullable("died", p.deathYear); put("cause", p.deathCause)
                     put("headline_events", "[]"); put("inherited_trait", p.startingTrait.name); put("inherited_flag", ""); put("estate_wa", state.qualities[Quality.MONEY] ?: 0)
                 }, SQLiteDatabase.CONFLICT_REPLACE)
@@ -454,6 +471,8 @@ class AnanasDatabase(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
         name.startsWith("money.") -> "money"
         name.startsWith("flag.") -> "flag"
         name.startsWith("status.") -> "status"
+        name.startsWith("asset.") -> "asset"
+        name.startsWith("edu.") -> "edu"
         else -> "stat"
     }
 
@@ -483,7 +502,7 @@ class AnanasDatabase(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
         )
         private val SCHEMA = listOf(
             "CREATE TABLE save_meta(id INTEGER PRIMARY KEY CHECK(id=1), save_id TEXT NOT NULL, schema_version INTEGER NOT NULL, content_version TEXT NOT NULL, pack_set TEXT NOT NULL, created_at INTEGER NOT NULL, app_version TEXT NOT NULL, rng_salt TEXT NOT NULL, write_counter INTEGER NOT NULL)",
-            "CREATE TABLE character(id INTEGER PRIMARY KEY CHECK(id=1), name TEXT NOT NULL, sex TEXT NOT NULL, city_tier TEXT NOT NULL, family_band TEXT NOT NULL, starting_trait TEXT NOT NULL, birth_year INTEGER NOT NULL, life_index INTEGER NOT NULL, alive INTEGER NOT NULL, death_year INTEGER, death_cause TEXT, age INTEGER NOT NULL, intro_stage INTEGER NOT NULL)",
+            "CREATE TABLE character(id INTEGER PRIMARY KEY CHECK(id=1), name TEXT NOT NULL, sex TEXT NOT NULL, city_tier TEXT NOT NULL, family_band TEXT NOT NULL, starting_trait TEXT NOT NULL, birth_year INTEGER NOT NULL, life_index INTEGER NOT NULL, alive INTEGER NOT NULL, death_year INTEGER, death_cause TEXT, age INTEGER NOT NULL, intro_stage INTEGER NOT NULL, family_surname TEXT NOT NULL DEFAULT '')",
             "CREATE TABLE qualities(name TEXT PRIMARY KEY, value INTEGER NOT NULL, type TEXT NOT NULL)",
             "CREATE TABLE npcs(id INTEGER PRIMARY KEY, role TEXT NOT NULL, name TEXT NOT NULL, sex TEXT NOT NULL, birth_year INTEGER NOT NULL, traits TEXT NOT NULL, opinion INTEGER NOT NULL, health INTEGER NOT NULL, city TEXT NOT NULL, income_band TEXT NOT NULL, education_band TEXT NOT NULL, alive INTEGER NOT NULL, last_updated_year INTEGER NOT NULL)",
             "CREATE TABLE npc_memory(npc_id INTEGER NOT NULL, year INTEGER NOT NULL, event_id TEXT NOT NULL, valence INTEGER NOT NULL, PRIMARY KEY(npc_id, year, event_id), FOREIGN KEY(npc_id) REFERENCES npcs(id) ON DELETE CASCADE)",
