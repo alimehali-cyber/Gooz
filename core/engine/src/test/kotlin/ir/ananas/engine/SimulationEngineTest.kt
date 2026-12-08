@@ -134,7 +134,7 @@ class SimulationEngineTest {
         val start = events.indexOf("\"id\": \"edu.konkur.result\"").takeIf { it >= 0 } ?: error("edu.konkur.result missing from the authored pack")
         val end = Regex("\"id\":").find(events, start + 1)?.range?.first ?: events.length
         val block = events.substring(start, end)
-        val permille = Regex("\"permille\":\s*(\d+),").findAll(block).map { it.groupValues[1].toInt() }.toList()
+        val permille = Regex("""\"permille\":\s*(\d+),""").findAll(block).map { it.groupValues[1].toInt() }.toList()
         require(permille.size == 4) { "edu.konkur.result must have four authored branches" }
         return permille.mapIndexed { index, permille ->
             OutcomeBranch(permille, listOf(Effect(Quality.KONKUR_TIER, EffectOp.SET, index + 1)), listOf("authored", "content"))
