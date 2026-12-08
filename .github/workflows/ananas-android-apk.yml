@@ -72,12 +72,10 @@ jobs:
           done
           if [[ "$build_status" -ne 0 ]]; then
             echo "Offending log: $latest_log"
-            diagnostics="$(awk '/^\* What went wrong:/{ show=1 } show' "$latest_log" | tail -n 140 || true)"
+            # GitHub retains only a small number of failure annotations, so keep this tiny.
+            diagnostics="$(grep -E '^(e: |Caused by: |.*: error:|.*Compilation error)' "$latest_log" | head -n 8 || true)"
             if [[ -z "$diagnostics" ]]; then
-              diagnostics="$(grep -E '^(e: |Caused by: |.*: error:)' "$latest_log" | tail -n 140 || true)"
-            fi
-            if [[ -z "$diagnostics" ]]; then
-              diagnostics="$(tail -n 60 "$latest_log" || true)"
+              diagnostics="$(awk '/^\* What went wrong:/{ show=1 } show' "$latest_log" | head -n 8 || true)"
             fi
             if [[ -z "$diagnostics" ]]; then
               diagnostics="$(tail -n 25 "$latest_log")"
