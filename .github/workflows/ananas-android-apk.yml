@@ -80,21 +80,21 @@ jobs:
             if [[ -z "$diagnostics" ]]; then
               diagnostics="$(tail -n 25 "$latest_log")"
             fi
-            # Surface the actual failing test names/messages as annotations (log zip is not downloadable otherwise).
-            python3 - <<'PY'
-            import glob, re
-            shown = 0
-            for f in glob.glob('**/build/test-results/test/*.xml', recursive=True):
-                try:
-                    data = open(f, encoding='utf-8').read()
-                except OSError:
-                    continue
-                for m in re.finditer(r'<testcase[^>]*name="([^"]+)"[^>]*>\s*<(?:failure|error)[^>]*message="([^"]{0,150})', data):
-                    print("::error title=Failing test::" + m.group(1) + " — " + m.group(2)[:140].replace("\n", " "))
-                    shown += 1
-                    if shown >= 8:
-                        raise SystemExit
-            PY
+          # Surface the actual failing test names/messages as annotations (log zip is not downloadable otherwise).
+          python3 - <<'PY'
+import glob, re
+shown = 0
+for f in glob.glob('**/build/test-results/test/*.xml', recursive=True):
+    try:
+        data = open(f, encoding='utf-8').read()
+    except OSError:
+        continue
+    for m in re.finditer(r'<testcase[^>]*name="([^"]+)"[^>]*>\s*<(?:failure|error)[^>]*message="([^"]{0,150})', data):
+        print("::error title=Failing test::" + m.group(1) + " x " + m.group(2)[:140].replace("\n", " ").replace("<", "[").replace(">", "]"))
+        shown += 1
+        if shown >= 8:
+            raise SystemExit
+PY
             while IFS= read -r line; do
               echo "::error title=Gradle build failure::$line"
             done <<< "$diagnostics"
