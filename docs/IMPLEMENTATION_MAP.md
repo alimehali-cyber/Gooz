@@ -49,3 +49,36 @@ Phase 0 of `docs/PDF_GAP_AUDIT_AND_PLAN.md` executed. Findings and decisions:
 - **G-063 fixed**: the branch workflow now has an observed green run, `48026968303` for `389ae33` (2026-12-07): offline Python gates, JVM tests (including the authored-Konkur 1,000-salt admission check), `:app:compileFossDebugKotlin`, `assembleFossDebug` and the artifact upload all passed. APK artifact `ananas-foss-debug-apk` is 1,210,130 bytes, SHA-256 `8f8cd86f3057242c8355a6de98a156b863ac2128116e9780b858b35292cb6232`. This is debug-build evidence only, not a release/device/store result. Earlier CI failures fixed en route: test-construction drift, an inexhaustive `SaveLoadResult` branch, and CI diagnostics that hid the nested cause.
 - **G-079**: `distributionSha256Sum` remains unpinned; a verified hash is not obtainable from this sandbox (only GitHub/npm/PyPI hosts are reachable). It stays documented, not faked.
 - Still open after Phase 0: everything in the plan's Phases 1–9 — unemployment dial, expenses, era dials, R04 mechanics, content volume (62/820 events), release engineering, device verification, and the four launch blockers. **The Konkur calibration fix does not make the game calibrated; it makes one gate honest.**
+
+## Phase 1 record (2026-12-07/08, branch `arena/c8d27ea0-gooz`)
+
+Phase 1 of `docs/PDF_GAP_AUDIT_AND_PLAN.md` §4.1 executed against the e5-only launch scope. Evidence base: CI runs `48040119137` / `48040468431` (compile failures: `nextBounded` Long arity; inexhaustive `trait_lucky_short` `when` — both fixed), `48040915742` (failing tests hidden by log-zip EOF), `48041544525`/`48042144257` (CI annotation step red/broken), `48042922858`, `48043499023`, `48044015377` (**green**, commit `6c0f2b5`). Test counts: 39 `Phase1SimulationTest` + 12 `SimulationEngineTest` (engine) and 4 `ContentRulesPhase1Test` + 6 `KonkurContentTest` (content) = 61 JVM tests green.
+
+Implemented and green in CI:
+
+- **D10-A stat model**: annual health decay (−0.5/yr >30, −1.5/yr >50, addiction ×2, even-year integer steps), education capital −2/yr idle, mood mean-reversion to 50 (±1), soft caps 85/100/90/95 fading excess by a third, +12/yr positive cap per gauge, ≤3 `stat.*` gauges per choice (outcome branches included; `money.*`/`social.*`/`edu.konkur_tier` not gauges).
+- **D10-B traits**: starting + gained traits stack into weighted selection (`HARD_WORKING`/`BOLD`/`PATIENT`/`LUCKY`/`CURIOUS`), multiplicative ≤±20%, LUCKY grants a small authored-outcome bonus; gain/lose via `trait.*` ops (GAIN/LOSE_TRAIT) only, lint-enforced.
+- **D10-C draft**: male, 19+, education ended → one `DRAFT_PENDING` year, then 2×12-month service; economy runs before the draft tick so the conversion year is not decremented inside the same beat; not yet wired into content (no draft event authored).
+- **R04 household**: marriage transition books `MARRIED_SINCE`, dower-qualified; fertility tick (first child due 4–5 Jalali years after marriage, ≤2 children, both parents alive, 2-year spacing); dissolution settlement (dower → debt, gold/property halved, 36-month alimony window at 30/mo default, 2-year remarriage void); post-split property drift composes (+10%/yr) and the test pins `550` deliberately.
+- **R02/D05 economy**: monthly centi-WA model, food 0.36 WA/person-month (432/person-year), ratcheted rent share (+1/yr, ≤40% cap), debt service 12%/yr, negative cash → debt, D05-E 35% cash decay at the e5 dial (`E5_CASH_DECAY_PERCENT`), gold/property hedges, property +10%/yr, 629 WA/60 m² price anchor is a reference, not a constant.
+- **D06 NPC ring**: birth-time `initialFamily`, spouse/children created on transitions, closest-eight update, opinion drift toward zero, recall keys in the resolution screen; ring cap 8 / roster 48 unchanged.
+- **G-049 (Phase-1 half)**: `GameContent.load` failure surfaces the controlled Persian `error_title`/`error_content` screen with a retry action and a `Log.e` diagnostic; lint rejects unknown enum values (`outcome.stream`, `conditions[].sex`, choice `band`, maturity tags) **with `events.json` line numbers**; dead `ContentRules.requireValid` removed.
+- **Konkur content test**: authored pack pinned — tier branches 80/250/130/540 permille (46.0% admission), sums to 1000, every branch carries 2–3 authored causes, `stream == KONKUR`, `ageFrom == ageTo == 18`, pack lints clean for `edu.konkur.result`.
+- **CI**: failing tests are printed as check-run annotations (`.github/scripts/print_failing_tests.py`) because the Actions log zip is unreachable from this sandbox; the raw-job-log EOF also motivated uploading the D10 report as an artifact **and** echoing it as `::notice::` annotations, which is the only channel verified to carry it out of CI.
+
+D10 harness report (10,000 lives, authored 62-event pack unmodified, policy "first of continue/study/serve/consider/play, else first choice; Konkur attempted; marriage considered"; printed by the non-gating `D10 harness` step; not a calibration sign-off):
+
+```
+D10-HARNESS lives=10000 pack=62 events (authored pack, unmodified)
+D10-HARNESS median-age-at-death-or-censored=80
+D10-HARNESS censored-at-80=4872
+D10-HARNESS konkur-attempts=9872 admissions=4578 rate=46.4%
+D10-HARNESS married-ever=8697 married-by-35=8154
+D10-HARNESS median-education-capital=0
+D10-HARNESS median-debt-at-end=33939
+D10-HARNESS deaths-by-cause=censored_at_80=4872, drug=65, illness=4297, other=577, traffic=189
+```
+
+Reading the report: the 46.4% admission rate reproduces the authored 46.0% under Monte Carlo (good); `median-education-capital=0` and high marriage incidence are **harness-policy artefacts**, not mechanics verdicts — the harness always prefers non-work choices, so lives rarely earn and never develop education capital beyond the school window. Balance tuning is Phase 6 evidence, not a Phase 1 gate failure. Debt-at-end reflects the same policy bias.
+
+Still open after Phase 1 (by design): Konkur event wiring into the 19-year draft content path, G-023 decision, OQ-R05-01 statistical question, era dials beyond e5, Toman display for non-verified eras (DEC-R02-02 stands), content volume (62/820 events), UI/device verification, and the four launch blockers. The exit gate for Phase 1 (`:core:engine` green, ≥30 new tests, Konkur content test, printed 10k-life harness) is met and recorded here; nothing in this section is a release claim.
