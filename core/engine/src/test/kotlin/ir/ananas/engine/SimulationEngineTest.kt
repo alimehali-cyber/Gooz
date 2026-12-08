@@ -22,7 +22,10 @@ class SimulationEngineTest {
 
     private fun state(sex: Sex = Sex.FEMALE, salt: String = "01".repeat(32)) = GameState(
         saveId = "test", rngSalt = salt,
-        profile = CharacterProfile("آزمایش", sex, CityTier.SMALL_CITY, FamilyBand.MIDDLE, Trait.CURIOUS, 1398),
+        profile = CharacterProfile(
+            name = "آزمایش", sex = sex, cityTier = CityTier.SMALL_CITY,
+            familyBand = FamilyBand.MIDDLE, startingTrait = Trait.CURIOUS, birthYear = 1398,
+        ),
         age = 7, introStage = 3, currentYear = 1405,
         qualities = mapOf(Quality.HEALTH to 80, Quality.EDUCATION to 40, Quality.MOOD to 50, Quality.MONEY to 100),
         world = WorldState(1405),
