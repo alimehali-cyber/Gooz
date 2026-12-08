@@ -72,7 +72,13 @@ jobs:
           done
           if [[ "$build_status" -ne 0 ]]; then
             echo "Offending log: $latest_log"
-            diagnostics="$(grep -A 12 -E '(^e: |: error:|^\* What went wrong:|^\* Exception is:|^Execution failed for task|^FAILURE:|^> Task .* FAILED|^\* Get more help)' "$latest_log" | tail -n 60 || true)"
+            diagnostics="$(awk '/^\* What went wrong:/{ show=1 } show' "$latest_log" | tail -n 140 || true)"
+            if [[ -z "$diagnostics" ]]; then
+              diagnostics="$(grep -E '^(e: |Caused by: |.*: error:)' "$latest_log" | tail -n 140 || true)"
+            fi
+            if [[ -z "$diagnostics" ]]; then
+              diagnostics="$(tail -n 60 "$latest_log" || true)"
+            fi
             if [[ -z "$diagnostics" ]]; then
               diagnostics="$(tail -n 25 "$latest_log")"
             fi
