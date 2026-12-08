@@ -1117,6 +1117,7 @@ class MainActivity : Activity() {
         Trait.SHY -> getString(R.string.trait_shy_short)
         Trait.CURIOUS -> getString(R.string.trait_curious_short)
         Trait.PATIENT -> getString(R.string.trait_patient_short)
+        Trait.LUCKY -> getString(R.string.trait_lucky_short)
     }
 
     private fun statLabel(key: String): String? = when (key) {

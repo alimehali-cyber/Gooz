@@ -143,6 +143,7 @@
     <string name="trait_shy_short">کم‌حرف</string>
     <string name="trait_curious_short">کنجکاو</string>
     <string name="trait_patient_short">صبور</string>
+    <string name="trait_lucky_short">خوش‌شانس</string>
     <string name="status_alive">زندگی ادامه دارد</string>
     <string name="year_summary_delta">امسال: %1$s</string>
     <string name="money_unit">واحد</string>
