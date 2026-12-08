@@ -212,6 +212,7 @@ class MainActivity : Activity() {
                     SaveLoadResult.Missing -> Unit
                     is SaveLoadResult.Ready -> state = loaded.state
                     is SaveLoadResult.ContentMismatch -> mismatchVersion = loaded.savedVersion
+                    SaveLoadResult.ImportFailed -> contentError = true
                 }
             } catch (_: Exception) {
                 contentError = true
